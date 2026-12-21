@@ -44,9 +44,28 @@ test('external project links use safe new-tab attributes', async ({ page }) => {
   }
 });
 
-test('contact action uses a real mail link rather than a fake form submission', async ({ page }) => {
-  expect(await page.locator('a[href^="mailto:"]').count()).toBeGreaterThanOrEqual(3);
-  await expect(page.locator('form')).toHaveCount(0);
+test('primary call to action books a call and the CV stays secondary', async ({ page }) => {
+  await expect(page.locator('.header-cta')).toHaveText('Book a 20-minute call');
+  await expect(page.locator('.header-cta')).toHaveAttribute('href', '#contact');
+  await expect(page.locator('.hero-actions').getByRole('link', { name: 'Book a 20-minute call' })).toHaveAttribute('href', '#contact');
+  await expect(page.locator('#home .hero-actions').getByRole('link', { name: 'Download CV' })).toHaveAttribute('href', /Umair_Haider_CV\.pdf/);
+  await expect(page.getByText('Playwright automation that cuts regression to minutes')).toBeVisible();
+  await expect(page.locator('.photo-slot figcaption')).toHaveText('Available for contract and remote QA work');
+  await expect(page.getByText(/based on the work in my CV/i)).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: 'Ways to work together' })).toBeVisible();
+  await expect(page.locator('.offer-grid article')).toHaveCount(3);
+});
+
+test('contact form opens a prefilled mail draft', async ({ page }) => {
+  await page.locator('#contact-form input[name="name"]').fill('Alex Client');
+  await page.locator('#contact-form input[name="email"]').fill('alex@example.com');
+  await page.locator('#contact-form textarea[name="message"]').fill('We need a Playwright audit.');
+  await page.locator('#contact-form button[type="submit"]').click();
+  const mailto = await page.locator('#contact-form').getAttribute('data-mailto');
+  expect(mailto).toContain('mailto:umaircheema0210@gmail.com?');
+  expect(decodeURIComponent(mailto)).toContain('Alex Client');
+  expect(decodeURIComponent(mailto)).toContain('alex@example.com');
+  expect(decodeURIComponent(mailto)).toContain('We need a Playwright audit.');
 });
 
 test('page has no horizontal overflow at the current viewport', async ({ page }) => {
@@ -93,37 +112,49 @@ test('structured data names the person and public profiles', async ({ page }) =>
   ]));
 });
 
-test('blog index and a post keep Medium as the canonical source', async ({ page }) => {
+test('full posts are self-canonical and previews stay off the sitemap', async ({ page, request }) => {
   await page.goto('/blog/');
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Notes on testing');
-  await expect(page.locator('.blog-card')).toHaveCount(94);
+  await expect(page.getByRole('heading', { name: 'More on Medium' })).toBeVisible();
   await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', /og-image\.png$/);
   const indexLd = JSON.parse(await page.locator('script[type="application/ld+json"]').first().textContent());
   expect(indexLd['@type']).toBe('CollectionPage');
   await page.goto('/blog/claude-can-drive-the-browser-now-heres-how-i-d-use-it-as-a-tester/');
-  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', /umairqa\.medium\.com\/claude-can-drive-the-browser/);
-  await expect(page.getByRole('link', { name: 'Medium' }).first()).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Upwork' })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Toptal' })).toBeVisible();
-  await expect(page.getByText(/Originally published on/i).first()).toBeVisible();
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://www.umair-haider.com/blog/claude-can-drive-the-browser-now-heres-how-i-d-use-it-as-a-tester/');
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'index,follow');
+  await expect(page.getByText(/Also published on/i).first()).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Book a call' })).toHaveAttribute('href', '/#contact');
+  await expect(page.getByRole('link', { name: 'Hire me' }).last()).toHaveAttribute('href', '/#contact');
   const raw = await page.locator('script[type="application/ld+json"]').first().textContent();
   const data = JSON.parse(raw);
   expect(data['@type']).toBe('BlogPosting');
-  expect(data.author.name).toBe('Umair Haider');
-  expect(data.headline).toMatch(/Claude Can Drive the Browser/);
+  expect(data.url).toBe('https://www.umair-haider.com/blog/claude-can-drive-the-browser-now-heres-how-i-d-use-it-as-a-tester/');
+  await page.goto('/blog/playwright-network-interception-a-complete-guide-to-mocking-modifying-and-monitoring-api-traffic/');
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex,follow');
+  const sitemap = await (await request.get('/sitemap.xml')).text();
+  const llms = await (await request.get('/llms.txt')).text();
+  expect(sitemap).toContain('/blog/claude-can-drive-the-browser-now-heres-how-i-d-use-it-as-a-tester/');
+  expect(sitemap).not.toContain('playwright-network-interception');
+  expect(llms).not.toContain('playwright-network-interception');
+  expect(sitemap).not.toMatch(/bluetooth|mysql|sorting-algorithms|interview-prep/);
 });
 
-test('Medium comments are not published as posts', async ({ request }) => {
+test('Medium comments and off-topic posts redirect to the blog', async ({ page, request }) => {
   for (const path of ['/blog/', '/sitemap.xml', '/llms.txt']) {
     const body = await (await request.get(path)).text();
-    expect(body).not.toMatch(/great-roadmap|i-literally-tell-chatgpt/);
+    expect(body).not.toMatch(/great-roadmap|i-literally-tell-chatgpt|bluetooth-disconnection|set-up-mysql|sorting-algorithms/);
   }
-  expect((await request.get('/blog/great-roadmap/')).status()).toBe(404);
+  await page.goto('/blog/great-roadmap/');
+  await expect(page).toHaveURL(/\/blog\/$/);
+  await page.goto('/blog/how-to-set-up-mysql-on-macos/');
+  await expect(page).toHaveURL(/\/blog\/$/);
 });
 
 test('headline stats show final values at full size', async ({ page }) => {
   const values = page.locator('.stat-value');
-  expect(await values.allTextContents()).toEqual(['5+', '185', '~20-min', '80%', '40%']);
+  expect(await values.allTextContents()).toEqual(['5+', '1,000+', '~20-min', '80%', '40%']);
+  await expect(page.getByText('automated tests built', { exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /185 automated tests built from scratch on the Fabletics project/ })).toBeVisible();
   const size = await values.first().evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
   expect(size).toBeGreaterThanOrEqual(28);
 });

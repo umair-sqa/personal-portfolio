@@ -6,6 +6,7 @@ from __future__ import annotations
 import html
 import json
 import re
+import shutil
 import urllib.request
 from datetime import datetime
 from pathlib import Path
@@ -19,6 +20,30 @@ SITE = "https://www.umair-haider.com"
 
 # Medium lists comments on other people's stories as posts. Keep them off the site.
 EXCLUDED_IDS = {"100ab862af1f", "5cd6ba99849a"}
+COMMENT_REDIRECTS = (
+    ("100ab862af1f", "great-roadmap"),
+    ("5cd6ba99849a", "i-literally-tell-chatgpt-to-use-middle-level-english-to-write-and-it-is-not-considered-ai-generated"),
+)
+
+# Not about testing or QA careers. Old URLs redirect to /blog/.
+OFF_TOPIC_IDS = {
+    "df129b4ce6b0",  # GitHub password fix
+    "262682c3da39",  # SaaS and cloud models
+    "43dca99aab75",  # delete git branches
+    "fbc3eeb73585",  # WebSockets
+    "742a6f37f2d2",  # non-QA interview prep
+    "e9e7d5f3809b",  # general software tools
+    "fbf248ceab79",  # Bluetooth on macOS
+    "94494646dcb4",  # tree command
+    "e2e71360b18e",  # MySQL setup
+    "1541fcd35e1e",  # OpenVPN on AWS
+    "f06591093a11",  # Git personal access token
+    "136b5ad1d66d",  # JavaScript debugging
+    "6d5e2e5ec201",  # Git ignore file tracking
+    "c19c232c5c28",  # Git internals
+    "cbf23d831619",  # Git rebase
+    "21a2ab85cac7",  # sorting algorithms
+}
 
 MONTHS = {
     "jan": 1, "feb": 2, "mar": 3, "apr": 4, "may": 5, "jun": 6,
@@ -235,7 +260,7 @@ def download_cover(post_key: str, url: str) -> str:
     return f"/assets/blog/{dest.name}"
 
 
-def page_chrome(title: str, description: str, canonical: str, body: str, extra_head: str = "") -> str:
+def page_chrome(title: str, description: str, canonical: str, body: str, extra_head: str = "", robots: str = "index,follow") -> str:
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -244,7 +269,7 @@ def page_chrome(title: str, description: str, canonical: str, body: str, extra_h
   <meta name="theme-color" content="#F6F7F5">
   <meta name="description" content="{html.escape(description)}">
   <meta name="author" content="Umair Haider">
-  <meta name="robots" content="index,follow">
+  <meta name="robots" content="{html.escape(robots)}">
   <link rel="canonical" href="{html.escape(canonical)}">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -274,7 +299,7 @@ def page_chrome(title: str, description: str, canonical: str, body: str, extra_h
         <a href="/#about">About</a><a href="/#experience">Experience</a><a href="/#work">Work</a><a href="/blog/">Writing</a>
       </nav>
       <div class="header-actions">
-        <a class="button button-small button-dark header-cta" href="/assets/Umair_Haider_CV.pdf" download>Download CV</a>
+        <a class="button button-small button-dark header-cta" href="/#contact">Book a 20-minute call</a>
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation">Menu</button>
       </div>
     </div>
@@ -304,7 +329,7 @@ def build_posts() -> list[dict]:
     for item in load_catalog():
         slug = item["slug"]
         key = post_id(slug)
-        if key in EXCLUDED_IDS:
+        if key in EXCLUDED_IDS or key in OFF_TOPIC_IDS:
             continue
         raw_path = RAW / f"{key}.md"
         rss_path = RSS_HTML / f"{key}.html"
@@ -351,10 +376,39 @@ def build_posts() -> list[dict]:
     return posts
 
 
-def write_blog(posts: list[dict]) -> None:
+def reset_blog_dir() -> None:
     BLOG.mkdir(exist_ok=True)
+    for child in BLOG.iterdir():
+        if child.is_dir():
+            shutil.rmtree(child)
+        elif child.name != "index.html":
+            child.unlink()
+
+
+def redirect_page(target: str, label: str) -> str:
+    return (
+        "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\">"
+        f"<meta http-equiv=\"refresh\" content=\"0; url={html.escape(target)}\">"
+        f"<title>Redirecting — {html.escape(label)}</title></head>"
+        f"<body><p>This page moved to <a href=\"{html.escape(target)}\">{html.escape(label)}</a>.</p></body></html>\n"
+    )
+
+
+def removed_routes() -> list[tuple[str, str]]:
+    routes = list(COMMENT_REDIRECTS)
+    for item in load_catalog():
+        key = post_id(item["slug"])
+        if key in OFF_TOPIC_IDS:
+            routes.append((key, readable_slug(item["slug"])))
+    return routes
+
+
+def write_blog(posts: list[dict]) -> None:
+    reset_blog_dir()
+    full_posts = [post for post in posts if not post["truncated"]]
+    preview_posts = [post for post in posts if post["truncated"]]
     cards = []
-    for post in posts:
+    for post in full_posts:
         cards.append(
             f"""<article class="blog-card">
               <time datetime="{html.escape(post['date'])}">{html.escape(post['date'])}</time>
@@ -364,17 +418,35 @@ def write_blog(posts: list[dict]) -> None:
               </div>
             </article>"""
         )
+    medium_cards = []
+    for post in preview_posts:
+        medium_cards.append(
+            f"""<article class="blog-card">
+              <time datetime="{html.escape(post['date'])}">{html.escape(post['date'])}</time>
+              <div>
+                <a href="{html.escape(post['url'])}" target="_blank" rel="noopener noreferrer"><h2>{html.escape(post['title'])}</h2></a>
+                <p>{html.escape(post['excerpt'])}</p>
+              </div>
+            </article>"""
+        )
     index_body = f"""
     <section class="blog-hero">
       <div class="container">
         <p class="eyebrow">WRITING</p>
         <h1>Notes on testing,<br><span class="serif-accent">automation, and QA.</span></h1>
-        <p class="hero-lede">Articles by Umair Haider. Each piece links back to the original Medium story.</p>
+        <p class="hero-lede">Full articles on this site, plus shorter Medium previews listed separately.</p>
       </div>
     </section>
     <section class="container">
       <div class="blog-list">
         {''.join(cards)}
+      </div>
+    </section>
+    <section class="container blog-more">
+      <h2>More on Medium</h2>
+      <p class="hero-lede">These stories are public previews. The full text is on Medium.</p>
+      <div class="blog-list">
+        {''.join(medium_cards)}
       </div>
     </section>
     """
@@ -395,10 +467,15 @@ def write_blog(posts: list[dict]) -> None:
     ))
 
     redirects = []
+    retired = []
     for post in posts:
         folder = BLOG / post["path"]
         folder.mkdir(exist_ok=True)
         redirects.append((post["id"], post["path"]))
+        local_url = f"{SITE}/blog/{post['path']}/"
+        full_text = not post["truncated"]
+        canonical = local_url if full_text else post["url"]
+        robots = "index,follow" if full_text else "noindex,follow"
         cover = ""
         if post["cover"]:
             cover = f'<img class="post-cover" src="{post["cover"]}" alt="Cover image for {html.escape(post["title"])}">'
@@ -420,51 +497,68 @@ def write_blog(posts: list[dict]) -> None:
                 "name": "Umair Haider",
                 "url": f"{SITE}/",
             },
-            "url": post["url"],
-            "mainEntityOfPage": post["url"],
+            "url": canonical,
+            "mainEntityOfPage": canonical,
             "image": f"{SITE}{post['cover']}" if post["cover"] else f"{SITE}/assets/og-image.png",
         }
         extra = f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>'
+        medium_note = (
+            f'<p class="medium-note">Also published on <a href="{html.escape(post["url"])}" target="_blank" rel="noopener noreferrer">Medium</a>.</p>'
+            if full_text
+            else f'<p class="medium-note">Read the full story on <a href="{html.escape(post["url"])}" target="_blank" rel="noopener noreferrer">Medium</a>.</p>'
+        )
         body = f"""
         <article class="post-shell">
           <div class="container">
             <p class="post-meta"><time datetime="{html.escape(post['date'])}">{html.escape(post['date'])}</time> · Umair Haider</p>
             <h1>{html.escape(post['title'])}</h1>
             {tag_row}
-            <p class="medium-note">Originally published on <a href="{html.escape(post['url'])}" target="_blank" rel="noopener noreferrer">Medium</a>.</p>
+            {medium_note}
             {cover}
             {preview}
             <div class="post-body">
               {post['html']}
             </div>
-            <p class="medium-note">Originally published on <a href="{html.escape(post['url'])}" target="_blank" rel="noopener noreferrer">Medium</a>.</p>
+            {medium_note}
+            <aside class="post-cta">
+              <h2>Need reliable release checks?</h2>
+              <p>Book a short call or hire me for a test suite audit, a Playwright framework, or monthly QA support.</p>
+              <div class="hero-actions">
+                <a class="button button-dark" href="/#contact">Book a call</a>
+                <a class="button button-ghost" href="/#contact">Hire me</a>
+              </div>
+            </aside>
           </div>
         </article>
         """
         (folder / "index.html").write_text(page_chrome(
             f"{post['title']} — Umair Haider",
             post["excerpt"] or post["title"],
-            post["url"],
+            canonical,
             body,
             extra,
+            robots,
         ))
         legacy = BLOG / post["id"]
         legacy.mkdir(exist_ok=True)
         target = f"/blog/{post['path']}/"
-        (legacy / "index.html").write_text(
-            "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\">"
-            f"<link rel=\"canonical\" href=\"{html.escape(post['url'])}\">"
-            f"<meta http-equiv=\"refresh\" content=\"0; url={target}\">"
-            f"<title>Redirecting — {html.escape(post['title'])}</title></head>"
-            f"<body><p>This article moved to <a href=\"{target}\">{html.escape(post['title'])}</a>.</p></body></html>\n"
-        )
-    write_vercel_redirects(redirects)
+        (legacy / "index.html").write_text(redirect_page(target, post["title"]))
+    for post_id_value, path in removed_routes():
+        retired.append((f"/blog/{post_id_value}", "/blog/"))
+        retired.append((f"/blog/{post_id_value}/", "/blog/"))
+        retired.append((f"/blog/{path}", "/blog/"))
+        retired.append((f"/blog/{path}/", "/blog/"))
+        for name in {post_id_value, path}:
+            folder = BLOG / name
+            folder.mkdir(exist_ok=True)
+            (folder / "index.html").write_text(redirect_page("/blog/", "Writing"))
+    write_vercel_redirects(redirects, retired)
 
 
 def update_homepage(posts: list[dict]) -> None:
     index = (ROOT / "index.html").read_text()
     items = []
-    for post in posts[:3]:
+    for post in [item for item in posts if not item["truncated"]][:3]:
         items.append(
             f"""<article class="writing-item">
               <time datetime="{html.escape(post['date'])}">{html.escape(post['date'])}</time>
@@ -481,18 +575,20 @@ def update_homepage(posts: list[dict]) -> None:
     (ROOT / "index.html").write_text(index)
 
 
-def write_vercel_redirects(redirects: list[tuple[str, str]]) -> None:
+def write_vercel_redirects(redirects: list[tuple[str, str]], retired: list[tuple[str, str]]) -> None:
     rules = []
     for post_id_value, path in redirects:
         rules.append({"source": f"/blog/{post_id_value}", "destination": f"/blog/{path}/", "permanent": True})
         rules.append({"source": f"/blog/{post_id_value}/", "destination": f"/blog/{path}/", "permanent": True})
+    for source, destination in retired:
+        rules.append({"source": source, "destination": destination, "permanent": True})
     (ROOT / "vercel.json").write_text(json.dumps({"redirects": rules}, indent=2) + "\n")
 
 
 def write_sitemap(posts: list[dict]) -> None:
     today = datetime.utcnow().strftime("%Y-%m-%d")
     entries = [(f"{SITE}/", today), (f"{SITE}/blog/", today)]
-    entries += [(f"{SITE}/blog/{post['path']}/", post["date"] or today) for post in posts]
+    entries += [(f"{SITE}/blog/{post['path']}/", post["date"] or today) for post in posts if not post["truncated"]]
     lines = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for url, lastmod in entries:
         lines.append("  <url>")
@@ -539,7 +635,8 @@ def write_llms(posts: list[dict]) -> None:
         "",
         "## Selected results",
         "",
-        "- Built 185 automated tests from scratch for Fabletics / TechStyle",
+        "- 1,000+ automated tests built across his career",
+        "- Built 185 automated tests from scratch on the Fabletics project",
         "- Cut full regression to about 20 minutes with 3 parallel CI lanes",
         "- Passed 39/39 UAT checks on production-backed data",
         "- Automated a 240-case B2B order workflow in 4 days",
@@ -561,7 +658,9 @@ def write_llms(posts: list[dict]) -> None:
         "",
     ]
     for post in posts:
-        lines.append(f"- {post['date']}: {post['title']} — https://www.umair-haider.com/blog/{post['path']}/ (original: {post['url']})")
+        if post["truncated"]:
+            continue
+        lines.append(f"- {post['date']}: {post['title']} — https://www.umair-haider.com/blog/{post['path']}/ (also on Medium: {post['url']})")
     lines.append("")
     (ROOT / "llms.txt").write_text("\n".join(lines))
 
@@ -575,8 +674,9 @@ def main() -> None:
     update_homepage(posts)
     write_sitemap(posts)
     write_llms(posts)
+    full = [post for post in posts if not post["truncated"]]
     truncated = [post["title"] for post in posts if post["truncated"]]
-    print(f"generated {len(posts)} posts; {len(truncated)} public previews")
+    print(f"generated {len(posts)} posts; {len(full)} full self-canonical; {len(truncated)} noindexed previews; {len(OFF_TOPIC_IDS)} off-topic removed")
     for title in truncated:
         print("preview:", title)
 

@@ -65,7 +65,7 @@ That command:
 3. Keeps previously saved public article text in `content/medium/raw/<post-id>.md`.
 4. Regenerates `/blog/`, each post page, the homepage “Latest writing” teaser, `sitemap.xml`, and `llms.txt`.
 
-Each post page sets `rel=canonical` to the original Medium URL and links back with “Originally published on Medium”.
+Full-text posts use a self-referencing canonical on this site and keep a small “Also published on Medium” link. Preview-only posts are `noindex,follow`, stay off `sitemap.xml` and `llms.txt`, and are listed on `/blog/` under “More on Medium”. Off-topic posts and Medium comments redirect to `/blog/`.
 
 If Medium only returns a member preview for a story, the site publishes that public preview and says so, with a link to the full Medium article. To replace a preview later, save the fuller public text to `content/medium/raw/<post-id>.md` and run `npm run generate:blog`.
 

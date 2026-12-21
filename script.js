@@ -23,6 +23,20 @@
     menuButton?.setAttribute('aria-label', 'Open navigation');
   }));
 
+  const contactForm = document.querySelector('#contact-form');
+  contactForm?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const data = new FormData(contactForm);
+    const name = String(data.get('name') || '').trim();
+    const email = String(data.get('email') || '').trim();
+    const message = String(data.get('message') || '').trim();
+    const subject = encodeURIComponent(`Portfolio note from ${name}`);
+    const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
+    const mailto = `mailto:umaircheema0210@gmail.com?subject=${subject}&body=${body}`;
+    contactForm.dataset.mailto = mailto;
+    window.location.href = mailto;
+  });
+
   filterButtons.forEach((button) => button.addEventListener('click', () => {
     const filter = button.dataset.filter;
     filterButtons.forEach((item) => {

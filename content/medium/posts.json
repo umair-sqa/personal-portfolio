@@ -37,24 +37,6 @@
     ]
   },
   {
-    "id": "df129b4ce6b0",
-    "path": "github-suddenly-rejecting-your-password-heres-the-fix-that-actually-works",
-    "slug": "github-suddenly-rejecting-your-password-heres-the-fix-that-actually-works-df129b4ce6b0",
-    "title": "GitHub Suddenly Rejecting Your Password? Here’s the Fix That Actually Works",
-    "date": "2026-09-21",
-    "url": "https://umairqa.medium.com/github-suddenly-rejecting-your-password-heres-the-fix-that-actually-works-df129b4ce6b0",
-    "cover": "/assets/blog/df129b4ce6b0.png",
-    "excerpt": "Git command: git clone https://github.com/example-org/example.git Then Git asks for your credentials. You enter your GitHub username and password. And suddenly: remote: Invalid…",
-    "truncated": true,
-    "source": "medium-fetch",
-    "tags": [
-      "automation",
-      "github",
-      "test-automation",
-      "git"
-    ]
-  },
-  {
     "id": "005d7f602412",
     "path": "the-boring-automation-revolution-why-the-best-automations-are-almost-invisible",
     "slug": "the-boring-automation-revolution-why-the-best-automations-are-almost-invisible-005d7f602412",
@@ -558,45 +540,6 @@
     "tags": []
   },
   {
-    "id": "262682c3da39",
-    "path": "saas-cloud-based-service-models",
-    "slug": "️-saas-cloud-based-service-models-262682c3da39",
-    "title": "☁️ SaaS & Cloud-Based Service Models",
-    "date": "2026-03-05",
-    "url": "https://umairqa.medium.com/️-saas-cloud-based-service-models-262682c3da39",
-    "cover": "/assets/blog/262682c3da39.png",
-    "excerpt": "Cloud computing provides different service models based on how much control you want vs how much is managed for you. At a high level: You Manage --------------------------…",
-    "truncated": true,
-    "source": "medium-fetch",
-    "tags": []
-  },
-  {
-    "id": "43dca99aab75",
-    "path": "how-to-delete-all-git-branches-except-main-or-master-the-smart-cleanup-guide",
-    "slug": "how-to-delete-all-git-branches-except-main-or-master-the-smart-cleanup-guide-43dca99aab75",
-    "title": "🧹 How to Delete All Git Branches Except `main` (or `master`) – The Smart Cleanup Guide",
-    "date": "2026-03-04",
-    "url": "https://umairqa.medium.com/how-to-delete-all-git-branches-except-main-or-master-the-smart-cleanup-guide-43dca99aab75",
-    "cover": "/assets/blog/43dca99aab75.png",
-    "excerpt": "If you’re like me, after a few sprints your local repo starts looking like a jungle 🌴 Old feature branches. Bug-fix branches. Experimental branches you swear you’ll come back to.…",
-    "truncated": true,
-    "source": "medium-fetch",
-    "tags": []
-  },
-  {
-    "id": "fbc3eeb73585",
-    "path": "understanding-websockets-and-wss-how-real-time-web-communication-works",
-    "slug": "understanding-websockets-and-wss-how-real-time-web-communication-works-fbc3eeb73585",
-    "title": "Understanding WebSockets and WSS: How Real-Time Web Communication Works",
-    "date": "2026-02-25",
-    "url": "https://umairqa.medium.com/understanding-websockets-and-wss-how-real-time-web-communication-works-fbc3eeb73585",
-    "cover": "/assets/blog/fbc3eeb73585.png",
-    "excerpt": "WebSockets (especially WSS) are a core technology for real-time communication on the web. Let’s break it down clearly so you understand both how they function and how to set one…",
-    "truncated": true,
-    "source": "medium-fetch",
-    "tags": []
-  },
-  {
     "id": "41b053076c56",
     "path": "how-playwright-actually-creates-a-connection-to-the-browser-code-level-internals",
     "slug": "how-playwright-actually-creates-a-connection-to-the-browser-code-level-internals-41b053076c56",
@@ -631,19 +574,6 @@
     "url": "https://umairqa.medium.com/10-best-websites-like-remotejobsfinder-to-find-remote-tech-jobs-qa-devops-js-61c6f8371db8",
     "cover": "",
     "excerpt": "QA engineer constantly on the lookout for flexibility and freedom, I’ve been down the rabbit hole of remote job hunting 🕵️‍♂️. One site I liked was RemoteJobsFinder.co — but you…",
-    "truncated": true,
-    "source": "medium-fetch",
-    "tags": []
-  },
-  {
-    "id": "742a6f37f2d2",
-    "path": "interview-prep-summary-strategy",
-    "slug": "interview-prep-summary-strategy-742a6f37f2d2",
-    "title": "✅ Interview Prep Summary & Strategy",
-    "date": "2025-07-23",
-    "url": "https://umairqa.medium.com/interview-prep-summary-strategy-742a6f37f2d2",
-    "cover": "/assets/blog/742a6f37f2d2.png",
-    "excerpt": "💡 1. Analysis of Technical Assessment Goal: Show clarity of thought, decision-making, and testing mindset. Prepare to explain: - Why did you choose a specific tool or approach…",
     "truncated": true,
     "source": "medium-fetch",
     "tags": []
@@ -701,32 +631,6 @@
     "tags": []
   },
   {
-    "id": "e9e7d5f3809b",
-    "path": "essential-tools-for-modern-software-development-a-curated-list",
-    "slug": "essential-tools-for-modern-software-development-a-curated-list-e9e7d5f3809b",
-    "title": "Essential Tools for Modern Software Development: A Curated List",
-    "date": "2025-05-12",
-    "url": "https://umairqa.medium.com/essential-tools-for-modern-software-development-a-curated-list-e9e7d5f3809b",
-    "cover": "/assets/blog/e9e7d5f3809b.jpg",
-    "excerpt": "In the ever-evolving landscape of software development, having the right tools in your arsenal can make all the difference. From ensuring code quality and automating deployments…",
-    "truncated": false,
-    "source": "medium-fetch",
-    "tags": []
-  },
-  {
-    "id": "fbf248ceab79",
-    "path": "how-to-monitor-and-fix-bluetooth-disconnection-issues-on-macos",
-    "slug": "️-how-to-monitor-and-fix-bluetooth-disconnection-issues-on-macos-fbf248ceab79",
-    "title": "🖥️ How to Monitor and Fix Bluetooth Disconnection Issues on macOS 🎧🔍",
-    "date": "2025-03-31",
-    "url": "https://umairqa.medium.com/️-how-to-monitor-and-fix-bluetooth-disconnection-issues-on-macos-fbf248ceab79",
-    "cover": "/assets/blog/fbf248ceab79.png",
-    "excerpt": "Bluetooth devices randomly disconnecting from your Mac? 😩 Whether it’s a headset, keyboard, or mouse, intermittent disconnections can be super frustrating. But don’t worry — I’ve…",
-    "truncated": true,
-    "source": "medium-fetch",
-    "tags": []
-  },
-  {
     "id": "acdd19b6c62b",
     "path": "everything-a-qa-needs-to-know-about-flutter",
     "slug": "everything-a-qa-needs-to-know-about-flutter-acdd19b6c62b",
@@ -779,19 +683,6 @@
     "tags": []
   },
   {
-    "id": "e2e71360b18e",
-    "path": "how-to-set-up-mysql-on-macos",
-    "slug": "how-to-set-up-mysql-on-macos-️-e2e71360b18e",
-    "title": "How to Set Up MySQL on macOS 🖥️",
-    "date": "2024-10-31",
-    "url": "https://umairqa.medium.com/how-to-set-up-mysql-on-macos-️-e2e71360b18e",
-    "cover": "/assets/blog/e2e71360b18e.jpg",
-    "excerpt": "Set up MySQL on macOS for QA, Testing & Development! Get your database environment ready in no time! Setting up MySQL on macOS isn’t as hard as you think — trust me, I’ve been…",
-    "truncated": true,
-    "source": "medium-fetch",
-    "tags": []
-  },
-  {
     "id": "0be628d1730c",
     "path": "exploring-qa-roles-what-does-it-take-to-succeed-in-software-testing",
     "slug": "exploring-qa-roles-what-does-it-take-to-succeed-in-software-testing-0be628d1730c",
@@ -805,19 +696,6 @@
     "tags": []
   },
   {
-    "id": "94494646dcb4",
-    "path": "boost-your-project-organization-using-the-tree-command-to-visualize-folder-structures",
-    "slug": "boost-your-project-organization-using-the-tree-command-to-visualize-folder-structures-94494646dcb4",
-    "title": "Boost Your Project Organization: Using the `Tree` Command to Visualize Folder Structures 📂",
-    "date": "2024-10-14",
-    "url": "https://umairqa.medium.com/boost-your-project-organization-using-the-tree-command-to-visualize-folder-structures-94494646dcb4",
-    "cover": "/assets/blog/94494646dcb4.png",
-    "excerpt": "Make Sense of Complex Project Directories with the Tree Command When working on complex automation projects, things can quickly get messy. Keeping track of all your folders and…",
-    "truncated": true,
-    "source": "medium-fetch",
-    "tags": []
-  },
-  {
     "id": "ceba54618c19",
     "path": "handling-iframes-in-testing-frameworks",
     "slug": "handling-iframes-in-testing-frameworks-ceba54618c19",
@@ -826,19 +704,6 @@
     "url": "https://umairqa.medium.com/handling-iframes-in-testing-frameworks-ceba54618c19",
     "cover": "/assets/blog/ceba54618c19.jpg",
     "excerpt": "If you’ve ever tried testing an application with iFrames, you probably know the frustration that comes with it. 😤 From selectors that don’t seem to work to elements that are…",
-    "truncated": true,
-    "source": "medium-fetch",
-    "tags": []
-  },
-  {
-    "id": "1541fcd35e1e",
-    "path": "launching-an-openvpn-instance-on-aws",
-    "slug": "launching-an-openvpn-instance-on-aws-1541fcd35e1e",
-    "title": "Launching an OpenVPN Instance on AWS🔐",
-    "date": "2024-10-04",
-    "url": "https://umairqa.medium.com/launching-an-openvpn-instance-on-aws-1541fcd35e1e",
-    "cover": "/assets/blog/1541fcd35e1e.png",
-    "excerpt": "Hello there! 👋 As a QA engineer, I often work with remote servers that require secure access, and having a VPN in place is crucial. When I first needed to set up a VPN, I thought…",
     "truncated": true,
     "source": "medium-fetch",
     "tags": []
@@ -1026,19 +891,6 @@
     "tags": []
   },
   {
-    "id": "f06591093a11",
-    "path": "how-to-add-a-personal-access-token-to-git-for-hassle-free-automation",
-    "slug": "how-to-add-a-personal-access-token-to-git-for-hassle-free-automation-f06591093a11",
-    "title": "How to Add a Personal Access Token to Git for Hassle-Free Automation 🚀",
-    "date": "2024-09-25",
-    "url": "https://umairqa.medium.com/how-to-add-a-personal-access-token-to-git-for-hassle-free-automation-f06591093a11",
-    "cover": "",
-    "excerpt": "Photo by Ehud Neuhaus on Unsplash If you’re like me (a QA engineer knee-deep in CI/CD pipelines 🛠️), you’ve probably run into the pain of needing to authenticate with Git…",
-    "truncated": true,
-    "source": "medium-fetch",
-    "tags": []
-  },
-  {
     "id": "0a33817989e4",
     "path": "how-a-qa-thinks-a-mindful-guide-to-software-quality",
     "slug": "how-a-qa-thinks-a-mindful-guide-to-software-quality-0a33817989e4",
@@ -1104,19 +956,6 @@
     "tags": []
   },
   {
-    "id": "136b5ad1d66d",
-    "path": "master-javascript-debugging-with-these-essential-tips",
-    "slug": "️-master-javascript-debugging-with-these-essential-tips-️-136b5ad1d66d",
-    "title": "🛠️ Master JavaScript Debugging with These Essential Tips 🛠️",
-    "date": "2024-09-18",
-    "url": "https://umairqa.medium.com/️-master-javascript-debugging-with-these-essential-tips-️-136b5ad1d66d",
-    "cover": "/assets/blog/136b5ad1d66d.jpg",
-    "excerpt": "JavaScript can be tricky, but with the right tools and techniques, you can easily spot and fix issues. In this article, we’re diving into the ultimate JS debugging tips to help…",
-    "truncated": true,
-    "source": "medium-fetch",
-    "tags": []
-  },
-  {
     "id": "276298f8b443",
     "path": "testing-graphql-with-postman-a-detailed-guide-for-qa-professionals",
     "slug": "testing-graphql-with-postman-a-detailed-guide-for-qa-professionals-276298f8b443",
@@ -1125,32 +964,6 @@
     "url": "https://umairqa.medium.com/testing-graphql-with-postman-a-detailed-guide-for-qa-professionals-276298f8b443",
     "cover": "/assets/blog/276298f8b443.jpg",
     "excerpt": "GraphQL has rapidly become a favorite for developers due to its flexibility in querying APIs. However, testing GraphQL (GQL) presents unique challenges, particularly for QA…",
-    "truncated": true,
-    "source": "medium-fetch",
-    "tags": []
-  },
-  {
-    "id": "6d5e2e5ec201",
-    "path": "git-hack-temporarily-ignore-file-tracking",
-    "slug": "git-hack-temporarily-ignore-file-tracking-6d5e2e5ec201",
-    "title": "Git Hack: Temporarily Ignore File Tracking",
-    "date": "2024-09-12",
-    "url": "https://umairqa.medium.com/git-hack-temporarily-ignore-file-tracking-6d5e2e5ec201",
-    "cover": "/assets/blog/6d5e2e5ec201.jpg",
-    "excerpt": "Git project, you may encounter situations where you need to ignore changes to certain tracked files temporarily. This can be particularly useful when you are making local tweaks…",
-    "truncated": true,
-    "source": "medium-fetch",
-    "tags": []
-  },
-  {
-    "id": "c19c232c5c28",
-    "path": "understanding-the-magic-behind-git-a-deep-dive-into-git-internals",
-    "slug": "understanding-the-magic-behind-git-a-deep-dive-into-git-internals-c19c232c5c28",
-    "title": "Understanding the Magic Behind Git: A Deep Dive into Git Internals",
-    "date": "2024-09-10",
-    "url": "https://umairqa.medium.com/understanding-the-magic-behind-git-a-deep-dive-into-git-internals-c19c232c5c28",
-    "cover": "/assets/blog/c19c232c5c28.jpg",
-    "excerpt": "Git, a distributed version control system, has revolutionized the way developers collaborate on projects. But how does it actually work under the hood? While most developers and…",
     "truncated": true,
     "source": "medium-fetch",
     "tags": []
@@ -1177,19 +990,6 @@
     "url": "https://umairqa.medium.com/tackling-jest-import-errors-how-to-fix-the-defaults-headache-c0b310c7cfad",
     "cover": "",
     "excerpt": "Photo by Markus Spiske on Unsplash If you’re deep into writing tests with Jest and hit a roadblock with an import error like this: import { defaults } from 'jest-config';…",
-    "truncated": true,
-    "source": "medium-fetch",
-    "tags": []
-  },
-  {
-    "id": "cbf23d831619",
-    "path": "flattening-commits-with-git-rebase",
-    "slug": "flattening-commits-with-git-rebase-cbf23d831619",
-    "title": "Flattening Commits with Git Rebase",
-    "date": "2024-09-04",
-    "url": "https://umairqa.medium.com/flattening-commits-with-git-rebase-cbf23d831619",
-    "cover": "/assets/blog/cbf23d831619.jpg",
-    "excerpt": "Git is essential to modern software development, especially when collaborating on large projects. One common task that developers often need to do is “flattening” commits. This…",
     "truncated": true,
     "source": "medium-fetch",
     "tags": []
@@ -1255,19 +1055,6 @@
     "url": "https://umairqa.medium.com/white-box-testing-a-comprehensive-guide-a70bc4c5288e",
     "cover": "",
     "excerpt": "White box testing, also known as clear box testing, glass box testing, or structural testing, is a software testing methodology that focuses on verifying the internal structures,…",
-    "truncated": false,
-    "source": "medium-fetch",
-    "tags": []
-  },
-  {
-    "id": "21a2ab85cac7",
-    "path": "the-ultimate-guide-to-sorting-algorithms",
-    "slug": "the-ultimate-guide-to-sorting-algorithms-21a2ab85cac7",
-    "title": "The Ultimate Guide to Sorting Algorithms",
-    "date": "2024-07-08",
-    "url": "https://umairqa.medium.com/the-ultimate-guide-to-sorting-algorithms-21a2ab85cac7",
-    "cover": "",
-    "excerpt": "Sorting algorithms are fundamental in computer science and arrange data in a specific order. They come in many forms, each with its strengths and weaknesses. This guide covers…",
     "truncated": false,
     "source": "medium-fetch",
     "tags": []
