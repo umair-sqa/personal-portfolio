@@ -59,8 +59,8 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
 .primary-nav a:hover, .footer-links a:hover { color: var(--accent-ink); }
 .header-actions { display: flex; align-items: center; gap: 12px; }
 .menu-toggle {
-  display: none; width: 42px; height: 42px; border: 1px solid var(--line);
-  background: transparent; color: var(--ink); cursor: pointer;
+  display: none; min-width: 42px; height: 42px; padding: 0 12px; border: 1px solid var(--line);
+  background: transparent; color: var(--ink); font: 700 15px var(--sans); white-space: nowrap; cursor: pointer;
 }
 .button {
   display: inline-flex; align-items: center; justify-content: center; gap: 10px;
@@ -105,7 +105,10 @@ h1, h2, h3, p { margin-top: 0; }
 .photo-slot {
   margin: 0; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow);
 }
-.photo-slot img { display: block; width: 100%; height: auto; }
+.photo-slot img {
+  display: block; width: min(80%, 320px); height: auto; aspect-ratio: 1; margin: 36px auto;
+  object-fit: cover; clip-path: circle(48.5%);
+}
 .photo-slot figcaption { padding: 12px 14px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); }
 .stats-strip { background: var(--surface); border-block: 1px solid var(--line); }
 .stats-run { height: 4px; background: var(--paper-2); }
@@ -114,7 +117,7 @@ h1, h2, h3, p { margin-top: 0; }
 .stats-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; padding: 28px 0; }
 .stat { position: relative; padding-right: 28px; }
 .stat strong { display: block; font: 800 clamp(28px, 3vw, 40px)/1 var(--display); letter-spacing: -0.04em; }
-.stat span { display: block; margin-top: 8px; color: var(--muted); font-size: 14px; }
+.stat > span { display: block; margin-top: 8px; color: var(--muted); font-size: 14px; }
 .check {
   position: absolute; top: 4px; right: 0; width: 22px; height: 22px;
   display: grid; place-items: center; border-radius: 50%;

@@ -3,7 +3,7 @@
     "url": "https://umairqa.medium.com/ai-writes-65-of-our-code-now-who-decides-what-correct-means-5db980e4dfe3",
     "slug": "ai-writes-65-of-our-code-now-who-decides-what-correct-means-5db980e4dfe3",
     "lastmod": "2026-12-21",
-    "title": "AI Writes 65% of Our Code Now. Who Decides What \u201cCorrect\u201d Means?",
+    "title": "AI Writes 65% of Our Code Now. Who Decides What “Correct” Means?",
     "tags": [
       "software-testing",
       "quality-assurance",
@@ -56,8 +56,8 @@
     "lastmod": "2024-09-29"
   },
   {
-    "url": "https://umairqa.medium.com/writing-a-database-test-plan-for-a-version-change-\ufe0f-a-qas-guide-8adf7b1d6002",
-    "slug": "writing-a-database-test-plan-for-a-version-change-\ufe0f-a-qas-guide-8adf7b1d6002",
+    "url": "https://umairqa.medium.com/writing-a-database-test-plan-for-a-version-change-️-a-qas-guide-8adf7b1d6002",
+    "slug": "writing-a-database-test-plan-for-a-version-change-️-a-qas-guide-8adf7b1d6002",
     "lastmod": "2024-09-28"
   },
   {
@@ -136,11 +136,6 @@
     "lastmod": "2025-06-13"
   },
   {
-    "url": "https://umairqa.medium.com/i-literally-tell-chatgpt-to-use-middle-level-english-to-write-and-it-is-not-considered-ai-generated-5cd6ba99849a",
-    "slug": "i-literally-tell-chatgpt-to-use-middle-level-english-to-write-and-it-is-not-considered-ai-generated-5cd6ba99849a",
-    "lastmod": "2025-06-13"
-  },
-  {
     "url": "https://umairqa.medium.com/getting-started-with-playwright-installation-setup-and-your-first-test-241782d65765",
     "slug": "getting-started-with-playwright-installation-setup-and-your-first-test-241782d65765",
     "lastmod": "2025-06-24"
@@ -156,8 +151,8 @@
     "lastmod": "2025-03-14"
   },
   {
-    "url": "https://umairqa.medium.com/\ufe0f-how-to-monitor-and-fix-bluetooth-disconnection-issues-on-macos-fbf248ceab79",
-    "slug": "\ufe0f-how-to-monitor-and-fix-bluetooth-disconnection-issues-on-macos-fbf248ceab79",
+    "url": "https://umairqa.medium.com/️-how-to-monitor-and-fix-bluetooth-disconnection-issues-on-macos-fbf248ceab79",
+    "slug": "️-how-to-monitor-and-fix-bluetooth-disconnection-issues-on-macos-fbf248ceab79",
     "lastmod": "2025-03-31"
   },
   {
@@ -166,8 +161,8 @@
     "lastmod": "2025-03-27"
   },
   {
-    "url": "https://umairqa.medium.com/\ufe0f-saas-cloud-based-service-models-262682c3da39",
-    "slug": "\ufe0f-saas-cloud-based-service-models-262682c3da39",
+    "url": "https://umairqa.medium.com/️-saas-cloud-based-service-models-262682c3da39",
+    "slug": "️-saas-cloud-based-service-models-262682c3da39",
     "lastmod": "2026-03-05"
   },
   {
@@ -191,13 +186,13 @@
     "lastmod": "2024-10-14"
   },
   {
-    "url": "https://umairqa.medium.com/\ufe0f-daily-dealings-of-dev-and-qa-the-balancing-act-of-bugs-and-features-142a4ae5f43c",
-    "slug": "\ufe0f-daily-dealings-of-dev-and-qa-the-balancing-act-of-bugs-and-features-142a4ae5f43c",
+    "url": "https://umairqa.medium.com/️-daily-dealings-of-dev-and-qa-the-balancing-act-of-bugs-and-features-142a4ae5f43c",
+    "slug": "️-daily-dealings-of-dev-and-qa-the-balancing-act-of-bugs-and-features-142a4ae5f43c",
     "lastmod": "2024-11-01"
   },
   {
-    "url": "https://umairqa.medium.com/how-to-set-up-mysql-on-macos-\ufe0f-e2e71360b18e",
-    "slug": "how-to-set-up-mysql-on-macos-\ufe0f-e2e71360b18e",
+    "url": "https://umairqa.medium.com/how-to-set-up-mysql-on-macos-️-e2e71360b18e",
+    "slug": "how-to-set-up-mysql-on-macos-️-e2e71360b18e",
     "lastmod": "2024-10-31"
   },
   {
@@ -218,11 +213,6 @@
   {
     "url": "https://umairqa.medium.com/playwright-network-interception-a-complete-guide-to-mocking-modifying-and-monitoring-api-80a0a7698816",
     "slug": "playwright-network-interception-a-complete-guide-to-mocking-modifying-and-monitoring-api-80a0a7698816",
-    "lastmod": "2026-07-27"
-  },
-  {
-    "url": "https://umairqa.medium.com/great-roadmap-100ab862af1f",
-    "slug": "great-roadmap-100ab862af1f",
     "lastmod": "2026-07-27"
   },
   {
@@ -330,7 +320,7 @@
     "url": "https://umairqa.medium.com/scalable-playwright-test-architecture-fixtures-page-objects-api-layers-and-enterprise-720c1dcbb1e4",
     "slug": "scalable-playwright-test-architecture-fixtures-page-objects-api-layers-and-enterprise-720c1dcbb1e4",
     "lastmod": "2026-08-17",
-    "title": "Scalable Playwright Test Architecture: Fixtures, Page Objects, API Layers, and Enterprise\u2026",
+    "title": "Scalable Playwright Test Architecture: Fixtures, Page Objects, API Layers, and Enterprise…",
     "tags": [
       "playwright-test",
       "automation",
@@ -343,7 +333,7 @@
     "url": "https://umairqa.medium.com/api-contract-testing-for-automation-engineers-openapi-playwright-postman-and-rest-api-c44ba90a9059",
     "slug": "api-contract-testing-for-automation-engineers-openapi-playwright-postman-and-rest-api-c44ba90a9059",
     "lastmod": "2026-08-12",
-    "title": "API Contract Testing for Automation Engineers: OpenAPI, Playwright, Postman, and REST API\u2026",
+    "title": "API Contract Testing for Automation Engineers: OpenAPI, Playwright, Postman, and REST API…",
     "tags": [
       "test-automation",
       "playwright-test",
@@ -369,7 +359,7 @@
     "url": "https://umairqa.medium.com/playwright-fixtures-and-test-architecture-a-complete-guide-to-building-scalable-automation-12b4e7fac8ac",
     "slug": "playwright-fixtures-and-test-architecture-a-complete-guide-to-building-scalable-automation-12b4e7fac8ac",
     "lastmod": "2026-08-07",
-    "title": "Playwright Fixtures and Test Architecture: A Complete Guide to Building Scalable Automation\u2026",
+    "title": "Playwright Fixtures and Test Architecture: A Complete Guide to Building Scalable Automation…",
     "tags": [
       "playwright-test",
       "automation-testing",
@@ -382,7 +372,7 @@
     "url": "https://umairqa.medium.com/claude-can-drive-the-browser-now-heres-how-i-d-use-it-as-a-tester-631827c2937d",
     "slug": "claude-can-drive-the-browser-now-heres-how-i-d-use-it-as-a-tester-631827c2937d",
     "lastmod": "2026-12-19",
-    "title": "Claude Can Drive the Browser Now. Here\u2019s How I\u2019d Use It as a Tester.",
+    "title": "Claude Can Drive the Browser Now. Here’s How I’d Use It as a Tester.",
     "tags": [
       "playwright-automation",
       "claude-code",
@@ -411,7 +401,7 @@
     "url": "https://umairqa.medium.com/github-suddenly-rejecting-your-password-heres-the-fix-that-actually-works-df129b4ce6b0",
     "slug": "github-suddenly-rejecting-your-password-heres-the-fix-that-actually-works-df129b4ce6b0",
     "lastmod": "2026-09-21",
-    "title": "GitHub Suddenly Rejecting Your Password? Here\u2019s the Fix That Actually Works",
+    "title": "GitHub Suddenly Rejecting Your Password? Here’s the Fix That Actually Works",
     "tags": [
       "automation",
       "github",
@@ -451,8 +441,8 @@
     "lastmod": "2024-09-04"
   },
   {
-    "url": "https://umairqa.medium.com/\ufe0f-master-javascript-debugging-with-these-essential-tips-\ufe0f-136b5ad1d66d",
-    "slug": "\ufe0f-master-javascript-debugging-with-these-essential-tips-\ufe0f-136b5ad1d66d",
+    "url": "https://umairqa.medium.com/️-master-javascript-debugging-with-these-essential-tips-️-136b5ad1d66d",
+    "slug": "️-master-javascript-debugging-with-these-essential-tips-️-136b5ad1d66d",
     "lastmod": "2024-09-18"
   },
   {

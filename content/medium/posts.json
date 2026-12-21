@@ -298,19 +298,6 @@
     "tags": []
   },
   {
-    "id": "100ab862af1f",
-    "path": "great-roadmap",
-    "slug": "great-roadmap-100ab862af1f",
-    "title": "Experienced SDET skilled in JavaScript, Python, Cypress, Playwright, CI/CD, Jenkins, Git, Selenium, API testing, Postgres, and MySQL, for robust QA automation.",
-    "date": "2026-07-27",
-    "url": "https://umairqa.medium.com/great-roadmap-100ab862af1f",
-    "cover": "",
-    "excerpt": "Great roadmap! I especially like that it's built around active recall and deliberate practice instead of just following the documentation. One suggestion I'd add is a section on…",
-    "truncated": false,
-    "source": "medium-fetch",
-    "tags": []
-  },
-  {
     "id": "a6d284d19208",
     "path": "api-authentication-in-postman-mastering-basic-auth-bearer-tokens-oauth-2-0-api-keys-and-jwt",
     "slug": "api-authentication-in-postman-mastering-basic-auth-bearer-tokens-oauth-2-0-api-keys-and-jwt-a6d284d19208",
@@ -697,19 +684,6 @@
     "cover": "/assets/blog/a5b7ce73608f.png",
     "excerpt": "End-to-end testing made easy with Patrol! 🧰 1. Prerequisites Before you begin, make sure your environment is ready: flutter --version ✅ Also install: - Android Studio (with…",
     "truncated": true,
-    "source": "medium-fetch",
-    "tags": []
-  },
-  {
-    "id": "5cd6ba99849a",
-    "path": "i-literally-tell-chatgpt-to-use-middle-level-english-to-write-and-it-is-not-considered-ai-generated",
-    "slug": "i-literally-tell-chatgpt-to-use-middle-level-english-to-write-and-it-is-not-considered-ai-generated-5cd6ba99849a",
-    "title": "Experienced SDET skilled in JavaScript, Python, Cypress, Playwright, CI/CD, Jenkins, Git, Selenium, API testing, Postgres, and MySQL, for robust QA automation.",
-    "date": "2025-06-13",
-    "url": "https://umairqa.medium.com/i-literally-tell-chatgpt-to-use-middle-level-english-to-write-and-it-is-not-considered-ai-generated-5cd6ba99849a",
-    "cover": "",
-    "excerpt": "ChatGPT to use middle-level English to write and it is not considered AI generated",
-    "truncated": false,
     "source": "medium-fetch",
     "tags": []
   },

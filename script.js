@@ -36,27 +36,6 @@
   const reveal = (element) => element.classList.add('is-visible');
   const markCheck = (element) => element.querySelectorAll('.check').forEach((check) => check.classList.add('is-on'));
 
-  const countUp = (stat) => {
-    const value = stat.querySelector('.stat-value');
-    if (!value || reduceMotion) return;
-    const finalText = value.textContent.trim();
-    const match = finalText.match(/(\d+(?:\.\d+)?)/);
-    if (!match) return;
-    const target = Number(match[1]);
-    const prefix = finalText.slice(0, match.index);
-    const suffix = finalText.slice(match.index + match[1].length);
-    const start = performance.now();
-    const duration = 900;
-    const tick = (now) => {
-      const progress = Math.min(1, (now - start) / duration);
-      const current = Math.round(target * progress);
-      value.textContent = `${prefix}${current}${suffix}`;
-      if (progress < 1) requestAnimationFrame(tick);
-      else value.textContent = finalText;
-    };
-    requestAnimationFrame(tick);
-  };
-
   if (reduceMotion || !('IntersectionObserver' in window)) {
     document.querySelectorAll('.reveal').forEach(reveal);
     document.querySelectorAll('.check').forEach((check) => check.classList.add('is-on'));
@@ -71,7 +50,6 @@
       reveal(target);
       if (target.matches('[data-run]')) {
         target.querySelector('.stats-run')?.classList.add('is-running');
-        target.querySelectorAll('.stat').forEach(countUp);
         markCheck(target);
       }
       if (target.matches('.case-grid')) markCheck(target);

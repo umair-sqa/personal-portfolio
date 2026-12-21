@@ -96,7 +96,7 @@ test('structured data names the person and public profiles', async ({ page }) =>
 test('blog index and a post keep Medium as the canonical source', async ({ page }) => {
   await page.goto('/blog/');
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Notes on testing');
-  await expect(page.locator('.blog-card')).toHaveCount(96);
+  await expect(page.locator('.blog-card')).toHaveCount(94);
   await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', /og-image\.png$/);
   const indexLd = JSON.parse(await page.locator('script[type="application/ld+json"]').first().textContent());
   expect(indexLd['@type']).toBe('CollectionPage');
@@ -111,6 +111,32 @@ test('blog index and a post keep Medium as the canonical source', async ({ page 
   expect(data['@type']).toBe('BlogPosting');
   expect(data.author.name).toBe('Umair Haider');
   expect(data.headline).toMatch(/Claude Can Drive the Browser/);
+});
+
+test('Medium comments are not published as posts', async ({ request }) => {
+  for (const path of ['/blog/', '/sitemap.xml', '/llms.txt']) {
+    const body = await (await request.get(path)).text();
+    expect(body).not.toMatch(/great-roadmap|i-literally-tell-chatgpt/);
+  }
+  expect((await request.get('/blog/great-roadmap/')).status()).toBe(404);
+});
+
+test('headline stats show final values at full size', async ({ page }) => {
+  const values = page.locator('.stat-value');
+  expect(await values.allTextContents()).toEqual(['5+', '185', '~20-min', '80%', '40%']);
+  const size = await values.first().evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
+  expect(size).toBeGreaterThanOrEqual(28);
+});
+
+test('hero uses a real portrait', async ({ page }) => {
+  await expect(page.getByRole('img', { name: 'Portrait of Umair Haider' })).toBeVisible();
+  await expect(page.locator('[src*="umair-photo"]')).toHaveCount(0);
+});
+
+test('mobile menu label fits inside its button', async ({ page }) => {
+  test.skip((page.viewportSize()?.width ?? 1024) > 700, 'Mobile only');
+  const fits = await page.locator('.menu-toggle').evaluate((el) => el.scrollWidth <= el.clientWidth);
+  expect(fits).toBe(true);
 });
 
 test('old blog id URLs point at the readable slug', async ({ page }) => {

@@ -17,6 +17,9 @@ COVERS = ROOT / "assets" / "blog"
 BLOG = ROOT / "blog"
 SITE = "https://www.umair-haider.com"
 
+# Medium lists comments on other people's stories as posts. Keep them off the site.
+EXCLUDED_IDS = {"100ab862af1f", "5cd6ba99849a"}
+
 MONTHS = {
     "jan": 1, "feb": 2, "mar": 3, "apr": 4, "may": 5, "jun": 6,
     "jul": 7, "aug": 8, "sep": 9, "oct": 10, "nov": 11, "dec": 12,
@@ -301,6 +304,8 @@ def build_posts() -> list[dict]:
     for item in load_catalog():
         slug = item["slug"]
         key = post_id(slug)
+        if key in EXCLUDED_IDS:
+            continue
         raw_path = RAW / f"{key}.md"
         rss_path = RSS_HTML / f"{key}.html"
         if not raw_path.exists() and not rss_path.exists():
@@ -326,10 +331,6 @@ def build_posts() -> list[dict]:
         else:
             body_html = markdown_to_html(body_md)
             source = "medium-fetch"
-        if not title or title.lower().startswith("http") or len(body_html) < 40:
-            # Skip profile comments that are not articles.
-            if "great roadmap" in (body_md or "").lower() and not title:
-                continue
         body_html = localize_remote_images(body_html, key)
         local_cover = download_cover(key, cover)
         posts.append({

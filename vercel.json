@@ -191,16 +191,6 @@
       "permanent": true
     },
     {
-      "source": "/blog/100ab862af1f",
-      "destination": "/blog/great-roadmap/",
-      "permanent": true
-    },
-    {
-      "source": "/blog/100ab862af1f/",
-      "destination": "/blog/great-roadmap/",
-      "permanent": true
-    },
-    {
       "source": "/blog/a6d284d19208",
       "destination": "/blog/api-authentication-in-postman-mastering-basic-auth-bearer-tokens-oauth-2-0-api-keys-and-jwt/",
       "permanent": true
@@ -498,16 +488,6 @@
     {
       "source": "/blog/a5b7ce73608f/",
       "destination": "/blog/patrol-setup-guide-for-flutter/",
-      "permanent": true
-    },
-    {
-      "source": "/blog/5cd6ba99849a",
-      "destination": "/blog/i-literally-tell-chatgpt-to-use-middle-level-english-to-write-and-it-is-not-considered-ai-generated/",
-      "permanent": true
-    },
-    {
-      "source": "/blog/5cd6ba99849a/",
-      "destination": "/blog/i-literally-tell-chatgpt-to-use-middle-level-english-to-write-and-it-is-not-considered-ai-generated/",
       "permanent": true
     },
     {
