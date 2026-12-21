@@ -1,0 +1,563 @@
+[
+  {
+    "url": "https://umairqa.medium.com/ai-writes-65-of-our-code-now-who-decides-what-correct-means-5db980e4dfe3",
+    "slug": "ai-writes-65-of-our-code-now-who-decides-what-correct-means-5db980e4dfe3",
+    "lastmod": "2026-12-21",
+    "title": "AI Writes 65% of Our Code Now. Who Decides What \u201cCorrect\u201d Means?",
+    "tags": [
+      "software-testing",
+      "quality-assurance",
+      "ai-in-testing",
+      "test-automation"
+    ],
+    "pubDate": "Mon, 21 Dec 2026 05:39:33 GMT"
+  },
+  {
+    "url": "https://umairqa.medium.com/10-best-websites-like-remotejobsfinder-to-find-remote-tech-jobs-qa-devops-js-61c6f8371db8",
+    "slug": "10-best-websites-like-remotejobsfinder-to-find-remote-tech-jobs-qa-devops-js-61c6f8371db8",
+    "lastmod": "2025-10-21"
+  },
+  {
+    "url": "https://umairqa.medium.com/the-boring-automation-revolution-why-the-best-automations-are-almost-invisible-005d7f602412",
+    "slug": "the-boring-automation-revolution-why-the-best-automations-are-almost-invisible-005d7f602412",
+    "lastmod": "2026-08-27",
+    "title": "The Boring Automation Revolution: Why the Best Automations Are Almost Invisible",
+    "tags": [
+      "future-of-work",
+      "automation",
+      "digital-transformation",
+      "workflow-automation"
+    ],
+    "pubDate": "Thu, 27 Aug 2026 08:36:57 GMT"
+  },
+  {
+    "url": "https://umairqa.medium.com/gray-box-testing-a-comprehensive-guide-b2bf131d4bb3",
+    "slug": "gray-box-testing-a-comprehensive-guide-b2bf131d4bb3",
+    "lastmod": "2024-08-19"
+  },
+  {
+    "url": "https://umairqa.medium.com/black-box-testing-a-comprehensive-guide-d658a074d639",
+    "slug": "black-box-testing-a-comprehensive-guide-d658a074d639",
+    "lastmod": "2024-08-19"
+  },
+  {
+    "url": "https://umairqa.medium.com/white-box-testing-a-comprehensive-guide-a70bc4c5288e",
+    "slug": "white-box-testing-a-comprehensive-guide-a70bc4c5288e",
+    "lastmod": "2024-08-19"
+  },
+  {
+    "url": "https://umairqa.medium.com/enterprise-grade-playwright-framework-in-typescript-step-by-step-guide-b2fbbef36212",
+    "slug": "enterprise-grade-playwright-framework-in-typescript-step-by-step-guide-b2fbbef36212",
+    "lastmod": "2025-07-01"
+  },
+  {
+    "url": "https://umairqa.medium.com/mastering-api-testing-from-basics-to-advanced-with-devtools-postman-7e12021d5a37",
+    "slug": "mastering-api-testing-from-basics-to-advanced-with-devtools-postman-7e12021d5a37",
+    "lastmod": "2024-09-29"
+  },
+  {
+    "url": "https://umairqa.medium.com/writing-a-database-test-plan-for-a-version-change-\ufe0f-a-qas-guide-8adf7b1d6002",
+    "slug": "writing-a-database-test-plan-for-a-version-change-\ufe0f-a-qas-guide-8adf7b1d6002",
+    "lastmod": "2024-09-28"
+  },
+  {
+    "url": "https://umairqa.medium.com/running-tests-across-different-browsers-with-selenium-bf825de241c7",
+    "slug": "running-tests-across-different-browsers-with-selenium-bf825de241c7",
+    "lastmod": "2024-09-27"
+  },
+  {
+    "url": "https://umairqa.medium.com/mastering-test-automation-with-robot-framework-a-complete-roadmap-3e04112f88a1",
+    "slug": "mastering-test-automation-with-robot-framework-a-complete-roadmap-3e04112f88a1",
+    "lastmod": "2024-09-27"
+  },
+  {
+    "url": "https://umairqa.medium.com/using-keywords-and-variables-in-robot-framework-reusable-test-components-98607e95731e",
+    "slug": "using-keywords-and-variables-in-robot-framework-reusable-test-components-98607e95731e",
+    "lastmod": "2024-09-27"
+  },
+  {
+    "url": "https://umairqa.medium.com/scaling-and-optimizing-your-automation-suite-c332b7760003",
+    "slug": "scaling-and-optimizing-your-automation-suite-c332b7760003",
+    "lastmod": "2024-09-27"
+  },
+  {
+    "url": "https://umairqa.medium.com/creating-your-first-test-case-with-robot-framework-b7e6d980d3d1",
+    "slug": "creating-your-first-test-case-with-robot-framework-b7e6d980d3d1",
+    "lastmod": "2024-09-27"
+  },
+  {
+    "url": "https://umairqa.medium.com/integrating-robot-framework-with-ci-cd-pipelines-a388cbb61098",
+    "slug": "integrating-robot-framework-with-ci-cd-pipelines-a388cbb61098",
+    "lastmod": "2024-09-27"
+  },
+  {
+    "url": "https://umairqa.medium.com/setting-up-test-reports-and-logging-in-robot-framework-2208ee7314bc",
+    "slug": "setting-up-test-reports-and-logging-in-robot-framework-2208ee7314bc",
+    "lastmod": "2024-09-27"
+  },
+  {
+    "url": "https://umairqa.medium.com/installing-robot-framework-and-setting-up-your-environment-6ff914015776",
+    "slug": "installing-robot-framework-and-setting-up-your-environment-6ff914015776",
+    "lastmod": "2024-09-27"
+  },
+  {
+    "url": "https://umairqa.medium.com/how-to-add-a-personal-access-token-to-git-for-hassle-free-automation-f06591093a11",
+    "slug": "how-to-add-a-personal-access-token-to-git-for-hassle-free-automation-f06591093a11",
+    "lastmod": "2024-09-25"
+  },
+  {
+    "url": "https://umairqa.medium.com/how-a-qa-thinks-a-mindful-guide-to-software-quality-0a33817989e4",
+    "slug": "how-a-qa-thinks-a-mindful-guide-to-software-quality-0a33817989e4",
+    "lastmod": "2024-09-24"
+  },
+  {
+    "url": "https://umairqa.medium.com/css-path-selectors-for-automation-engineers-mastering-element-targeting-from-basics-to-advanced-5195c51f8056",
+    "slug": "css-path-selectors-for-automation-engineers-mastering-element-targeting-from-basics-to-advanced-5195c51f8056",
+    "lastmod": "2024-09-23"
+  },
+  {
+    "url": "https://umairqa.medium.com/mastering-xpath-a-detailed-guide-from-basics-to-advanced-9973268ff3ac",
+    "slug": "mastering-xpath-a-detailed-guide-from-basics-to-advanced-9973268ff3ac",
+    "lastmod": "2024-09-21"
+  },
+  {
+    "url": "https://umairqa.medium.com/a-deep-dive-into-playwright-how-it-works-and-why-its-a-game-changer-in-browser-automation-ddd48768d0de",
+    "slug": "a-deep-dive-into-playwright-how-it-works-and-why-its-a-game-changer-in-browser-automation-ddd48768d0de",
+    "lastmod": "2024-09-28"
+  },
+  {
+    "url": "https://umairqa.medium.com/automation-vs-automation-testing-whats-the-difference-74de7850dc92",
+    "slug": "automation-vs-automation-testing-whats-the-difference-74de7850dc92",
+    "lastmod": "2024-09-20"
+  },
+  {
+    "url": "https://umairqa.medium.com/patrol-setup-guide-for-flutter-a5b7ce73608f",
+    "slug": "patrol-setup-guide-for-flutter-a5b7ce73608f",
+    "lastmod": "2025-06-13"
+  },
+  {
+    "url": "https://umairqa.medium.com/i-literally-tell-chatgpt-to-use-middle-level-english-to-write-and-it-is-not-considered-ai-generated-5cd6ba99849a",
+    "slug": "i-literally-tell-chatgpt-to-use-middle-level-english-to-write-and-it-is-not-considered-ai-generated-5cd6ba99849a",
+    "lastmod": "2025-06-13"
+  },
+  {
+    "url": "https://umairqa.medium.com/getting-started-with-playwright-installation-setup-and-your-first-test-241782d65765",
+    "slug": "getting-started-with-playwright-installation-setup-and-your-first-test-241782d65765",
+    "lastmod": "2025-06-24"
+  },
+  {
+    "url": "https://umairqa.medium.com/future-trends-in-automation-testing-tools-c956b7891a32",
+    "slug": "future-trends-in-automation-testing-tools-c956b7891a32",
+    "lastmod": "2025-03-14"
+  },
+  {
+    "url": "https://umairqa.medium.com/a-comprehensive-analysis-of-automation-tools-in-software-testing-15ba685ca90e",
+    "slug": "a-comprehensive-analysis-of-automation-tools-in-software-testing-15ba685ca90e",
+    "lastmod": "2025-03-14"
+  },
+  {
+    "url": "https://umairqa.medium.com/\ufe0f-how-to-monitor-and-fix-bluetooth-disconnection-issues-on-macos-fbf248ceab79",
+    "slug": "\ufe0f-how-to-monitor-and-fix-bluetooth-disconnection-issues-on-macos-fbf248ceab79",
+    "lastmod": "2025-03-31"
+  },
+  {
+    "url": "https://umairqa.medium.com/everything-a-qa-needs-to-know-about-flutter-acdd19b6c62b",
+    "slug": "everything-a-qa-needs-to-know-about-flutter-acdd19b6c62b",
+    "lastmod": "2025-03-27"
+  },
+  {
+    "url": "https://umairqa.medium.com/\ufe0f-saas-cloud-based-service-models-262682c3da39",
+    "slug": "\ufe0f-saas-cloud-based-service-models-262682c3da39",
+    "lastmod": "2026-03-05"
+  },
+  {
+    "url": "https://umairqa.medium.com/how-to-delete-all-git-branches-except-main-or-master-the-smart-cleanup-guide-43dca99aab75",
+    "slug": "how-to-delete-all-git-branches-except-main-or-master-the-smart-cleanup-guide-43dca99aab75",
+    "lastmod": "2026-03-04"
+  },
+  {
+    "url": "https://umairqa.medium.com/understanding-websockets-and-wss-how-real-time-web-communication-works-fbc3eeb73585",
+    "slug": "understanding-websockets-and-wss-how-real-time-web-communication-works-fbc3eeb73585",
+    "lastmod": "2026-02-25"
+  },
+  {
+    "url": "https://umairqa.medium.com/exploring-qa-roles-what-does-it-take-to-succeed-in-software-testing-0be628d1730c",
+    "slug": "exploring-qa-roles-what-does-it-take-to-succeed-in-software-testing-0be628d1730c",
+    "lastmod": "2024-10-16"
+  },
+  {
+    "url": "https://umairqa.medium.com/boost-your-project-organization-using-the-tree-command-to-visualize-folder-structures-94494646dcb4",
+    "slug": "boost-your-project-organization-using-the-tree-command-to-visualize-folder-structures-94494646dcb4",
+    "lastmod": "2024-10-14"
+  },
+  {
+    "url": "https://umairqa.medium.com/\ufe0f-daily-dealings-of-dev-and-qa-the-balancing-act-of-bugs-and-features-142a4ae5f43c",
+    "slug": "\ufe0f-daily-dealings-of-dev-and-qa-the-balancing-act-of-bugs-and-features-142a4ae5f43c",
+    "lastmod": "2024-11-01"
+  },
+  {
+    "url": "https://umairqa.medium.com/how-to-set-up-mysql-on-macos-\ufe0f-e2e71360b18e",
+    "slug": "how-to-set-up-mysql-on-macos-\ufe0f-e2e71360b18e",
+    "lastmod": "2024-10-31"
+  },
+  {
+    "url": "https://umairqa.medium.com/configuring-web-server-in-playwright-for-end-to-end-testing-db3dda8415b4",
+    "slug": "configuring-web-server-in-playwright-for-end-to-end-testing-db3dda8415b4",
+    "lastmod": "2025-05-14"
+  },
+  {
+    "url": "https://umairqa.medium.com/essential-tools-for-modern-software-development-a-curated-list-e9e7d5f3809b",
+    "slug": "essential-tools-for-modern-software-development-a-curated-list-e9e7d5f3809b",
+    "lastmod": "2025-05-12"
+  },
+  {
+    "url": "https://umairqa.medium.com/playwright-browser-contexts-the-complete-guide-to-test-isolation-multi-user-testing-and-scalable-47a8f965fce9",
+    "slug": "playwright-browser-contexts-the-complete-guide-to-test-isolation-multi-user-testing-and-scalable-47a8f965fce9",
+    "lastmod": "2026-07-28"
+  },
+  {
+    "url": "https://umairqa.medium.com/playwright-network-interception-a-complete-guide-to-mocking-modifying-and-monitoring-api-80a0a7698816",
+    "slug": "playwright-network-interception-a-complete-guide-to-mocking-modifying-and-monitoring-api-80a0a7698816",
+    "lastmod": "2026-07-27"
+  },
+  {
+    "url": "https://umairqa.medium.com/great-roadmap-100ab862af1f",
+    "slug": "great-roadmap-100ab862af1f",
+    "lastmod": "2026-07-27"
+  },
+  {
+    "url": "https://umairqa.medium.com/api-authentication-in-postman-mastering-basic-auth-bearer-tokens-oauth-2-0-api-keys-and-jwt-a6d284d19208",
+    "slug": "api-authentication-in-postman-mastering-basic-auth-bearer-tokens-oauth-2-0-api-keys-and-jwt-a6d284d19208",
+    "lastmod": "2026-07-26"
+  },
+  {
+    "url": "https://umairqa.medium.com/postman-for-api-testing-a-complete-guide-for-beginners-to-advanced-automation-engineers-77bea87fe5c6",
+    "slug": "postman-for-api-testing-a-complete-guide-for-beginners-to-advanced-automation-engineers-77bea87fe5c6",
+    "lastmod": "2026-07-25"
+  },
+  {
+    "url": "https://umairqa.medium.com/debugging-flaky-tests-in-playwright-root-causes-detection-strategies-and-permanent-fixes-ca480a123876",
+    "slug": "debugging-flaky-tests-in-playwright-root-causes-detection-strategies-and-permanent-fixes-ca480a123876",
+    "lastmod": "2026-07-24"
+  },
+  {
+    "url": "https://umairqa.medium.com/playwright-reporting-deep-dive-html-reports-allure-trace-viewer-screenshots-videos-custom-aec8169afeea",
+    "slug": "playwright-reporting-deep-dive-html-reports-allure-trace-viewer-screenshots-videos-custom-aec8169afeea",
+    "lastmod": "2026-07-23"
+  },
+  {
+    "url": "https://umairqa.medium.com/playwright-page-object-model-pom-designing-scalable-maintainable-and-enterprise-ready-test-4a424c50dfe2",
+    "slug": "playwright-page-object-model-pom-designing-scalable-maintainable-and-enterprise-ready-test-4a424c50dfe2",
+    "lastmod": "2026-07-23"
+  },
+  {
+    "url": "https://umairqa.medium.com/playwright-test-projects-cross-browser-testing-device-emulation-environment-management-and-24d65c1a0893",
+    "slug": "playwright-test-projects-cross-browser-testing-device-emulation-environment-management-and-24d65c1a0893",
+    "lastmod": "2026-07-22"
+  },
+  {
+    "url": "https://umairqa.medium.com/advanced-playwright-configuration-building-a-production-ready-playwright-config-js-656476c84546",
+    "slug": "advanced-playwright-configuration-building-a-production-ready-playwright-config-js-656476c84546",
+    "lastmod": "2026-07-21"
+  },
+  {
+    "url": "https://umairqa.medium.com/playwright-reporting-deep-dive-html-reports-allure-trace-viewer-screenshots-videos-and-custom-22e3e77db6bc",
+    "slug": "playwright-reporting-deep-dive-html-reports-allure-trace-viewer-screenshots-videos-and-custom-22e3e77db6bc",
+    "lastmod": "2026-07-20"
+  },
+  {
+    "url": "https://umairqa.medium.com/playwright-visual-testing-a-complete-guide-to-screenshot-comparison-and-ui-regression-testing-de21101bbb6b",
+    "slug": "playwright-visual-testing-a-complete-guide-to-screenshot-comparison-and-ui-regression-testing-de21101bbb6b",
+    "lastmod": "2026-08-06",
+    "title": "Playwright Visual Testing: A Complete Guide to Screenshot Comparison and UI Regression Testing",
+    "tags": [
+      "automation-testing",
+      "automation",
+      "playwright-test",
+      "test-automation"
+    ],
+    "pubDate": "Thu, 06 Aug 2026 08:27:01 GMT"
+  },
+  {
+    "url": "https://umairqa.medium.com/playwright-network-interception-a-complete-guide-to-mocking-modifying-and-monitoring-api-traffic-c31b73e1852f",
+    "slug": "playwright-network-interception-a-complete-guide-to-mocking-modifying-and-monitoring-api-traffic-c31b73e1852f",
+    "lastmod": "2026-08-05",
+    "title": "Playwright Network Interception: A Complete Guide to Mocking, Modifying, and Monitoring API Traffic",
+    "tags": [
+      "automation",
+      "playwright-test",
+      "test-automation",
+      "automation-testing"
+    ],
+    "pubDate": "Wed, 05 Aug 2026 04:43:10 GMT"
+  },
+  {
+    "url": "https://umairqa.medium.com/playwright-apirequestcontext-a-complete-guide-to-fast-scalable-api-testing-and-ui-integration-898f7d278199",
+    "slug": "playwright-apirequestcontext-a-complete-guide-to-fast-scalable-api-testing-and-ui-integration-898f7d278199",
+    "lastmod": "2026-08-04"
+  },
+  {
+    "url": "https://umairqa.medium.com/playwright-mobile-testing-a-complete-guide-to-responsive-device-emulation-and-cross-platform-08fe3d1ec6be",
+    "slug": "playwright-mobile-testing-a-complete-guide-to-responsive-device-emulation-and-cross-platform-08fe3d1ec6be",
+    "lastmod": "2026-08-03"
+  },
+  {
+    "url": "https://umairqa.medium.com/playwright-shadow-dom-the-complete-guide-to-testing-web-components-in-modern-applications-471a00e77529",
+    "slug": "playwright-shadow-dom-the-complete-guide-to-testing-web-components-in-modern-applications-471a00e77529",
+    "lastmod": "2026-08-02"
+  },
+  {
+    "url": "https://umairqa.medium.com/playwright-multiple-tabs-and-popups-a-complete-guide-to-multi-window-automation-c8473ec1363f",
+    "slug": "playwright-multiple-tabs-and-popups-a-complete-guide-to-multi-window-automation-c8473ec1363f",
+    "lastmod": "2026-08-01"
+  },
+  {
+    "url": "https://umairqa.medium.com/playwright-iframes-the-complete-guide-to-testing-embedded-content-in-modern-web-applications-a514ca9ae5c6",
+    "slug": "playwright-iframes-the-complete-guide-to-testing-embedded-content-in-modern-web-applications-a514ca9ae5c6",
+    "lastmod": "2026-07-31"
+  },
+  {
+    "url": "https://umairqa.medium.com/playwright-hooks-the-complete-guide-to-beforeeach-aftereach-beforeall-afterall-and-lifecycle-1401bd55f7a7",
+    "slug": "playwright-hooks-the-complete-guide-to-beforeeach-aftereach-beforeall-afterall-and-lifecycle-1401bd55f7a7",
+    "lastmod": "2026-07-31"
+  },
+  {
+    "url": "https://umairqa.medium.com/playwright-file-upload-and-download-testing-a-complete-guide-for-modern-test-automation-da048df1837f",
+    "slug": "playwright-file-upload-and-download-testing-a-complete-guide-for-modern-test-automation-da048df1837f",
+    "lastmod": "2026-07-29"
+  },
+  {
+    "url": "https://umairqa.medium.com/scalable-playwright-test-architecture-fixtures-page-objects-api-layers-and-enterprise-720c1dcbb1e4",
+    "slug": "scalable-playwright-test-architecture-fixtures-page-objects-api-layers-and-enterprise-720c1dcbb1e4",
+    "lastmod": "2026-08-17",
+    "title": "Scalable Playwright Test Architecture: Fixtures, Page Objects, API Layers, and Enterprise\u2026",
+    "tags": [
+      "playwright-test",
+      "automation",
+      "automation-testing",
+      "test-automation"
+    ],
+    "pubDate": "Mon, 17 Aug 2026 07:22:01 GMT"
+  },
+  {
+    "url": "https://umairqa.medium.com/api-contract-testing-for-automation-engineers-openapi-playwright-postman-and-rest-api-c44ba90a9059",
+    "slug": "api-contract-testing-for-automation-engineers-openapi-playwright-postman-and-rest-api-c44ba90a9059",
+    "lastmod": "2026-08-12",
+    "title": "API Contract Testing for Automation Engineers: OpenAPI, Playwright, Postman, and REST API\u2026",
+    "tags": [
+      "test-automation",
+      "playwright-test",
+      "automation-testing",
+      "automation"
+    ],
+    "pubDate": "Wed, 12 Aug 2026 06:11:06 GMT"
+  },
+  {
+    "url": "https://umairqa.medium.com/playwright-api-testing-with-apirequestcontext-build-a-scalable-rest-api-automation-framework-590646272337",
+    "slug": "playwright-api-testing-with-apirequestcontext-build-a-scalable-rest-api-automation-framework-590646272337",
+    "lastmod": "2026-08-09",
+    "title": "Playwright API Testing with APIRequestContext: Build a Scalable REST API Automation Framework",
+    "tags": [
+      "automation",
+      "playwright-test",
+      "test-automation",
+      "api"
+    ],
+    "pubDate": "Sun, 09 Aug 2026 06:52:27 GMT"
+  },
+  {
+    "url": "https://umairqa.medium.com/playwright-fixtures-and-test-architecture-a-complete-guide-to-building-scalable-automation-12b4e7fac8ac",
+    "slug": "playwright-fixtures-and-test-architecture-a-complete-guide-to-building-scalable-automation-12b4e7fac8ac",
+    "lastmod": "2026-08-07",
+    "title": "Playwright Fixtures and Test Architecture: A Complete Guide to Building Scalable Automation\u2026",
+    "tags": [
+      "playwright-test",
+      "automation-testing",
+      "automation",
+      "test-automation"
+    ],
+    "pubDate": "Fri, 07 Aug 2026 14:05:16 GMT"
+  },
+  {
+    "url": "https://umairqa.medium.com/claude-can-drive-the-browser-now-heres-how-i-d-use-it-as-a-tester-631827c2937d",
+    "slug": "claude-can-drive-the-browser-now-heres-how-i-d-use-it-as-a-tester-631827c2937d",
+    "lastmod": "2026-12-19",
+    "title": "Claude Can Drive the Browser Now. Here\u2019s How I\u2019d Use It as a Tester.",
+    "tags": [
+      "playwright-automation",
+      "claude-code",
+      "artificial-intelligence",
+      "software-testing",
+      "test-automation"
+    ],
+    "pubDate": "Sat, 19 Dec 2026 20:46:43 GMT"
+  },
+  {
+    "url": "https://umairqa.medium.com/the-ultimate-guide-to-sorting-algorithms-21a2ab85cac7",
+    "slug": "the-ultimate-guide-to-sorting-algorithms-21a2ab85cac7",
+    "lastmod": "2024-09-04"
+  },
+  {
+    "url": "https://umairqa.medium.com/an-inside-look-at-playwright-agents-the-architecture-of-autonomous-browsing-1ab0d98e20de",
+    "slug": "an-inside-look-at-playwright-agents-the-architecture-of-autonomous-browsing-1ab0d98e20de",
+    "lastmod": "2025-11-10"
+  },
+  {
+    "url": "https://umairqa.medium.com/how-playwright-actually-creates-a-connection-to-the-browser-code-level-internals-41b053076c56",
+    "slug": "how-playwright-actually-creates-a-connection-to-the-browser-code-level-internals-41b053076c56",
+    "lastmod": "2025-12-10"
+  },
+  {
+    "url": "https://umairqa.medium.com/github-suddenly-rejecting-your-password-heres-the-fix-that-actually-works-df129b4ce6b0",
+    "slug": "github-suddenly-rejecting-your-password-heres-the-fix-that-actually-works-df129b4ce6b0",
+    "lastmod": "2026-09-21",
+    "title": "GitHub Suddenly Rejecting Your Password? Here\u2019s the Fix That Actually Works",
+    "tags": [
+      "automation",
+      "github",
+      "test-automation",
+      "git"
+    ],
+    "pubDate": "Mon, 21 Sep 2026 10:58:39 GMT"
+  },
+  {
+    "url": "https://umairqa.medium.com/defining-quality-and-assurance-a-comprehensive-overview-03f31547d40a",
+    "slug": "defining-quality-and-assurance-a-comprehensive-overview-03f31547d40a",
+    "lastmod": "2024-08-29"
+  },
+  {
+    "url": "https://umairqa.medium.com/the-importance-of-test-oracles-and-effective-test-prioritization-strategies-94f699210e84",
+    "slug": "the-importance-of-test-oracles-and-effective-test-prioritization-strategies-94f699210e84",
+    "lastmod": "2024-08-29"
+  },
+  {
+    "url": "https://umairqa.medium.com/understanding-the-magic-behind-git-a-deep-dive-into-git-internals-c19c232c5c28",
+    "slug": "understanding-the-magic-behind-git-a-deep-dive-into-git-internals-c19c232c5c28",
+    "lastmod": "2024-09-10"
+  },
+  {
+    "url": "https://umairqa.medium.com/handling-test-case-failures-like-a-pro-a-step-by-step-guide-bd899cc8cd06",
+    "slug": "handling-test-case-failures-like-a-pro-a-step-by-step-guide-bd899cc8cd06",
+    "lastmod": "2024-09-05"
+  },
+  {
+    "url": "https://umairqa.medium.com/tackling-jest-import-errors-how-to-fix-the-defaults-headache-c0b310c7cfad",
+    "slug": "tackling-jest-import-errors-how-to-fix-the-defaults-headache-c0b310c7cfad",
+    "lastmod": "2024-09-05"
+  },
+  {
+    "url": "https://umairqa.medium.com/flattening-commits-with-git-rebase-cbf23d831619",
+    "slug": "flattening-commits-with-git-rebase-cbf23d831619",
+    "lastmod": "2024-09-04"
+  },
+  {
+    "url": "https://umairqa.medium.com/\ufe0f-master-javascript-debugging-with-these-essential-tips-\ufe0f-136b5ad1d66d",
+    "slug": "\ufe0f-master-javascript-debugging-with-these-essential-tips-\ufe0f-136b5ad1d66d",
+    "lastmod": "2024-09-18"
+  },
+  {
+    "url": "https://umairqa.medium.com/testing-graphql-with-postman-a-detailed-guide-for-qa-professionals-276298f8b443",
+    "slug": "testing-graphql-with-postman-a-detailed-guide-for-qa-professionals-276298f8b443",
+    "lastmod": "2024-09-16"
+  },
+  {
+    "url": "https://umairqa.medium.com/git-hack-temporarily-ignore-file-tracking-6d5e2e5ec201",
+    "slug": "git-hack-temporarily-ignore-file-tracking-6d5e2e5ec201",
+    "lastmod": "2024-09-12"
+  },
+  {
+    "url": "https://umairqa.medium.com/handling-iframes-in-testing-frameworks-ceba54618c19",
+    "slug": "handling-iframes-in-testing-frameworks-ceba54618c19",
+    "lastmod": "2024-10-07"
+  },
+  {
+    "url": "https://umairqa.medium.com/launching-an-openvpn-instance-on-aws-1541fcd35e1e",
+    "slug": "launching-an-openvpn-instance-on-aws-1541fcd35e1e",
+    "lastmod": "2024-10-04"
+  },
+  {
+    "url": "https://umairqa.medium.com/exploring-typical-issues-found-in-api-testing-8841d1b0bb5e",
+    "slug": "exploring-typical-issues-found-in-api-testing-8841d1b0bb5e",
+    "lastmod": "2024-10-03"
+  },
+  {
+    "url": "https://umairqa.medium.com/handling-shadow-dom-in-testing-frameworks-e3c8b72c5bbb",
+    "slug": "handling-shadow-dom-in-testing-frameworks-e3c8b72c5bbb",
+    "lastmod": "2024-10-03"
+  },
+  {
+    "url": "https://umairqa.medium.com/larger-scale-software-development-from-qa-to-dev-with-a-scrum-twist-634dd409c515",
+    "slug": "larger-scale-software-development-from-qa-to-dev-with-a-scrum-twist-634dd409c515",
+    "lastmod": "2024-10-01"
+  },
+  {
+    "url": "https://umairqa.medium.com/setting-up-your-e2e-testing-framework-with-pactum-and-jest-0566d9d51e61",
+    "slug": "setting-up-your-e2e-testing-framework-with-pactum-and-jest-0566d9d51e61",
+    "lastmod": "2024-10-01"
+  },
+  {
+    "url": "https://umairqa.medium.com/interview-prep-summary-strategy-742a6f37f2d2",
+    "slug": "interview-prep-summary-strategy-742a6f37f2d2",
+    "lastmod": "2025-07-23"
+  },
+  {
+    "url": "https://umairqa.medium.com/ai-agents-are-overhyped-heres-the-truth-from-a-qa-engineer-s-perspective-86a9b7b9d9d3",
+    "slug": "ai-agents-are-overhyped-heres-the-truth-from-a-qa-engineer-s-perspective-86a9b7b9d9d3",
+    "lastmod": "2026-04-09"
+  },
+  {
+    "url": "https://umairqa.medium.com/beyond-bug-counts-what-actually-measures-a-qa-engineers-productivity-75a22b80db94",
+    "slug": "beyond-bug-counts-what-actually-measures-a-qa-engineers-productivity-75a22b80db94",
+    "lastmod": "2026-07-06"
+  },
+  {
+    "url": "https://umairqa.medium.com/tetris-manual-testing-beyond-blocks-fall-correctly-30-areas-every-qa-engineer-should-master-5e1f7225a25f",
+    "slug": "tetris-manual-testing-beyond-blocks-fall-correctly-30-areas-every-qa-engineer-should-master-5e1f7225a25f",
+    "lastmod": "2026-07-02"
+  },
+  {
+    "url": "https://umairqa.medium.com/authentication-testing-beyond-successful-login-30-areas-every-qa-engineer-should-master-b6e5f4f0f68c",
+    "slug": "authentication-testing-beyond-successful-login-30-areas-every-qa-engineer-should-master-b6e5f4f0f68c",
+    "lastmod": "2026-06-30"
+  },
+  {
+    "url": "https://umairqa.medium.com/session-testing-beyond-login-22-areas-every-qa-engineer-should-master-d94480736cc3",
+    "slug": "session-testing-beyond-login-22-areas-every-qa-engineer-should-master-d94480736cc3",
+    "lastmod": "2026-06-27"
+  },
+  {
+    "url": "https://umairqa.medium.com/authentication-strategies-in-playwright-storage-state-api-login-oauth-mfa-and-session-789d940d27db",
+    "slug": "authentication-strategies-in-playwright-storage-state-api-login-oauth-mfa-and-session-789d940d27db",
+    "lastmod": "2026-07-19"
+  },
+  {
+    "url": "https://umairqa.medium.com/mocking-apis-in-playwright-a-complete-guide-to-route-interception-har-replay-and-api-mocking-c3d56452f620",
+    "slug": "mocking-apis-in-playwright-a-complete-guide-to-route-interception-har-replay-and-api-mocking-c3d56452f620",
+    "lastmod": "2026-07-18"
+  },
+  {
+    "url": "https://umairqa.medium.com/playwright-memory-leaks-causes-detection-prevention-and-performance-optimization-6dfaf2f6bcd0",
+    "slug": "playwright-memory-leaks-causes-detection-prevention-and-performance-optimization-6dfaf2f6bcd0",
+    "lastmod": "2026-07-17"
+  },
+  {
+    "url": "https://umairqa.medium.com/scaling-playwright-to-10-000-tests-enterprise-architecture-parallel-execution-and-ci-best-07b7e2097921",
+    "slug": "scaling-playwright-to-10-000-tests-enterprise-architecture-parallel-execution-and-ci-best-07b7e2097921",
+    "lastmod": "2026-07-16"
+  },
+  {
+    "url": "https://umairqa.medium.com/understanding-playwright-fixtures-the-complete-guide-to-dependency-injection-lifecycle-and-e476a21ae6eb",
+    "slug": "understanding-playwright-fixtures-the-complete-guide-to-dependency-injection-lifecycle-and-e476a21ae6eb",
+    "lastmod": "2026-07-15"
+  },
+  {
+    "url": "https://umairqa.medium.com/how-playwright-auto-waiting-actually-works-the-secret-behind-stable-end-to-end-tests-94defd992613",
+    "slug": "how-playwright-auto-waiting-actually-works-the-secret-behind-stable-end-to-end-tests-94defd992613",
+    "lastmod": "2026-07-14"
+  },
+  {
+    "url": "https://umairqa.medium.com/how-playwright-finds-elements-internally-a-deep-dive-into-locators-auto-waiting-and-reliable-69095e3c2eb7",
+    "slug": "how-playwright-finds-elements-internally-a-deep-dive-into-locators-auto-waiting-and-reliable-69095e3c2eb7",
+    "lastmod": "2026-07-13"
+  }
+]

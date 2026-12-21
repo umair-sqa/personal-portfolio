@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f3ee">
+  <meta name="description" content="Modern automation engineering is no longer about writing a collection of UI scripts and running them whenever a release is ready. Enterprise applications are increasingly…">
+  <meta name="author" content="Umair Haider">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://umairqa.medium.com/playwright-fixtures-and-test-architecture-a-complete-guide-to-building-scalable-automation-12b4e7fac8ac">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Playwright Fixtures and Test Architecture: A Complete Guide to Building Scalable Automation Frameworks — Umair Haider">
+  <meta property="og:description" content="Modern automation engineering is no longer about writing a collection of UI scripts and running them whenever a release is ready. Enterprise applications are increasingly…">
+  <meta property="og:url" content="https://umairqa.medium.com/playwright-fixtures-and-test-architecture-a-complete-guide-to-building-scalable-automation-12b4e7fac8ac">
+  <meta property="og:image" content="https://www.umair-haider.com/assets/og-image.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Playwright Fixtures and Test Architecture: A Complete Guide to Building Scalable Automation Frameworks — Umair Haider">
+  <meta name="twitter:description" content="Modern automation engineering is no longer about writing a collection of UI scripts and running them whenever a release is ready. Enterprise applications are increasingly…">
+  <title>Playwright Fixtures and Test Architecture: A Complete Guide to Building Scalable Automation Frameworks — Umair Haider</title>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Playwright Fixtures and Test Architecture: A Complete Guide to Building Scalable Automation Frameworks", "datePublished": "2026-08-07", "author": {"@type": "Person", "name": "Umair Haider", "url": "https://www.umair-haider.com/"}, "url": "https://umairqa.medium.com/playwright-fixtures-and-test-architecture-a-complete-guide-to-building-scalable-automation-12b4e7fac8ac", "mainEntityOfPage": "https://umairqa.medium.com/playwright-fixtures-and-test-architecture-a-complete-guide-to-building-scalable-automation-12b4e7fac8ac", "image": "https://www.umair-haider.com/assets/blog/12b4e7fac8ac.png"}</script>
+  <link rel="stylesheet" href="/styles.css">
+  <script>try{const t=localStorage.getItem('portfolio-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark'}catch(e){}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="wordmark" href="/" aria-label="Umair Haider, home"><span class="wordmark-mark">UH</span><span>Umair Haider<span class="wordmark-dot">.</span></span></a>
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+        <a href="/#about">About</a><a href="/#experience">Experience</a><a href="/#work">Work</a><a href="/blog/">Writing</a>
+      </nav>
+      <div class="header-actions">
+        <button class="theme-toggle" type="button" aria-label="Switch to dark theme" title="Toggle colour theme"><svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.6 8.6 0 1 0 20.5 14.2Z"/></svg></button>
+        <a class="button button-small button-dark header-cta" href="mailto:umaircheema0210@gmail.com">Let's talk <span aria-hidden="true">↗</span></a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation"><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    
+        <article class="post-shell">
+          <div class="container">
+            <p class="post-meta"><time datetime="2026-08-07">2026-08-07</time> · Umair Haider</p>
+            <h1>Playwright Fixtures and Test Architecture: A Complete Guide to Building Scalable Automation Frameworks</h1>
+            <div class="tag-row-light"><span>playwright-test</span><span>automation-testing</span><span>automation</span><span>test-automation</span></div>
+            <p class="medium-note">Originally published on <a href="https://umairqa.medium.com/playwright-fixtures-and-test-architecture-a-complete-guide-to-building-scalable-automation-12b4e7fac8ac" target="_blank" rel="noopener noreferrer">Medium</a>.</p>
+            <img class="post-cover" src="/assets/blog/12b4e7fac8ac.png" alt="Cover image for Playwright Fixtures and Test Architecture: A Complete Guide to Building Scalable Automation Frameworks">
+            <p class="preview-note">Medium shows only a public preview of this member story. The full article is on <a href="https://umairqa.medium.com/playwright-fixtures-and-test-architecture-a-complete-guide-to-building-scalable-automation-12b4e7fac8ac" target="_blank" rel="noopener noreferrer">Medium</a>.</p>
+            <div class="post-body">
+              <p>Modern automation engineering is no longer about writing a collection of UI scripts and running them whenever a release is ready. Enterprise applications are increasingly distributed across web frontends, REST APIs, microservices, third-party integrations, cloud infrastructure, and multiple deployment environments. As the system grows, the automation framework must grow with it.</p>
+<p>This creates an important engineering problem:</p>
+<p>How do you build Playwright tests that remain maintainable when the test suite grows from dozens of tests to hundreds or thousands?</p>
+<p>The answer is not simply more Page Objects.</p>
+<p>A scalable Playwright framework needs a deliberate architecture for managing browser contexts, authentication, API clients, test data, configuration, reusable workflows, cleanup, and dependencies. Playwright’s fixtures provide one of the most powerful mechanisms for achieving this.</p>
+<p>Fixtures allow test dependencies to be created, configured, shared, and cleaned up in a controlled lifecycle. When combined with Page Objects, APIRequestContext, environment configuration, and CI/CD practices, they provide the foundation for a professional automation framework.</p>
+<p>This article explores how to design that architecture using modern JavaScript, Playwright, REST APIs, JSON, HTTP, Bash, and realistic enterprise scenarios.</p>
+            </div>
+            <p class="medium-note">Originally published on <a href="https://umairqa.medium.com/playwright-fixtures-and-test-architecture-a-complete-guide-to-building-scalable-automation-12b4e7fac8ac" target="_blank" rel="noopener noreferrer">Medium</a>.</p>
+          </div>
+        </article>
+        
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-main"><a class="wordmark footer-wordmark" href="/"><span class="wordmark-mark">UH</span><span>Umair Haider<span class="wordmark-dot">.</span></span></a><p>Senior QA Automation Engineer.<br>Playwright, TypeScript, remote.</p><div class="footer-links"><a href="https://github.com/umair-sqa" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/umairqa/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="https://umairqa.medium.com/" target="_blank" rel="noopener noreferrer">Medium ↗</a><a href="/blog/">Writing ↗</a><a href="/assets/Umair_Haider_CV.pdf" download>CV ↓</a><a href="mailto:umaircheema0210@gmail.com">Email ↗</a></div></div>
+    <div class="container footer-bottom"><span>© <span id="current-year">2026</span> UMAIR HAIDER</span><span>DESIGNED WITH INTENTION. BUILT FOR CLARITY.</span><a href="#main">BACK TO TOP ↑</a></div>
+  </footer>
+  <script src="/script.js" defer></script>
+</body>
+</html>

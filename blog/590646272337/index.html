@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f3ee">
+  <meta name="description" content="Modern test automation is no longer limited to clicking buttons in a browser. Enterprise applications are distributed systems where a single user action can trigger multiple HTTP…">
+  <meta name="author" content="Umair Haider">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://umairqa.medium.com/playwright-api-testing-with-apirequestcontext-build-a-scalable-rest-api-automation-framework-590646272337">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Playwright API Testing with APIRequestContext: Build a Scalable REST API Automation Framework — Umair Haider">
+  <meta property="og:description" content="Modern test automation is no longer limited to clicking buttons in a browser. Enterprise applications are distributed systems where a single user action can trigger multiple HTTP…">
+  <meta property="og:url" content="https://umairqa.medium.com/playwright-api-testing-with-apirequestcontext-build-a-scalable-rest-api-automation-framework-590646272337">
+  <meta property="og:image" content="https://www.umair-haider.com/assets/og-image.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Playwright API Testing with APIRequestContext: Build a Scalable REST API Automation Framework — Umair Haider">
+  <meta name="twitter:description" content="Modern test automation is no longer limited to clicking buttons in a browser. Enterprise applications are distributed systems where a single user action can trigger multiple HTTP…">
+  <title>Playwright API Testing with APIRequestContext: Build a Scalable REST API Automation Framework — Umair Haider</title>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Playwright API Testing with APIRequestContext: Build a Scalable REST API Automation Framework", "datePublished": "2026-08-09", "author": {"@type": "Person", "name": "Umair Haider", "url": "https://www.umair-haider.com/"}, "url": "https://umairqa.medium.com/playwright-api-testing-with-apirequestcontext-build-a-scalable-rest-api-automation-framework-590646272337", "mainEntityOfPage": "https://umairqa.medium.com/playwright-api-testing-with-apirequestcontext-build-a-scalable-rest-api-automation-framework-590646272337", "image": "https://www.umair-haider.com/assets/og-image.svg"}</script>
+  <link rel="stylesheet" href="/styles.css">
+  <script>try{const t=localStorage.getItem('portfolio-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark'}catch(e){}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="wordmark" href="/" aria-label="Umair Haider, home"><span class="wordmark-mark">UH</span><span>Umair Haider<span class="wordmark-dot">.</span></span></a>
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+        <a href="/#about">About</a><a href="/#experience">Experience</a><a href="/#work">Work</a><a href="/blog/">Writing</a>
+      </nav>
+      <div class="header-actions">
+        <button class="theme-toggle" type="button" aria-label="Switch to dark theme" title="Toggle colour theme"><svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.6 8.6 0 1 0 20.5 14.2Z"/></svg></button>
+        <a class="button button-small button-dark header-cta" href="mailto:umaircheema0210@gmail.com">Let's talk <span aria-hidden="true">↗</span></a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation"><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    
+        <article class="post-shell">
+          <div class="container">
+            <p class="post-meta"><time datetime="2026-08-09">2026-08-09</time> · Umair Haider</p>
+            <h1>Playwright API Testing with APIRequestContext: Build a Scalable REST API Automation Framework</h1>
+            <div class="tag-row-light"><span>automation</span><span>playwright-test</span><span>test-automation</span><span>api</span></div>
+            <p class="medium-note">Originally published on <a href="https://umairqa.medium.com/playwright-api-testing-with-apirequestcontext-build-a-scalable-rest-api-automation-framework-590646272337" target="_blank" rel="noopener noreferrer">Medium</a>.</p>
+            
+            
+            <div class="post-body">
+              <p>Modern test automation is no longer limited to clicking buttons in a browser.</p>
+<p>Enterprise applications are distributed systems where a single user action can trigger multiple HTTP requests across frontend services, authentication systems, databases, queues, payment providers, and third-party integrations. A UI test may verify that the user can successfully place an order, but it does not necessarily provide the fastest or most precise way to validate the APIs powering that workflow.</p>
+<p>This is why modern Automation Engineers increasingly combine UI automation and API automation instead of treating them as separate disciplines.</p>
+<p>Playwright is best known for browser automation, but its test runner also provides <code>APIRequestContext</code>, a powerful HTTP client for testing REST APIs, preparing test data, validating backend behavior, and combining API setup with UI verification.</p>
+<p>A well-designed Playwright API strategy can provide:</p>
+<ul>
+<li>Faster test execution</li>
+<li>More reliable test data setup</li>
+<li>Direct HTTP-level validation</li>
+<li>Better coverage of REST API contracts</li>
+<li>Reduced dependency on UI workflows</li>
+<li>Easier negative testing</li>
+<li>Efficient cleanup</li>
+<li>Stronger end-to-end coverage</li>
+</ul>
+<p>This article explains how to build a professional API automation architecture using Playwright, JavaScript, REST APIs, HTTP, JSON, Bash, authentication, fixtures, and CI/CD.</p>
+<h2>Why API Automation Belongs in a Modern Automation Strategy</h2>
+<p>Consider an e-commerce platform.</p>
+<p>A customer creates an order through the browser:</p>
+<pre><code>Browser   ↓POST /api/cart   ↓POST /api/orders   ↓Payment Service   ↓Inventory Service   ↓Order Service   ↓Database</code></pre>
+<p>A UI test can validate the complete customer experience.</p>
+<p>But suppose you need to test 50 different order combinations:</p>
+<pre><code>Normal orderDiscounted orderOut-of-stock productInvalid couponExpired couponMultiple productsLarge quantityUnauthorized requestDuplicate orderInvalid address</code></pre>
+<p>Doing all of that through the UI may be unnecessarily slow.</p>
+<p>API tests can target the underlying behavior directly:</p>
+<pre><code>HTTP Request      ↓REST API      ↓HTTP Response      ↓Status + Headers + JSON Body</code></pre>
+<p>This gives the test suite another layer of precision.</p>
+<p>A balanced strategy might look like:</p>
+<pre><code>                Test Pyramid                 UI / E2E                    ▲                    │             Critical journeys                    │          ───────────────────                    │                API Tests                    │          Business + Integration                    │          ───────────────────                    │             Unit / Component                    │                    ▼</code></pre>
+<p>The objective is not to replace UI tests.</p>
+<p>It is to put each validation at the most appropriate layer.</p>
+<h2>What Is Playwright API Testing?</h2>
+<p>Playwright provides <code>APIRequestContext</code> for making HTTP requests without opening a browser page.</p>
+<p>For example:</p>
+<pre><code>import { test, expect } from &#x27;@playwright/test&#x27;;test(&#x27;GET customer&#x27;, async ({ request }) =&gt; {    const response =        await request.get(&#x27;/api/customers/1001&#x27;);    expect(response.status()).toBe(200);});</code></pre>
+<p>The test sends an HTTP request directly to the API.</p>
+<p>No:</p>
+<pre><code>BrowserDOMLocatorClickFormPage navigation</code></pre>
+<p>is required.</p>
+<p>This makes API tests significantly faster than equivalent UI workflows.</p>
+<h2>Understanding HTTP at the Automation Layer</h2>
+<p>A strong API Automation Engineer needs more than knowledge of Playwright syntax.</p>
+<p>You should understand HTTP fundamentals.</p>
+<p>A REST API request typically contains:</p>
+<pre><code>HTTP MethodURLHeadersQuery ParametersPath ParametersRequest BodyAuthentication</code></pre>
+<p>For example:</p>
+<pre><code>POST /api/orders HTTP/1.1Content-Type: application/jsonAuthorization: Bearer &lt;token&gt;</code></pre>
+<p>with JSON:</p>
+<pre><code>{    &quot;customerId&quot;: 1001,    &quot;items&quot;: [        {            &quot;productId&quot;: 501,            &quot;quantity&quot;: 2        }    ]}</code></pre>
+<p>The server returns an HTTP response containing:</p>
+<pre><code>Status CodeHeadersResponse Body</code></pre>
+<p>For example:</p>
+<pre><code>HTTP/1.1 201 CreatedContent-Type: application/json</code></pre>
+<p>and:</p>
+<pre><code>{    &quot;id&quot;: 9001,    &quot;status&quot;: &quot;Created&quot;}</code></pre>
+<p>Automation should validate the contract and behavior rather than merely checking that an HTTP request completed.</p>
+<h2>Playwright’s Built-In <code>request</code> Fixture</h2>
+<p>Playwright Test provides a <code>request</code> fixture that can be used directly.</p>
+<pre><code>test(&#x27;Get products&#x27;, async ({ request }) =&gt; {    const response =        await request.get(&#x27;/api/products&#x27;);    expect(response.ok()).toBeTruthy();});</code></pre>
+<p>This is the simplest entry point for API testing.</p>
+<p>You can also inspect:</p>
+<pre><code>response.status();response.statusText();response.headers();response.url();</code></pre>
+<p>and parse JSON:</p>
+<pre><code>const body = await response.json();</code></pre>
+<h2>Testing HTTP Status Codes</h2>
+<p>Status codes are one of the first things an API test should validate.</p>
+<p>For example:</p>
+<pre><code>const response =    await request.get(&#x27;/api/products&#x27;);expect(response.status()).toBe(200);</code></pre>
+<p>For resource creation:</p>
+<pre><code>const response =    await request.post(&#x27;/api/orders&#x27;, {        data: order    });expect(response.status()).toBe(201);</code></pre>
+<p>For an invalid request:</p>
+<pre><code>const response =    await request.get(&#x27;/api/orders/does-not-exist&#x27;);expect(response.status()).toBe(404);</code></pre>
+<p>The exact expected status must come from the API contract. Do not assume that every implementation uses the same status code for a particular business condition.</p>
+<h2><code>response.ok()</code> vs Explicit Status Assertions</h2>
+<p>Playwright provides:</p>
+<pre><code>expect(response.ok()).toBeTruthy();</code></pre>
+<p>This verifies that the response is in the successful HTTP range.</p>
+<p>However, for contract-level tests, explicit assertions are often clearer:</p>
+<pre><code>expect(response.status()).toBe(200);</code></pre>
+<p>Compare:</p>
+<pre><code>expect(response.ok()).toBeTruthy();</code></pre>
+<p>with:</p>
+<pre><code>expect(response.status()).toBe(201);</code></pre>
+<p>The second communicates the expected behavior more precisely.</p>
+<p>For a test specifically validating resource creation, <code>201 Created</code> may be more meaningful than simply checking for a successful response.</p>
+<h2>Validating JSON Response Bodies</h2>
+<p>Status code validation alone is not enough.</p>
+<p>Suppose:</p>
+<pre><code>GET /api/customers/1001</code></pre>
+<p>returns:</p>
+<pre><code>{    &quot;id&quot;: 1001,    &quot;name&quot;: &quot;Alice Smith&quot;,    &quot;status&quot;: &quot;Active&quot;}</code></pre>
+<p>Validate the response:</p>
+<pre><code>const response =    await request.get(&#x27;/api/customers/1001&#x27;);expect(response.status()).toBe(200);const customer =    await response.json();expect(customer.id).toBe(1001);expect(customer.name)    .toBe(&#x27;Alice Smith&#x27;);expect(customer.status)    .toBe(&#x27;Active&#x27;);</code></pre>
+<p>This verifies both transport-level and business-level behavior.</p>
+<h2>Avoid Over-Validating Every Response Property</h2>
+<p>A common mistake is asserting every field returned by an API.</p>
+<p>Suppose the response contains:</p>
+<pre><code>{    &quot;id&quot;: 1001,    &quot;name&quot;: &quot;Alice Smith&quot;,    &quot;status&quot;: &quot;Active&quot;,    &quot;createdAt&quot;: &quot;2026-08-09T10:00:00Z&quot;,    &quot;updatedAt&quot;: &quot;2026-08-09T10:01:00Z&quot;,    &quot;metadata&quot;: {},    &quot;internalReference&quot;: &quot;...&quot;}</code></pre>
+<p>If the test only cares about customer identity and status, validating every implementation detail can make the test brittle.</p>
+<p>Prefer meaningful assertions:</p>
+<pre><code>const response =    await request.get(&#x27;/api/customers/1001&#x27;);expect(response.status()).toBe(200);const customer =    await response.json();expect(customer.id).toBe(1001);expect(customer.name)    .toBe(&#x27;Alice Smith&#x27;);expect(customer.status)    .toBe(&#x27;Active&#x27;);</code></pre>
+<p>Validate what the requirement actually guarantees.</p>
+<h2>Testing POST Requests</h2>
+<p>Creating resources is one of the most important API automation scenarios.</p>
+<p>Example:</p>
+<pre><code>test(&#x27;Create customer&#x27;, async ({ request }) =&gt; {    const customer = {        name: &#x27;Alice Smith&#x27;,        email: &#x27;alice@example.com&#x27;    };    const response =        await request.post(&#x27;/api/customers&#x27;, {            data: customer        });    expect(response.status()).toBe(201);    const body =        await response.json();    expect(body.name)        .toBe(customer.name);});</code></pre>
+<p>The <code>data</code> option is useful for JSON request bodies.</p>
+<p>Playwright handles the request serialization based on the provided request options.</p>
+<h2>Testing PUT and PATCH</h2>
+<p>These methods should not be treated as interchangeable.</p>
+<p>The exact semantics depend on the API contract.</p>
+<p>A PUT request might replace a resource representation:</p>
+<pre><code>const response =    await request.put(        `/api/customers/${customerId}`,        {            data: {                name: &#x27;Alice Updated&#x27;,                status: &#x27;Active&#x27;            }        }    );</code></pre>
+<p>A PATCH request may update only selected fields:</p>
+<pre><code>const response =    await request.patch(        `/api/customers/${customerId}`,        {            data: {                status: &#x27;Suspended&#x27;            }        }    );</code></pre>
+<p>The automation should validate the documented API behavior rather than assuming generic REST semantics.</p>
+<h2>Testing DELETE Requests</h2>
+<p>Example:</p>
+<pre><code>const response =    await request.delete(        `/api/customers/${customerId}`    );expect(response.status()).toBe(204);</code></pre>
+<p>The expected status depends on the API contract.</p>
+<p>After deletion, a follow-up request can validate the resource state:</p>
+<pre><code>const getResponse =    await request.get(        `/api/customers/${customerId}`    );expect(getResponse.status())    .toBe(404);</code></pre>
+<p>This creates a meaningful business workflow:</p>
+<pre><code>Create  ↓Verify  ↓Delete  ↓Verify Deleted</code></pre>
+<h2>Query Parameters</h2>
+<p>REST APIs frequently use query parameters:</p>
+<pre><code>GET /api/products?category=electronics&amp;page=2</code></pre>
+<p>Instead of constructing URLs manually, pass parameters explicitly where supported:</p>
+<pre><code>const response =    await request.get(&#x27;/api/products&#x27;, {        params: {            category: &#x27;electronics&#x27;,            page: 2        }    });</code></pre>
+<p>This improves readability and avoids fragile string construction.</p>
+<h2>Path Parameters</h2>
+<p>Path parameters form part of the endpoint:</p>
+<pre><code>GET /api/customers/1001</code></pre>
+<p>In JavaScript:</p>
+<pre><code>const customerId = 1001;const response =    await request.get(        `/api/customers/${customerId}`    );</code></pre>
+<p>Use variables for resource identifiers instead of duplicating literal IDs throughout the test.</p>
+<h2>HTTP Headers</h2>
+<p>Some APIs require additional headers:</p>
+<pre><code>const response =    await request.get(&#x27;/api/orders&#x27;, {        headers: {            &#x27;Accept&#x27;:                &#x27;application/json&#x27;,            &#x27;X-Correlation-ID&#x27;:                &#x27;qa-test-001&#x27;        }    });</code></pre>
+<p>Headers can be used for:</p>
+<ul>
+<li>Content negotiation</li>
+<li>Correlation IDs</li>
+<li>Tenant identification</li>
+<li>Feature flags</li>
+<li>Custom API metadata</li>
+</ul>
+<p>Only use headers defined by the API contract.</p>
+<h2>Authentication with Playwright API Tests</h2>
+<p>API tests often need authentication.</p>
+<p>Authentication might involve:</p>
+<pre><code>CookieBearer TokenOAuthBasic AuthenticationAPI KeySession</code></pre>
+<p>The correct implementation depends on the application.</p>
+<p>For bearer authentication, if the API contract specifies it, a request may include:</p>
+<pre><code>const response =    await request.get(&#x27;/api/orders&#x27;, {        headers: {            Authorization:                `Bearer ${token}`        }    });</code></pre>
+<p>Do not hardcode real tokens.</p>
+<p>Use environment variables or secure CI secret storage.</p>
+<h2>API Authentication Setup</h2>
+<p>A dedicated authentication API call can establish the session.</p>
+<p>For example:</p>
+<pre><code>const response =    await request.post(&#x27;/api/auth/login&#x27;, {        data: {            email:                process.env.TEST_EMAIL,            password:                process.env.TEST_PASSWORD        }    });expect(response.status())    .toBe(200);</code></pre>
+<p>The exact response format is application-specific.</p>
+<p>If the application uses cookies, the resulting request context may maintain them according to its configured behavior.</p>
+<p>If the application uses access tokens, the test can extract the token according to the documented schema and use it for subsequent requests.</p>
+<h2>API Clients and Page Objects</h2>
+<p>As API coverage increases, avoid placing large amounts of request logic directly inside tests.</p>
+<p>This:</p>
+<pre><code>const response =    await request.post(        &#x27;/api/customers&#x27;,        {            data: customer        }    );</code></pre>
+<p>is fine for a small test.</p>
+<p>But if 30 tests interact with customers, repetitive endpoint logic becomes harder to maintain.</p>
+<p>Create an API client.</p>
+<pre><code>export class CustomerApi {    constructor(request) {        this.request = request;    }    async create(customer) {        return this.request.post(            &#x27;/api/customers&#x27;,            {                data: customer            }        );    }    async get(id) {        return this.request.get(            `/api/customers/${id}`        );    }    async delete(id) {        return this.request.delete(            `/api/customers/${id}`        );    }}</code></pre>
+<p>Now the test expresses intent:</p>
+<pre><code>const response =    await customerApi.create(customer);</code></pre>
+<p>This is similar to the role Page Objects play in UI automation.</p>
+<h2>API Fixtures</h2>
+<p>Combine API clients with Playwright fixtures.</p>
+<pre><code>import {    test as base} from &#x27;@playwright/test&#x27;;import {    CustomerApi} from &#x27;../api/CustomerApi.js&#x27;;export const test = base.extend({    customerApi: async ({        request    }, use) =&gt; {        const api =            new CustomerApi(request);        await use(api);    }});export {    expect} from &#x27;@playwright/test&#x27;;</code></pre>
+<p>Now tests can consume:</p>
+<pre><code>test(    &#x27;Create customer&#x27;,    async ({ customerApi }) =&gt; {        const response =            await customerApi.create({                name: &#x27;Alice Smith&#x27;,                email:                    &#x27;alice@example.com&#x27;            });        expect(response.status())            .toBe(201);    });</code></pre>
+<p>This creates a clean architecture:</p>
+<pre><code>Test ↓Fixture ↓API Client ↓HTTP ↓REST API</code></pre>
+<h2>API-Driven Test Data Setup</h2>
+<p>One of the strongest use cases for Playwright API testing is preparing UI test data.</p>
+<p>Suppose an order-management test needs a customer with five orders.</p>
+<p>Creating those records through the UI could require:</p>
+<pre><code>Login↓Open Customer Page↓Fill Form↓Save↓Open Orders↓Create Order↓Repeat</code></pre>
+<p>Instead:</p>
+<pre><code>API ↓Create Customer ↓Create Orders ↓Browser ↓Verify UI</code></pre>
+<p>Example:</p>
+<pre><code>const customer =    await customerApi.create({        name: &#x27;Automation Customer&#x27;,        email:            `qa-${crypto.randomUUID()}@example.com`    });const order =    await orderApi.create({        customerId:            (await customer.json()).id,        items: [            {                productId: 501,                quantity: 2            }        ]    });</code></pre>
+<p>Then open the UI and validate the customer-facing experience.</p>
+<p>This can make end-to-end tests much faster.</p>
+<h2>UI + API Hybrid Testing</h2>
+<p>The strongest automation frameworks do not force every scenario into either UI or API testing.</p>
+<p>They combine both.</p>
+<p>Example:</p>
+<pre><code>API ↓Create Customer ↓API ↓Create Order ↓Browser ↓Open Order Dashboard ↓UI Assertion</code></pre>
+<p>The API is used for efficient setup.</p>
+<p>The browser is used to validate what the customer or employee actually sees.</p>
+<p>This is particularly effective in enterprise applications.</p>
+<h2>REST API Contract Testing</h2>
+<p>API automation should verify more than “status equals 200.”</p>
+<p>For important endpoints, validate:</p>
+<pre><code>HTTP StatusHeadersResponse StructureRequired FieldsData TypesBusiness RulesError BehaviorAuthenticationAuthorization</code></pre>
+<p>For example:</p>
+<pre><code>const response =    await request.get(&#x27;/api/orders&#x27;);expect(response.status()).toBe(200);const body =    await response.json();expect(Array.isArray(body.orders))    .toBeTruthy();</code></pre>
+<p>Then validate meaningful fields:</p>
+<pre><code>for (const order of body.orders) {    expect(order.id)        .toBeDefined();    expect(order.status)        .toBeDefined();}</code></pre>
+<p>Avoid inventing response properties that are not documented or observed from the actual API.</p>
+<h2>Negative API Testing</h2>
+<p>Negative testing is where API automation becomes especially powerful.</p>
+<p>Consider:</p>
+<pre><code>Invalid IDMissing FieldInvalid Data TypeExpired AuthenticationMissing AuthenticationUnauthorized RoleDuplicate ResourceInvalid State Transition</code></pre>
+<p>Example:</p>
+<pre><code>test(    &#x27;Reject customer creation without email&#x27;,    async ({ request }) =&gt; {        const response =            await request.post(                &#x27;/api/customers&#x27;,                {                    data: {                        name: &#x27;Alice Smith&#x27;                    }                }            );        expect(response.status())            .toBe(400);    });</code></pre>
+<p>The expected status and error schema should come from the API specification.</p>
+<h2>Testing Authentication and Authorization</h2>
+<p>Do not stop at:</p>
+<pre><code>200 OK</code></pre>
+<p>Test security boundaries.</p>
+<p>For example:</p>
+<pre><code>Customer   ↓GET /api/admin/users   ↓403 Forbidden</code></pre>
+<p>A test might be:</p>
+<pre><code>const response =    await request.get(        &#x27;/api/admin/users&#x27;    );expect(response.status())    .toBe(403);</code></pre>
+<p>Again, the expected code must reflect the documented contract.</p>
+<p>This is particularly important for applications with role-based access control.</p>
+<h2>Testing HTTP Headers</h2>
+<p>Headers can carry important behavior.</p>
+<p>For example:</p>
+<pre><code>const response =    await request.get(&#x27;/api/products&#x27;);const headers =    response.headers();expect(headers[&#x27;content-type&#x27;])    .toContain(&#x27;application/json&#x27;);</code></pre>
+<p>For APIs where caching, correlation IDs, security headers, or content negotiation are contractual requirements, header assertions can provide valuable coverage.</p>
+<p>Do not assert headers merely because they exist. Assert them when the requirement matters.</p>
+<h2>Testing Error Responses</h2>
+<p>Error responses are part of the API contract.</p>
+<p>Suppose:</p>
+<pre><code>{    &quot;error&quot;: {        &quot;code&quot;: &quot;CUSTOMER_NOT_FOUND&quot;,        &quot;message&quot;: &quot;Customer does not exist&quot;    }}</code></pre>
+<p>Test meaningful error information:</p>
+<pre><code>const response =    await request.get(        &#x27;/api/customers/999999&#x27;    );expect(response.status())    .toBe(404);const body =    await response.json();expect(body.error.code)    .toBe(&#x27;CUSTOMER_NOT_FOUND&#x27;);</code></pre>
+<p>This provides much stronger coverage than checking only the HTTP status.</p>
+<h2>Idempotency Testing</h2>
+<p>Idempotency is particularly important for APIs involved in payments, orders, and distributed systems.</p>
+<p>Suppose the API supports an idempotency key:</p>
+<pre><code>Idempotency-Key: order-12345</code></pre>
+<p>A test may verify that repeating the same operation with the same key does not unintentionally create duplicate resources.</p>
+<p>Conceptually:</p>
+<pre><code>Request 1    ↓Create OrderRequest 2    ↓Same Idempotency KeyExpected    ↓No Duplicate Order</code></pre>
+<p>The exact expected status and response depend on the API contract.</p>
+<h2>API Data Cleanup</h2>
+<p>API tests should avoid polluting shared environments.</p>
+<p>A test may create:</p>
+<pre><code>CustomerOrderInvoicePayment</code></pre>
+<p>and leave them behind.</p>
+<p>Over time, the environment becomes difficult to maintain.</p>
+<p>A fixture can manage cleanup:</p>
+<pre><code>customer: async ({    customerApi}, use) =&gt; {    const response =        await customerApi.create({            name:                &#x27;Automation Customer&#x27;,            email:                `qa-${crypto.randomUUID()}@example.com`        });    const customer =        await response.json();    await use(customer);    await customerApi.delete(        customer.id    );}</code></pre>
+<p>The test receives the data and the fixture handles lifecycle management.</p>
+<h2>Unique Test Data</h2>
+<p>Parallel API tests often require unique identifiers.</p>
+<p>Avoid:</p>
+<pre><code>email:    &#x27;test@example.com&#x27;</code></pre>
+<p>if multiple tests can create the same user.</p>
+<p>Use a generated value where the API permits it:</p>
+<pre><code>const email =    `qa-${crypto.randomUUID()}@example.com`;</code></pre>
+<p>This reduces collisions.</p>
+<p>However, uniqueness should match the application’s data constraints. If the system requires deterministic data for a specific test, use a controlled allocation strategy instead.</p>
+<h2>Combining Playwright and Postman</h2>
+<p>Postman remains useful in API engineering.</p>
+<p>A mature organization may use:</p>
+<pre><code>Postman    ↓ExplorationManual API ValidationCollectionsDocumentationPlaywright    ↓Automated RegressionUI + API IntegrationCI/CDEnd-to-End Workflows</code></pre>
+<p>The tools do not need to compete.</p>
+<p>For example, an API can first be explored using Postman:</p>
+<pre><code>POST /api/orders</code></pre>
+<p>Once the contract is understood and stable, the behavior can be automated in Playwright:</p>
+<pre><code>const response =    await request.post(&#x27;/api/orders&#x27;, {        data: order    });</code></pre>
+<p>The important principle is to automate against the actual API contract rather than assumptions.</p>
+<h2>Environment Configuration</h2>
+<p>Avoid hardcoded API URLs.</p>
+<p>Instead:</p>
+<pre><code>import {    defineConfig} from &#x27;@playwright/test&#x27;;export default defineConfig({    use: {        baseURL:            process.env.BASE_URL    }});</code></pre>
+<p>Run:</p>
+<pre><code>BASE_URL=https://qa.example.com \npx playwright test</code></pre>
+<p>Now the same test suite can execute against different environments.</p>
+<h2>Bash and API Test Execution</h2>
+<p>A CI pipeline can execute API tests separately:</p>
+<pre><code>npx playwright test tests/api</code></pre>
+<p>Or execute the entire suite:</p>
+<pre><code>npx playwright test</code></pre>
+<p>You can also target a specific project:</p>
+<pre><code>npx playwright test \    --project=api</code></pre>
+<p>The exact project structure should reflect the team’s testing strategy.</p>
+<h2>API Tests in CI/CD</h2>
+<p>A practical pipeline could look like:</p>
+<pre><code>Checkout Code      ↓Install Dependencies      ↓Lint      ↓API Smoke Tests      ↓UI Tests      ↓Integration Tests      ↓Reports      ↓Deployment</code></pre>
+<p>Fast API tests can provide early feedback before expensive browser tests run.</p>
+<p>For example:</p>
+<pre><code>API HealthAPI AuthenticationCritical API Contracts        ↓      Pass        ↓Browser Regression</code></pre>
+<p>This reduces wasted CI time when a fundamental backend dependency is already unavailable.</p>
+<h2>API Testing and Observability</h2>
+<p>Enterprise API tests should ideally integrate with application observability.</p>
+<p>Correlation IDs can help connect:</p>
+<pre><code>Playwright Test↓HTTP Request↓API Gateway↓Service↓Database / Queue</code></pre>
+<p>For example:</p>
+<pre><code>const correlationId =    `qa-${crypto.randomUUID()}`;const response =    await request.get(        &#x27;/api/orders&#x27;,        {            headers: {                &#x27;X-Correlation-ID&#x27;:                    correlationId            }        }    );</code></pre>
+<p>If the application supports correlation IDs, this can make production-like failures much easier to diagnose.</p>
+<h2>Validate Behavior, Not Just Status Codes</h2>
+<p>This:</p>
+<pre><code>expect(response.status())    .toBe(200);</code></pre>
+<p>is useful but incomplete.</p>
+<p>Also validate meaningful response data.</p>
+<h2>Keep API Clients Focused</h2>
+<p>A client should encapsulate endpoint behavior:</p>
+<pre><code>CustomerApiOrderApiPaymentApiUserApi</code></pre>
+<p>Avoid creating one enormous API class containing every endpoint.</p>
+<h2>Use Fixtures for Shared Dependencies</h2>
+<p>Fixtures can provide:</p>
+<pre><code>API ClientsAuthenticationTest DataCleanup</code></pre>
+<p>This reduces duplication.</p>
+<h2>Use API Setup for UI Tests</h2>
+<p>If backend data can be created reliably through REST APIs, use APIs to prepare state and reserve UI interactions for behavior that actually requires the browser.</p>
+<h2>Keep Tests Independent</h2>
+<p>Do not make:</p>
+<pre><code>Test B</code></pre>
+<p>depend on:</p>
+<pre><code>Test A</code></pre>
+<p>having created a record.</p>
+<p>Each test should establish the state it needs.</p>
+<h2>Keep Secrets Out of Source Code</h2>
+<p>Use:</p>
+<pre><code>process.env.TEST_PASSWORD</code></pre>
+<p>and CI secret management.</p>
+<p>Never commit live credentials or access tokens.</p>
+<h2>Validate Negative Scenarios</h2>
+<p>Cover:</p>
+<ul>
+<li><code>400</code></li>
+<li><code>401</code></li>
+<li><code>403</code></li>
+<li><code>404</code></li>
+<li><code>409</code></li>
+<li><code>422</code></li>
+<li><code>429</code></li>
+<li><code>5xx</code></li>
+</ul>
+<p>only where those responses are actually defined by the API contract.</p>
+<p>Do not assume every API uses every status code.</p>
+<h2>Avoid Hardcoded Waits</h2>
+<p>Never solve API synchronization with:</p>
+<pre><code>await new Promise(    resolve =&gt; setTimeout(resolve, 5000));</code></pre>
+<p>Instead, poll a meaningful application condition or make an explicit request that verifies state.</p>
+<h2>Testing Everything Through the UI</h2>
+<p>This creates slow and fragile suites.</p>
+<p>Use APIs for backend behavior and test-data preparation where appropriate.</p>
+<h2>Only Checking HTTP 200</h2>
+<p>A response can return <code>200</code> while containing incorrect business data.</p>
+<p>Validate the actual contract.</p>
+<h2>Hardcoding Resource IDs</h2>
+<p>Avoid:</p>
+<pre><code>const customerId = 1001;</code></pre>
+<p>if the test depends on the resource existing.</p>
+<p>Create the resource or obtain it through controlled setup.</p>
+<h2>Assuming API Schemas</h2>
+<p>Do not invent:</p>
+<pre><code>body.data.customer.token</code></pre>
+<p>unless the API actually returns that structure.</p>
+<p>Use the OpenAPI specification, API documentation, actual responses, or confirmed requirements.</p>
+<h2>Ignoring Cleanup</h2>
+<p>Created test data can pollute shared environments and eventually cause failures.</p>
+<p>Design cleanup into the test lifecycle.</p>
+<h2>Sharing Mutable Data Between Tests</h2>
+<p>Parallel tests can modify the same resource and cause race conditions.</p>
+<p>Use isolated data where necessary.</p>
+<h2>Mixing API Logic Directly Into Every Test</h2>
+<p>Repeated endpoint logic makes maintenance harder.</p>
+<p>Move stable endpoint behavior into API client classes or appropriate helpers.</p>
+<h2>A Complete Enterprise Example</h2>
+<p>Consider an enterprise order-management platform.</p>
+<p>The requirement is:</p>
+<blockquote><p>A support agent can view a newly created order in the order dashboard.</p></blockquote>
+<p>The test does not need to create the order through the UI.</p>
+<p>Instead:</p>
+<pre><code>Authenticate     ↓POST /api/customers     ↓POST /api/orders     ↓Open Browser     ↓Navigate to Orders     ↓Search Order     ↓Verify Order     ↓DELETE /api/orders/{id}     ↓DELETE /api/customers/{id}</code></pre>
+<p>The automation architecture becomes:</p>
+<pre><code>                 Playwright Test                       │             ┌─────────┴─────────┐             │                   │        API Fixtures        Auth Fixture             │                   │       API Client            Session             │                   │       REST Endpoints       Browser             │                   │             └─────────┬─────────┘                       │                 Business Test</code></pre>
+<p>The test itself can remain concise:</p>
+<pre><code>test(    &#x27;Support agent can view created order&#x27;,    async ({        orderApi,        order    }) =&gt; {        await page.goto(&#x27;/orders&#x27;);        await page            .getByPlaceholder(                &#x27;Search orders&#x27;            )            .fill(order.id.toString());        await expect(            page.getByText(                order.id.toString()            )        ).toBeVisible();    });</code></pre>
+<p>The infrastructure handles:</p>
+<ul>
+<li>Authentication</li>
+<li>Customer creation</li>
+<li>Order creation</li>
+<li>API communication</li>
+<li>Cleanup</li>
+</ul>
+<p>The test communicates the business requirement.</p>
+<p>That is the goal of good automation architecture.</p>
+<h2>What is <code>APIRequestContext</code> in Playwright?</h2>
+<p><code>APIRequestContext</code> is Playwright&#x27;s HTTP client capability for sending API requests directly without using a browser page.</p>
+<p>It can be used for REST API testing, authentication, test-data setup, cleanup, and API/UI integration scenarios.</p>
+<h2>Why use Playwright for API testing when Postman already exists?</h2>
+<p>Postman is excellent for API exploration, manual validation, collections, collaboration, and API workflows.</p>
+<p>Playwright becomes especially valuable when API automation needs to live within the same automated test framework as browser tests, fixtures, authentication, test data, CI/CD execution, and end-to-end workflows.</p>
+<p>The choice does not have to be either/or.</p>
+<h2>What is the difference between API testing and UI testing?</h2>
+<p>API testing validates backend behavior directly through HTTP requests.</p>
+<p>UI testing validates behavior through the user interface.</p>
+<p>API tests are generally faster and more precise for backend behavior, while UI tests validate the complete user-facing workflow.</p>
+<h2>How can API testing make UI automation faster?</h2>
+<p>API requests can create customers, orders, users, or other prerequisite data without navigating through multiple UI screens.</p>
+<p>This allows the browser test to focus on the actual UI behavior under test.</p>
+<h2>What should an API test validate?</h2>
+<p>Depending on the requirement:</p>
+<ul>
+<li>HTTP status</li>
+<li>Response body</li>
+<li>JSON structure</li>
+<li>Required fields</li>
+<li>Headers</li>
+<li>Authentication</li>
+<li>Authorization</li>
+<li>Business rules</li>
+<li>Error behavior</li>
+<li>State transitions</li>
+</ul>
+<p>The test should validate the actual API contract rather than arbitrary implementation details.</p>
+<h2>How do you test negative API scenarios?</h2>
+<p>Send intentionally invalid requests and verify the documented error behavior.</p>
+<p>Examples include:</p>
+<pre><code>Missing required fieldInvalid IDUnauthorized userInvalid stateDuplicate resourceMalformed input</code></pre>
+<p>The expected HTTP status and response schema must be based on the API specification.</p>
+<h2>How do you authenticate Playwright API requests?</h2>
+<p>The approach depends on the API’s authentication mechanism.</p>
+<p>Possible strategies include:</p>
+<pre><code>CookiesBearer tokensOAuthAPI keysBasic authenticationSessions</code></pre>
+<p>Credentials should be supplied securely through environment variables or CI secret management.</p>
+<h2>Why should API test data be unique?</h2>
+<p>Parallel tests can otherwise attempt to create or modify the same resource, resulting in race conditions and flaky failures.</p>
+<p>Unique identifiers can reduce collisions when the application permits them.</p>
+<h2>How can API and UI tests work together?</h2>
+<p>APIs can prepare deterministic backend state, while Playwright validates the resulting user experience.</p>
+<p>For example:</p>
+<pre><code>API → Create OrderUI → Verify Order</code></pre>
+<p>This provides efficient end-to-end coverage.</p>
+<h2>What is the difference between a Page Object and an API Client?</h2>
+<p>A Page Object encapsulates browser/UI behavior.</p>
+<p>An API Client encapsulates HTTP endpoint operations.</p>
+<p>For example:</p>
+<pre><code>CustomerPage    ↓UI interactionCustomerApi    ↓REST API interaction</code></pre>
+<p>Both can be provided through Playwright fixtures.</p>
+<h2>Should every API endpoint have a test?</h2>
+<p>Not necessarily.</p>
+<p>Coverage should be driven by risk, business importance, API contracts, security requirements, failure impact, and the overall test strategy.</p>
+<p>Critical endpoints deserve stronger coverage than low-risk or obsolete functionality.</p>
+<h2>Key Takeaways</h2>
+<p>Playwright API testing provides a powerful bridge between browser automation and backend automation.</p>
+<p>The most effective architecture does not treat UI and API testing as competing approaches.</p>
+<p>Instead:</p>
+<pre><code>                    Automation Strategy                           │              ┌────────────┴────────────┐              │                         │             API                       UI              │                         │      Fast backend checks       User-facing behavior      Test data setup           Critical workflows      Authentication            Visual validation      Cleanup                   Browser integration              │                         │              └────────────┬────────────┘                           │                     End-to-End                       Coverage</code></pre>
+<p>The most important principles are:</p>
+<ul>
+<li>Use <code>APIRequestContext</code> for direct HTTP-level validation.</li>
+<li>Validate status codes and meaningful response data.</li>
+<li>Test positive and negative API scenarios.</li>
+<li>Keep API endpoint behavior inside reusable API clients.</li>
+<li>Use fixtures to manage API clients, authentication, test data, and cleanup.</li>
+<li>Use REST APIs to prepare backend state for UI tests when appropriate.</li>
+<li>Keep UI tests focused on behavior that actually requires a browser.</li>
+<li>Use unique test data for parallel execution.</li>
+<li>Clean up resources created by automated tests.</li>
+<li>Never hardcode credentials or live access tokens.</li>
+<li>Never invent response schemas; use actual API contracts.</li>
+<li>Treat authentication and authorization as separate concerns.</li>
+<li>Integrate API tests into CI/CD for fast feedback.</li>
+<li>Use observability mechanisms such as correlation IDs when supported.</li>
+<li>Avoid hardcoded waits and rely on meaningful state verification.</li>
+</ul>
+<p>The real advantage of Playwright API automation is not simply that it can send HTTP requests.</p>
+<p>The advantage is that one automation framework can coordinate browser behavior, REST APIs, authentication, test data, fixtures, network interception, and CI/CD execution.</p>
+<p>That makes it possible to build tests around business workflows rather than technical layers.</p>
+<p>A mature enterprise test might therefore look like:</p>
+<pre><code>Authenticate through API        ↓Create deterministic data        ↓Validate backend state        ↓Open authenticated browser        ↓Verify customer experience        ↓Validate resulting API state        ↓Clean up test data</code></pre>
+<p>That is a much stronger model than trying to automate every scenario entirely through the UI.</p>
+<p>When Playwright API testing is combined with disciplined HTTP knowledge, REST API design, Postman-based exploration, reusable fixtures, secure authentication, isolated test data, and CI/CD execution, the automation framework becomes a genuine engineering system — one capable of providing fast, reliable feedback across the entire application stack.</p>
+            </div>
+            <p class="medium-note">Originally published on <a href="https://umairqa.medium.com/playwright-api-testing-with-apirequestcontext-build-a-scalable-rest-api-automation-framework-590646272337" target="_blank" rel="noopener noreferrer">Medium</a>.</p>
+          </div>
+        </article>
+        
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-main"><a class="wordmark footer-wordmark" href="/"><span class="wordmark-mark">UH</span><span>Umair Haider<span class="wordmark-dot">.</span></span></a><p>Senior QA Automation Engineer.<br>Playwright, TypeScript, remote.</p><div class="footer-links"><a href="https://github.com/umair-sqa" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/umairqa/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="https://umairqa.medium.com/" target="_blank" rel="noopener noreferrer">Medium ↗</a><a href="/blog/">Writing ↗</a><a href="/assets/Umair_Haider_CV.pdf" download>CV ↓</a><a href="mailto:umaircheema0210@gmail.com">Email ↗</a></div></div>
+    <div class="container footer-bottom"><span>© <span id="current-year">2026</span> UMAIR HAIDER</span><span>DESIGNED WITH INTENTION. BUILT FOR CLARITY.</span><a href="#main">BACK TO TOP ↑</a></div>
+  </footer>
+  <script src="/script.js" defer></script>
+</body>
+</html>

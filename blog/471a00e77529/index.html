@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f3ee">
+  <meta name="description" content="Modern web development is rapidly moving toward component-based architectures. Frameworks and design systems increasingly rely on Web Components, which encapsulate HTML, CSS, and…">
+  <meta name="author" content="Umair Haider">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://umairqa.medium.com/playwright-shadow-dom-the-complete-guide-to-testing-web-components-in-modern-applications-471a00e77529">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Playwright Shadow DOM: The Complete Guide to Testing Web Components in Modern Applications — Umair Haider">
+  <meta property="og:description" content="Modern web development is rapidly moving toward component-based architectures. Frameworks and design systems increasingly rely on Web Components, which encapsulate HTML, CSS, and…">
+  <meta property="og:url" content="https://umairqa.medium.com/playwright-shadow-dom-the-complete-guide-to-testing-web-components-in-modern-applications-471a00e77529">
+  <meta property="og:image" content="https://www.umair-haider.com/assets/og-image.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Playwright Shadow DOM: The Complete Guide to Testing Web Components in Modern Applications — Umair Haider">
+  <meta name="twitter:description" content="Modern web development is rapidly moving toward component-based architectures. Frameworks and design systems increasingly rely on Web Components, which encapsulate HTML, CSS, and…">
+  <title>Playwright Shadow DOM: The Complete Guide to Testing Web Components in Modern Applications — Umair Haider</title>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Playwright Shadow DOM: The Complete Guide to Testing Web Components in Modern Applications", "datePublished": "2026-08-02", "author": {"@type": "Person", "name": "Umair Haider", "url": "https://www.umair-haider.com/"}, "url": "https://umairqa.medium.com/playwright-shadow-dom-the-complete-guide-to-testing-web-components-in-modern-applications-471a00e77529", "mainEntityOfPage": "https://umairqa.medium.com/playwright-shadow-dom-the-complete-guide-to-testing-web-components-in-modern-applications-471a00e77529", "image": "https://www.umair-haider.com/assets/blog/471a00e77529.png"}</script>
+  <link rel="stylesheet" href="/styles.css">
+  <script>try{const t=localStorage.getItem('portfolio-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark'}catch(e){}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="wordmark" href="/" aria-label="Umair Haider, home"><span class="wordmark-mark">UH</span><span>Umair Haider<span class="wordmark-dot">.</span></span></a>
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+        <a href="/#about">About</a><a href="/#experience">Experience</a><a href="/#work">Work</a><a href="/blog/">Writing</a>
+      </nav>
+      <div class="header-actions">
+        <button class="theme-toggle" type="button" aria-label="Switch to dark theme" title="Toggle colour theme"><svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.6 8.6 0 1 0 20.5 14.2Z"/></svg></button>
+        <a class="button button-small button-dark header-cta" href="mailto:umaircheema0210@gmail.com">Let's talk <span aria-hidden="true">↗</span></a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation"><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    
+        <article class="post-shell">
+          <div class="container">
+            <p class="post-meta"><time datetime="2026-08-02">2026-08-02</time> · Umair Haider</p>
+            <h1>Playwright Shadow DOM: The Complete Guide to Testing Web Components in Modern Applications</h1>
+            
+            <p class="medium-note">Originally published on <a href="https://umairqa.medium.com/playwright-shadow-dom-the-complete-guide-to-testing-web-components-in-modern-applications-471a00e77529" target="_blank" rel="noopener noreferrer">Medium</a>.</p>
+            <img class="post-cover" src="/assets/blog/471a00e77529.png" alt="Cover image for Playwright Shadow DOM: The Complete Guide to Testing Web Components in Modern Applications">
+            <p class="preview-note">Medium shows only a public preview of this member story. The full article is on <a href="https://umairqa.medium.com/playwright-shadow-dom-the-complete-guide-to-testing-web-components-in-modern-applications-471a00e77529" target="_blank" rel="noopener noreferrer">Medium</a>.</p>
+            <div class="post-body">
+              <p>Modern web development is rapidly moving toward component-based architectures. Frameworks and design systems increasingly rely on Web Components, which encapsulate HTML, CSS, and JavaScript into reusable, isolated elements. Technologies such as Lit, Stencil, FAST, Ionic, Shoelace, and many enterprise design systems build their UI around Web Components.</p>
+<p>A fundamental technology behind Web Components is the Shadow DOM.</p>
+<p>For automation engineers, Shadow DOM introduces new challenges because elements are intentionally isolated from the main Document Object Model (DOM). Traditional automation tools often struggle to locate and interact with elements inside shadow roots, leading to brittle selectors and complex workarounds.</p>
+<p>Fortunately, Playwright treats Shadow DOM as a first-class citizen. Unlike many older automation frameworks, Playwright automatically traverses open shadow roots through its Locator API, allowing engineers to interact with shadow elements almost as easily as regular DOM elements.</p>
+<p>In this article, you’ll learn what Shadow DOM is, why modern applications use it, how Playwright interacts with it, common enterprise scenarios, practical examples, best practices, and interview questions.</p>
+            </div>
+            <p class="medium-note">Originally published on <a href="https://umairqa.medium.com/playwright-shadow-dom-the-complete-guide-to-testing-web-components-in-modern-applications-471a00e77529" target="_blank" rel="noopener noreferrer">Medium</a>.</p>
+          </div>
+        </article>
+        
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-main"><a class="wordmark footer-wordmark" href="/"><span class="wordmark-mark">UH</span><span>Umair Haider<span class="wordmark-dot">.</span></span></a><p>Senior QA Automation Engineer.<br>Playwright, TypeScript, remote.</p><div class="footer-links"><a href="https://github.com/umair-sqa" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/umairqa/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="https://umairqa.medium.com/" target="_blank" rel="noopener noreferrer">Medium ↗</a><a href="/blog/">Writing ↗</a><a href="/assets/Umair_Haider_CV.pdf" download>CV ↓</a><a href="mailto:umaircheema0210@gmail.com">Email ↗</a></div></div>
+    <div class="container footer-bottom"><span>© <span id="current-year">2026</span> UMAIR HAIDER</span><span>DESIGNED WITH INTENTION. BUILT FOR CLARITY.</span><a href="#main">BACK TO TOP ↑</a></div>
+  </footer>
+  <script src="/script.js" defer></script>
+</body>
+</html>

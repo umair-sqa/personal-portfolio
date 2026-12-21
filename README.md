@@ -46,6 +46,28 @@ The site itself has no runtime package dependency. Node/npm and Playwright are u
 - Update interactions in `script.js`.
 - Update metadata and canonical URLs in `index.html`, `robots.txt` and `sitemap.xml` if the public site URL changes.
 - Replace the profile avatar only with an image intentionally approved for public use.
+- The downloadable CV is `assets/Umair_Haider_CV.pdf`.
+
+## Refreshing Medium articles
+
+The blog is static HTML generated from a committed snapshot. Medium’s RSS feed returns about the 10 latest posts, and the publication sitemap lists the rest.
+
+```bash
+npm run import:blog
+```
+
+That command:
+
+1. Reads `https://umairqa.medium.com/sitemap/sitemap.xml` and `https://medium.com/feed/@umairqa`.
+2. Saves full article HTML when the RSS item includes it, under `content/medium/rss/`.
+3. Keeps previously saved public article text in `content/medium/raw/<post-id>.md`.
+4. Regenerates `/blog/`, each post page, the homepage “Latest writing” teaser, `sitemap.xml`, and `llms.txt`.
+
+Each post page sets `rel=canonical` to the original Medium URL and links back with “Originally published on Medium”.
+
+If Medium only returns a member preview for a story, the site publishes that public preview and says so, with a link to the full Medium article. To replace a preview later, save the fuller public text to `content/medium/raw/<post-id>.md` and run `npm run generate:blog`.
+
+Vercel serves the committed static files. Do not add a `build` script unless the deploy is intentionally changed to generate pages during the Vercel build.
 
 ## Privacy and security
 

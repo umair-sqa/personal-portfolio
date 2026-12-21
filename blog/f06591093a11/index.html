@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f3ee">
+  <meta name="description" content="Photo by Ehud Neuhaus on Unsplash If you’re like me (a QA engineer knee-deep in CI/CD pipelines 🛠️), you’ve probably run into the pain of needing to authenticate with Git…">
+  <meta name="author" content="Umair Haider">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://umairqa.medium.com/how-to-add-a-personal-access-token-to-git-for-hassle-free-automation-f06591093a11">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="How to Add a Personal Access Token to Git for Hassle-Free Automation 🚀 — Umair Haider">
+  <meta property="og:description" content="Photo by Ehud Neuhaus on Unsplash If you’re like me (a QA engineer knee-deep in CI/CD pipelines 🛠️), you’ve probably run into the pain of needing to authenticate with Git…">
+  <meta property="og:url" content="https://umairqa.medium.com/how-to-add-a-personal-access-token-to-git-for-hassle-free-automation-f06591093a11">
+  <meta property="og:image" content="https://www.umair-haider.com/assets/og-image.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How to Add a Personal Access Token to Git for Hassle-Free Automation 🚀 — Umair Haider">
+  <meta name="twitter:description" content="Photo by Ehud Neuhaus on Unsplash If you’re like me (a QA engineer knee-deep in CI/CD pipelines 🛠️), you’ve probably run into the pain of needing to authenticate with Git…">
+  <title>How to Add a Personal Access Token to Git for Hassle-Free Automation 🚀 — Umair Haider</title>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "How to Add a Personal Access Token to Git for Hassle-Free Automation 🚀", "datePublished": "2024-09-25", "author": {"@type": "Person", "name": "Umair Haider", "url": "https://www.umair-haider.com/"}, "url": "https://umairqa.medium.com/how-to-add-a-personal-access-token-to-git-for-hassle-free-automation-f06591093a11", "mainEntityOfPage": "https://umairqa.medium.com/how-to-add-a-personal-access-token-to-git-for-hassle-free-automation-f06591093a11", "image": "https://www.umair-haider.com/assets/og-image.svg"}</script>
+  <link rel="stylesheet" href="/styles.css">
+  <script>try{const t=localStorage.getItem('portfolio-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark'}catch(e){}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="wordmark" href="/" aria-label="Umair Haider, home"><span class="wordmark-mark">UH</span><span>Umair Haider<span class="wordmark-dot">.</span></span></a>
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+        <a href="/#about">About</a><a href="/#experience">Experience</a><a href="/#work">Work</a><a href="/blog/">Writing</a>
+      </nav>
+      <div class="header-actions">
+        <button class="theme-toggle" type="button" aria-label="Switch to dark theme" title="Toggle colour theme"><svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.6 8.6 0 1 0 20.5 14.2Z"/></svg></button>
+        <a class="button button-small button-dark header-cta" href="mailto:umaircheema0210@gmail.com">Let's talk <span aria-hidden="true">↗</span></a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation"><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    
+        <article class="post-shell">
+          <div class="container">
+            <p class="post-meta"><time datetime="2024-09-25">2024-09-25</time> · Umair Haider</p>
+            <h1>How to Add a Personal Access Token to Git for Hassle-Free Automation 🚀</h1>
+            
+            <p class="medium-note">Originally published on <a href="https://umairqa.medium.com/how-to-add-a-personal-access-token-to-git-for-hassle-free-automation-f06591093a11" target="_blank" rel="noopener noreferrer">Medium</a>.</p>
+            
+            <p class="preview-note">Medium shows only a public preview of this member story. The full article is on <a href="https://umairqa.medium.com/how-to-add-a-personal-access-token-to-git-for-hassle-free-automation-f06591093a11" target="_blank" rel="noopener noreferrer">Medium</a>.</p>
+            <div class="post-body">
+              <p>Photo by Ehud Neuhaus on Unsplash</p>
+<p>If you’re like me (a QA engineer knee-deep in CI/CD pipelines 🛠️), you’ve probably run into the pain of needing to authenticate with Git constantly. I got tired of entering my password over and over, so I switched to using Personal Access Tokens (PAT). It’s like having a secret key 🔑 that gives you access without the constant hassle. Let me walk you through how I do it.</p>
+<h2>Step 1: Create Your GitHub Personal Access Token 🔐</h2>
+<p>First things first: we need to generate the token. Here’s how you can do it:</p>
+<ol>
+<li>Head over to GitHub and log in.</li>
+<li>Click your profile pic in the top right, then go to Settings.</li>
+<li>On the left sidebar, scroll down and click Developer settings ⚙️.</li>
+<li>Select Personal access tokens &gt; Tokens (classic) (or fine-grained tokens if you’re fancy 🤓).</li>
+<li>Hit Generate new token.</li>
+<li>Choose a name for your token (something descriptive, like QA Automation Token).</li>
+<li>Set the Expiration date (I usually go for 90 days for security reasons 🛡️).</li>
+<li>Under Scopes, select the permissions you need. For general Git operations, you’ll need <code>repo</code>, <code>workflow</code>, and <code>write:packages</code> at the very least.</li>
+</ol>
+            </div>
+            <p class="medium-note">Originally published on <a href="https://umairqa.medium.com/how-to-add-a-personal-access-token-to-git-for-hassle-free-automation-f06591093a11" target="_blank" rel="noopener noreferrer">Medium</a>.</p>
+          </div>
+        </article>
+        
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-main"><a class="wordmark footer-wordmark" href="/"><span class="wordmark-mark">UH</span><span>Umair Haider<span class="wordmark-dot">.</span></span></a><p>Senior QA Automation Engineer.<br>Playwright, TypeScript, remote.</p><div class="footer-links"><a href="https://github.com/umair-sqa" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/umairqa/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="https://umairqa.medium.com/" target="_blank" rel="noopener noreferrer">Medium ↗</a><a href="/blog/">Writing ↗</a><a href="/assets/Umair_Haider_CV.pdf" download>CV ↓</a><a href="mailto:umaircheema0210@gmail.com">Email ↗</a></div></div>
+    <div class="container footer-bottom"><span>© <span id="current-year">2026</span> UMAIR HAIDER</span><span>DESIGNED WITH INTENTION. BUILT FOR CLARITY.</span><a href="#main">BACK TO TOP ↑</a></div>
+  </footer>
+  <script src="/script.js" defer></script>
+</body>
+</html>

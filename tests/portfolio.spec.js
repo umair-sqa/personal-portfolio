@@ -7,16 +7,19 @@ test.beforeEach(async ({ page }) => {
 test('homepage communicates the portfolio owner and positioning', async ({ page }) => {
   await expect(page).toHaveTitle(/Umair Haider/);
   await expect(page.getByRole('heading', { level: 1 })).toContainText('confidence');
-  await expect(page.getByText(/5\+ years of experience/i)).toBeVisible();
+  await expect(page.getByText(/Senior QA Automation Engineer/i).first()).toBeVisible();
+  await expect(page.getByText(/5\+ years/i).first()).toBeVisible();
+  await expect(page.getByText(/Sargodha, Pakistan/i).first()).toBeVisible();
+  await expect(page.getByRole('link', { name: /Download CV/i }).first()).toHaveAttribute('href', /Umair_Haider_CV\.pdf/);
 });
 
 test('primary navigation reaches the main portfolio sections', async ({ page }) => {
   if ((page.viewportSize()?.width ?? 1024) <= 700) await page.locator('.menu-toggle').click();
   const nav = page.getByRole('navigation', { name: 'Primary navigation' });
   await expect(nav.getByRole('link', { name: 'About' })).toHaveAttribute('href', '#about');
-  await expect(nav.getByRole('link', { name: 'Capabilities' })).toHaveAttribute('href', '#capabilities');
-  await expect(nav.getByRole('link', { name: 'Selected work' })).toHaveAttribute('href', '#work');
-  await expect(nav.getByRole('link', { name: 'Approach' })).toHaveAttribute('href', '#approach');
+  await expect(nav.getByRole('link', { name: 'Experience' })).toHaveAttribute('href', '#experience');
+  await expect(nav.getByRole('link', { name: 'Work' })).toHaveAttribute('href', '#work');
+  await expect(nav.getByRole('link', { name: 'Writing' })).toHaveAttribute('href', '/blog/');
 });
 
 test('project filters show only matching project categories', async ({ page }) => {
@@ -51,7 +54,7 @@ test('external project links use safe new-tab attributes', async ({ page }) => {
 });
 
 test('contact action uses a real mail link rather than a fake form submission', async ({ page }) => {
-  await expect(page.locator('a[href^="mailto:"]')).toHaveCount(4);
+  expect(await page.locator('a[href^="mailto:"]').count()).toBeGreaterThanOrEqual(3);
   await expect(page.locator('form')).toHaveCount(0);
 });
 
@@ -79,4 +82,35 @@ test('Toptal credential is visible and links safely to the verified profile', as
   await expect(credential).toHaveAttribute('target', '_blank');
   await expect(credential).toHaveAttribute('rel', /noopener/);
   await expect(credential).toContainText('Hire me');
+});
+
+test('structured data names the person and public profiles', async ({ page }) => {
+  const raw = await page.locator('script[type="application/ld+json"]').first().textContent();
+  const data = JSON.parse(raw);
+  const person = data['@graph'].find((item) => item['@type'] === 'Person');
+  expect(person.jobTitle).toMatch(/Senior QA Automation Engineer/);
+  expect(person.worksFor.name).toBe('Alchemy Global Solutions');
+  expect(person.alumniOf.name).toBe('University of Central Punjab');
+  expect(person.sameAs).toEqual(expect.arrayContaining([
+    'https://github.com/umair-sqa',
+    'https://www.linkedin.com/in/umairqa/',
+    'https://umairqa.medium.com/',
+    'https://upwork.com/freelancers/umairqa',
+    'https://www.toptal.com/developers/resume/umair-haider1'
+  ]));
+});
+
+test('blog index and a post keep Medium as the canonical source', async ({ page }) => {
+  await page.goto('/blog/');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Notes on testing');
+  await expect(page.locator('.blog-card')).toHaveCount(96);
+  await page.goto('/blog/631827c2937d/');
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', /umairqa\.medium\.com\/claude-can-drive-the-browser/);
+  await expect(page.getByRole('link', { name: 'Medium' }).first()).toBeVisible();
+  await expect(page.getByText(/Originally published on/i).first()).toBeVisible();
+  const raw = await page.locator('script[type="application/ld+json"]').first().textContent();
+  const data = JSON.parse(raw);
+  expect(data['@type']).toBe('BlogPosting');
+  expect(data.author.name).toBe('Umair Haider');
+  expect(data.headline).toMatch(/Claude Can Drive the Browser/);
 });

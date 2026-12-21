@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f3ee">
+  <meta name="description" content="Playwright Automation UmairQA Jul 13, 2026 How Playwright Finds Elements Internally/ Playwright has become one of the most trusted automation frameworks because it approaches…">
+  <meta name="author" content="Umair Haider">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://umairqa.medium.com/how-playwright-finds-elements-internally-a-deep-dive-into-locators-auto-waiting-and-reliable-69095e3c2eb7">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="How Playwright Finds Elements Internally: A Deep Dive into Locators, Auto-Waiting, and Reliable Element Resolution — Umair Haider">
+  <meta property="og:description" content="Playwright Automation UmairQA Jul 13, 2026 How Playwright Finds Elements Internally/ Playwright has become one of the most trusted automation frameworks because it approaches…">
+  <meta property="og:url" content="https://umairqa.medium.com/how-playwright-finds-elements-internally-a-deep-dive-into-locators-auto-waiting-and-reliable-69095e3c2eb7">
+  <meta property="og:image" content="https://www.umair-haider.com/assets/og-image.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How Playwright Finds Elements Internally: A Deep Dive into Locators, Auto-Waiting, and Reliable Element Resolution — Umair Haider">
+  <meta name="twitter:description" content="Playwright Automation UmairQA Jul 13, 2026 How Playwright Finds Elements Internally/ Playwright has become one of the most trusted automation frameworks because it approaches…">
+  <title>How Playwright Finds Elements Internally: A Deep Dive into Locators, Auto-Waiting, and Reliable Element Resolution — Umair Haider</title>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "How Playwright Finds Elements Internally: A Deep Dive into Locators, Auto-Waiting, and Reliable Element Resolution", "datePublished": "2026-07-13", "author": {"@type": "Person", "name": "Umair Haider", "url": "https://www.umair-haider.com/"}, "url": "https://umairqa.medium.com/how-playwright-finds-elements-internally-a-deep-dive-into-locators-auto-waiting-and-reliable-69095e3c2eb7", "mainEntityOfPage": "https://umairqa.medium.com/how-playwright-finds-elements-internally-a-deep-dive-into-locators-auto-waiting-and-reliable-69095e3c2eb7", "image": "https://www.umair-haider.com/assets/blog/69095e3c2eb7.png"}</script>
+  <link rel="stylesheet" href="/styles.css">
+  <script>try{const t=localStorage.getItem('portfolio-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark'}catch(e){}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="wordmark" href="/" aria-label="Umair Haider, home"><span class="wordmark-mark">UH</span><span>Umair Haider<span class="wordmark-dot">.</span></span></a>
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+        <a href="/#about">About</a><a href="/#experience">Experience</a><a href="/#work">Work</a><a href="/blog/">Writing</a>
+      </nav>
+      <div class="header-actions">
+        <button class="theme-toggle" type="button" aria-label="Switch to dark theme" title="Toggle colour theme"><svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.6 8.6 0 1 0 20.5 14.2Z"/></svg></button>
+        <a class="button button-small button-dark header-cta" href="mailto:umaircheema0210@gmail.com">Let's talk <span aria-hidden="true">↗</span></a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation"><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    
+        <article class="post-shell">
+          <div class="container">
+            <p class="post-meta"><time datetime="2026-07-13">2026-07-13</time> · Umair Haider</p>
+            <h1>How Playwright Finds Elements Internally: A Deep Dive into Locators, Auto-Waiting, and Reliable Element Resolution</h1>
+            
+            <p class="medium-note">Originally published on <a href="https://umairqa.medium.com/how-playwright-finds-elements-internally-a-deep-dive-into-locators-auto-waiting-and-reliable-69095e3c2eb7" target="_blank" rel="noopener noreferrer">Medium</a>.</p>
+            <img class="post-cover" src="/assets/blog/69095e3c2eb7.png" alt="Cover image for How Playwright Finds Elements Internally: A Deep Dive into Locators, Auto-Waiting, and Reliable Element Resolution">
+            <p class="preview-note">Medium shows only a public preview of this member story. The full article is on <a href="https://umairqa.medium.com/how-playwright-finds-elements-internally-a-deep-dive-into-locators-auto-waiting-and-reliable-69095e3c2eb7" target="_blank" rel="noopener noreferrer">Medium</a>.</p>
+            <div class="post-body">
+              <p>Playwright Automation</p>
+<p>UmairQA</p>
+<p>Jul 13, 2026</p>
+<p>How Playwright Finds Elements Internally/</p>
+<p>Playwright has become one of the most trusted automation frameworks because it approaches element selection differently from older browser automation tools. Instead of relying solely on static selectors, it continuously evaluates the page state, automatically waits for elements to become actionable, and enforces strict rules that reduce flaky tests.</p>
+<p>If you’ve ever wondered why Playwright tests tend to be more reliable than traditional Selenium-style scripts, the answer starts with how Playwright finds elements internally.</p>
+<h2>Why Element Location Matters</h2>
+<p>Every automated UI test depends on finding the correct element.</p>
+<p>Consider a login button.</p>
+<pre><code>&lt;button id=&quot;login-btn&quot;&gt;Login&lt;/button&gt;</code></pre>
+<p>A traditional automation framework might immediately search for the button.</p>
+<p>If the button hasn’t rendered yet, the test fails.</p>
+<p>Modern web applications complicate this because they:</p>
+<ul>
+<li>Render asynchronously</li>
+<li>Load data from APIs</li>
+<li>Replace DOM nodes dynamically</li>
+<li>Animate components</li>
+</ul>
+            </div>
+            <p class="medium-note">Originally published on <a href="https://umairqa.medium.com/how-playwright-finds-elements-internally-a-deep-dive-into-locators-auto-waiting-and-reliable-69095e3c2eb7" target="_blank" rel="noopener noreferrer">Medium</a>.</p>
+          </div>
+        </article>
+        
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-main"><a class="wordmark footer-wordmark" href="/"><span class="wordmark-mark">UH</span><span>Umair Haider<span class="wordmark-dot">.</span></span></a><p>Senior QA Automation Engineer.<br>Playwright, TypeScript, remote.</p><div class="footer-links"><a href="https://github.com/umair-sqa" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/umairqa/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="https://umairqa.medium.com/" target="_blank" rel="noopener noreferrer">Medium ↗</a><a href="/blog/">Writing ↗</a><a href="/assets/Umair_Haider_CV.pdf" download>CV ↓</a><a href="mailto:umaircheema0210@gmail.com">Email ↗</a></div></div>
+    <div class="container footer-bottom"><span>© <span id="current-year">2026</span> UMAIR HAIDER</span><span>DESIGNED WITH INTENTION. BUILT FOR CLARITY.</span><a href="#main">BACK TO TOP ↑</a></div>
+  </footer>
+  <script src="/script.js" defer></script>
+</body>
+</html>

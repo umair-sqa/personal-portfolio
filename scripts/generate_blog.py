@@ -1,0 +1,512 @@
+#!/usr/bin/env python3
+"""Generate static blog pages from the committed Medium snapshot."""
+
+from __future__ import annotations
+
+import html
+import json
+import re
+import urllib.request
+from datetime import datetime
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+RAW = ROOT / "content" / "medium" / "raw"
+RSS_HTML = ROOT / "content" / "medium" / "rss"
+COVERS = ROOT / "assets" / "blog"
+BLOG = ROOT / "blog"
+SITE = "https://www.umair-haider.com"
+
+MONTHS = {
+    "jan": 1, "feb": 2, "mar": 3, "apr": 4, "may": 5, "jun": 6,
+    "jul": 7, "aug": 8, "sep": 9, "oct": 10, "nov": 11, "dec": 12,
+}
+
+
+def post_id(slug: str) -> str:
+    match = re.search(r"([0-9a-f]{10,12})$", slug)
+    return match.group(1) if match else re.sub(r"[^a-z0-9]+", "-", slug.lower()).strip("-")
+
+
+def parse_date(text: str, fallback: str) -> str:
+    match = re.search(
+        r"\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+(\d{1,2}),\s+(\d{4})\b",
+        text,
+        re.I,
+    )
+    if match:
+        month = MONTHS[match.group(1)[:3].lower()]
+        return f"{int(match.group(3)):04d}-{month:02d}-{int(match.group(2)):02d}"
+    if re.search(r"\b\d+\s+(hour|day|minute)s?\s+ago\b", text, re.I):
+        return fallback
+    return fallback
+
+
+def clean_markdown(raw: str) -> tuple[str, str, str, str]:
+    cover = ""
+    cover_match = re.search(r"^Page image:\s+(\S+)", raw, re.M)
+    if cover_match and "da:true" not in cover_match.group(1):
+        cover = cover_match.group(1)
+    title = ""
+    title_match = re.search(r"^# (?!Content from )(.+)$", raw, re.M)
+    if title_match:
+        title = title_match.group(1).strip()
+    body = raw
+    body = re.sub(r"^# Content from .*\n+", "", body)
+    body = re.sub(r"^Page image:.*\n+", "", body, flags=re.M)
+    body = re.sub(r"^Medium\s*\n+", "", body)
+    body = re.sub(r"^Umairqa\s*\n+", "", body, flags=re.I)
+    if title:
+        body = re.sub(rf"^# {re.escape(title)}\s*\n+", "", body, count=1, flags=re.M)
+    body = re.sub(r"^## .+\n+", "", body, count=1) if body.lstrip().startswith("## ") and title else body
+    body = re.sub(r"^UmairQA\s*\n+", "", body)
+    body = re.sub(r"^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+\d{1,2},\s+\d{4}\s*\n+", "", body, flags=re.I)
+    body = re.sub(r"^\d+\s+(hour|day|minute)s?\s+ago\s*\n+", "", body, flags=re.I)
+    body = re.sub(r"^Press enter or click to view image in full size\s*\n+", "", body, flags=re.M)
+    body = re.split(r"\n## Written by UmairQA\b", body, maxsplit=1)[0]
+    body = body.strip()
+    date = parse_date(raw, "")
+    return title, date, cover, body
+
+
+def inline(text: str) -> str:
+    text = html.escape(text)
+    text = re.sub(r"`([^`]+)`", r"<code>\1</code>", text)
+    text = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", text)
+    text = re.sub(r"(?<!\*)\*([^*]+)\*(?!\*)", r"<em>\1</em>", text)
+    text = re.sub(
+        r"\[([^\]]+)\]\((https?://[^)]+)\)",
+        r'<a href="\2" target="_blank" rel="noopener noreferrer">\1</a>',
+        text,
+    )
+    return text
+
+
+def markdown_to_html(md: str) -> str:
+    lines = md.splitlines()
+    out: list[str] = []
+    i = 0
+    list_type = None
+
+    def close_list() -> None:
+        nonlocal list_type
+        if list_type:
+            out.append(f"</{list_type}>")
+            list_type = None
+
+    while i < len(lines):
+        line = lines[i]
+        if line.startswith("```"):
+            close_list()
+            i += 1
+            code: list[str] = []
+            while i < len(lines) and not lines[i].startswith("```"):
+                code.append(lines[i])
+                i += 1
+            out.append("<pre><code>" + html.escape("\n".join(code)) + "</code></pre>")
+            i += 1
+            continue
+        heading = re.match(r"^(#{2,4})\s+(.*)$", line)
+        if heading:
+            close_list()
+            level = len(heading.group(1))
+            out.append(f"<h{level}>{inline(heading.group(2))}</h{level}>")
+            i += 1
+            continue
+        if re.match(r"^>\s?", line):
+            close_list()
+            quote = re.sub(r"^>\s?", "", line)
+            out.append(f"<blockquote><p>{inline(quote)}</p></blockquote>")
+            i += 1
+            continue
+        bullet = re.match(r"^[-*]\s+(.*)$", line)
+        numbered = re.match(r"^\d+\.\s+(.*)$", line)
+        if bullet or numbered:
+            kind = "ul" if bullet else "ol"
+            if list_type != kind:
+                close_list()
+                out.append(f"<{kind}>")
+                list_type = kind
+            item = bullet.group(1) if bullet else numbered.group(1)
+            out.append(f"<li>{inline(item)}</li>")
+            i += 1
+            continue
+        if not line.strip():
+            close_list()
+            i += 1
+            continue
+        close_list()
+        para = [line]
+        i += 1
+        while i < len(lines) and lines[i].strip() and not re.match(r"^(#{2,4}\s+|```|[-*]\s+|\d+\.\s+|>)", lines[i]):
+            para.append(lines[i])
+            i += 1
+        out.append("<p>" + inline(" ".join(part.strip() for part in para)) + "</p>")
+    close_list()
+    return "\n".join(out)
+
+
+def rss_html_to_clean(raw_html: str) -> str:
+    raw_html = re.sub(r"<img[^>]+medium\.com/_/stat[^>]*>", "", raw_html)
+    raw_html = re.sub(r'\s(class|id|data-[\w-]+)="[^"]*"', "", raw_html)
+    raw_html = re.sub(r'<img([^>]*?)alt=""', r'<img\1alt="Illustration from the article"', raw_html)
+    raw_html = re.sub(r"<img(?![^>]*\balt=)", '<img alt="Illustration from the article"', raw_html)
+    return raw_html
+
+
+def excerpt(text: str, limit: int = 180) -> str:
+    plain = re.sub(r"<[^>]+>", " ", text)
+    plain = re.sub(r"[#>*`]", "", plain)
+    plain = re.sub(r"\s+", " ", plain).strip()
+    if len(plain) <= limit:
+        return plain
+    return plain[: limit - 1].rsplit(" ", 1)[0] + "…"
+
+
+def is_truncated(body: str, raw: str) -> bool:
+    if "Written by UmairQA" not in raw:
+        return False
+    if len(body) >= 3200:
+        return False
+    endings = ("conclusion", "wrapping up", "key takeaways", "in short", "further considerations", "final thoughts")
+    lowered = body.lower()
+    if any(token in lowered for token in endings):
+        return False
+    return len(body) < 2800
+
+
+def download_cover(post_key: str, url: str) -> str:
+    if not url:
+        return ""
+    COVERS.mkdir(parents=True, exist_ok=True)
+    ext = ".jpg"
+    if ".png" in url.lower():
+        ext = ".png"
+    elif ".jpeg" in url.lower() or ".jpg" in url.lower():
+        ext = ".jpg"
+    dest = COVERS / f"{post_key}{ext}"
+    if not dest.exists():
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+            with urllib.request.urlopen(req, timeout=30) as response:
+                dest.write_bytes(response.read())
+        except Exception:
+            return ""
+    return f"/assets/blog/{dest.name}"
+
+
+def page_chrome(title: str, description: str, canonical: str, body: str, extra_head: str = "") -> str:
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f3ee">
+  <meta name="description" content="{html.escape(description)}">
+  <meta name="author" content="Umair Haider">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="{html.escape(canonical)}">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="{html.escape(title)}">
+  <meta property="og:description" content="{html.escape(description)}">
+  <meta property="og:url" content="{html.escape(canonical)}">
+  <meta property="og:image" content="{SITE}/assets/og-image.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{html.escape(title)}">
+  <meta name="twitter:description" content="{html.escape(description)}">
+  <title>{html.escape(title)}</title>
+  {extra_head}
+  <link rel="stylesheet" href="/styles.css">
+  <script>try{{const t=localStorage.getItem('portfolio-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark'}}catch(e){{}}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="wordmark" href="/" aria-label="Umair Haider, home"><span class="wordmark-mark">UH</span><span>Umair Haider<span class="wordmark-dot">.</span></span></a>
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+        <a href="/#about">About</a><a href="/#experience">Experience</a><a href="/#work">Work</a><a href="/blog/">Writing</a>
+      </nav>
+      <div class="header-actions">
+        <button class="theme-toggle" type="button" aria-label="Switch to dark theme" title="Toggle colour theme"><svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.6 8.6 0 1 0 20.5 14.2Z"/></svg></button>
+        <a class="button button-small button-dark header-cta" href="mailto:umaircheema0210@gmail.com">Let's talk <span aria-hidden="true">↗</span></a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation"><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    {body}
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-main"><a class="wordmark footer-wordmark" href="/"><span class="wordmark-mark">UH</span><span>Umair Haider<span class="wordmark-dot">.</span></span></a><p>Senior QA Automation Engineer.<br>Playwright, TypeScript, remote.</p><div class="footer-links"><a href="https://github.com/umair-sqa" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/umairqa/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="https://umairqa.medium.com/" target="_blank" rel="noopener noreferrer">Medium ↗</a><a href="/blog/">Writing ↗</a><a href="/assets/Umair_Haider_CV.pdf" download>CV ↓</a><a href="mailto:umaircheema0210@gmail.com">Email ↗</a></div></div>
+    <div class="container footer-bottom"><span>© <span id="current-year">2026</span> UMAIR HAIDER</span><span>DESIGNED WITH INTENTION. BUILT FOR CLARITY.</span><a href="#main">BACK TO TOP ↑</a></div>
+  </footer>
+  <script src="/script.js" defer></script>
+</body>
+</html>
+"""
+
+
+def load_catalog() -> list[dict]:
+    catalog_path = ROOT / "content" / "medium" / "catalog.json"
+    if catalog_path.exists():
+        return json.loads(catalog_path.read_text())
+    return json.loads((ROOT / "content-posts-catalog.json").read_text())
+
+
+def build_posts() -> list[dict]:
+    posts = []
+    for item in load_catalog():
+        slug = item["slug"]
+        key = post_id(slug)
+        raw_path = RAW / f"{key}.md"
+        rss_path = RSS_HTML / f"{key}.html"
+        if not raw_path.exists() and not rss_path.exists():
+            continue
+        raw = raw_path.read_text() if raw_path.exists() else ""
+        title, date, cover, body_md = clean_markdown(raw) if raw else ("", "", "", "")
+        if not title:
+            title = item.get("title") or ""
+        if not title:
+            for line in (body_md or "").splitlines():
+                if line.strip() and not line.startswith("#"):
+                    title = line.strip()
+                    break
+        if not title:
+            title = slug.replace("-", " ")
+        if not date:
+            date = item.get("lastmod") or ""
+        truncated = bool(body_md) and is_truncated(body_md, raw)
+        if rss_path.exists():
+            body_html = rss_html_to_clean(rss_path.read_text())
+            truncated = False
+            source = "rss"
+        else:
+            body_html = markdown_to_html(body_md)
+            source = "medium-fetch"
+        if not title or title.lower().startswith("http") or len(body_html) < 40:
+            # Skip profile comments that are not articles.
+            if "great roadmap" in (body_md or "").lower() and not title:
+                continue
+        local_cover = download_cover(key, cover)
+        posts.append({
+            "id": key,
+            "slug": slug,
+            "title": title,
+            "date": date,
+            "url": item["url"].split("?")[0],
+            "cover": local_cover,
+            "excerpt": excerpt(body_md or body_html),
+            "html": body_html,
+            "truncated": truncated,
+            "source": source,
+            "tags": item.get("tags") or [],
+        })
+    posts.sort(key=lambda post: post["date"], reverse=True)
+    return posts
+
+
+def write_blog(posts: list[dict]) -> None:
+    BLOG.mkdir(exist_ok=True)
+    cards = []
+    for post in posts:
+        cards.append(
+            f"""<article class="blog-card">
+              <time datetime="{html.escape(post['date'])}">{html.escape(post['date'])}</time>
+              <div>
+                <a href="/blog/{post['id']}/"><h2>{html.escape(post['title'])}</h2></a>
+                <p>{html.escape(post['excerpt'])}</p>
+              </div>
+            </article>"""
+        )
+    index_body = f"""
+    <section class="blog-hero">
+      <div class="container">
+        <p class="eyebrow">WRITING</p>
+        <h1>Notes on testing,<br><span class="serif-accent">automation, and QA.</span></h1>
+        <p class="hero-lede">Articles by Umair Haider. Each piece links back to the original Medium story.</p>
+      </div>
+    </section>
+    <section class="container">
+      <div class="blog-list">
+        {''.join(cards)}
+      </div>
+    </section>
+    """
+    (BLOG / "index.html").write_text(page_chrome(
+        "Writing — Umair Haider",
+        "Articles by Umair Haider on QA automation, Playwright, and software testing.",
+        f"{SITE}/blog/",
+        index_body,
+    ))
+
+    for post in posts:
+        folder = BLOG / post["id"]
+        folder.mkdir(exist_ok=True)
+        cover = ""
+        if post["cover"]:
+            cover = f'<img class="post-cover" src="{post["cover"]}" alt="Cover image for {html.escape(post["title"])}">'
+        preview = ""
+        if post["truncated"]:
+            preview = (
+                '<p class="preview-note">Medium shows only a public preview of this member story. '
+                f'The full article is on <a href="{html.escape(post["url"])}" target="_blank" rel="noopener noreferrer">Medium</a>.</p>'
+            )
+        tags = "".join(f"<span>{html.escape(tag)}</span>" for tag in post["tags"])
+        tag_row = f'<div class="tag-row-light">{tags}</div>' if tags else ""
+        ld = {
+            "@context": "https://schema.org",
+            "@type": "BlogPosting",
+            "headline": post["title"],
+            "datePublished": post["date"],
+            "author": {
+                "@type": "Person",
+                "name": "Umair Haider",
+                "url": f"{SITE}/",
+            },
+            "url": post["url"],
+            "mainEntityOfPage": post["url"],
+            "image": f"{SITE}{post['cover']}" if post["cover"] else f"{SITE}/assets/og-image.svg",
+        }
+        extra = f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>'
+        body = f"""
+        <article class="post-shell">
+          <div class="container">
+            <p class="post-meta"><time datetime="{html.escape(post['date'])}">{html.escape(post['date'])}</time> · Umair Haider</p>
+            <h1>{html.escape(post['title'])}</h1>
+            {tag_row}
+            <p class="medium-note">Originally published on <a href="{html.escape(post['url'])}" target="_blank" rel="noopener noreferrer">Medium</a>.</p>
+            {cover}
+            {preview}
+            <div class="post-body">
+              {post['html']}
+            </div>
+            <p class="medium-note">Originally published on <a href="{html.escape(post['url'])}" target="_blank" rel="noopener noreferrer">Medium</a>.</p>
+          </div>
+        </article>
+        """
+        (folder / "index.html").write_text(page_chrome(
+            f"{post['title']} — Umair Haider",
+            post["excerpt"] or post["title"],
+            post["url"],
+            body,
+            extra,
+        ))
+
+
+def update_homepage(posts: list[dict]) -> None:
+    index = (ROOT / "index.html").read_text()
+    items = []
+    for post in posts[:3]:
+        items.append(
+            f"""<article class="writing-item">
+              <time datetime="{html.escape(post['date'])}">{html.escape(post['date'])}</time>
+              <a href="/blog/{post['id']}/"><h3>{html.escape(post['title'])}</h3><p>{html.escape(post['excerpt'])}</p></a>
+              <span aria-hidden="true">↗</span>
+            </article>"""
+        )
+    block = "<!-- latest-writing:start -->\n          <div class=\"writing-list\" id=\"latest-writing\">\n            " + "\n            ".join(items) + "\n          </div>\n          <!-- latest-writing:end -->"
+    index = re.sub(
+        r"<!-- latest-writing:start -->.*?<!-- latest-writing:end -->",
+        block,
+        index,
+        flags=re.S,
+    )
+    (ROOT / "index.html").write_text(index)
+
+
+def write_sitemap(posts: list[dict]) -> None:
+    urls = [f"{SITE}/", f"{SITE}/blog/"] + [f"{SITE}/blog/{post['id']}/" for post in posts]
+    lines = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    for url in urls:
+        lines.append("  <url>")
+        lines.append(f"    <loc>{url}</loc>")
+        lines.append("  </url>")
+    lines.append("</urlset>")
+    (ROOT / "sitemap.xml").write_text("\n".join(lines) + "\n")
+
+
+def write_llms(posts: list[dict]) -> None:
+    lines = [
+        "# Umair Haider",
+        "",
+        "> Senior QA Automation Engineer with 5+ years of experience. Playwright, Cypress, and TypeScript. Web, mobile, and API testing for UK and US remote teams. Based in Sargodha, Pakistan.",
+        "",
+        "## Contact",
+        "",
+        "- Email: umaircheema0210@gmail.com",
+        "- Site: https://www.umair-haider.com/",
+        "- CV: https://www.umair-haider.com/assets/Umair_Haider_CV.pdf",
+        "- LinkedIn: https://www.linkedin.com/in/umairqa/",
+        "- GitHub: https://github.com/umair-sqa",
+        "- Medium: https://umairqa.medium.com/",
+        "- Upwork: https://upwork.com/freelancers/umairqa",
+        "- Toptal: https://www.toptal.com/developers/resume/umair-haider1",
+        "",
+        "## Current role",
+        "",
+        "- QA Automation Engineer, Alchemy Global Solutions, UK remote, July 2023 – present",
+        "- Freelance QA Automation Engineer, 2019 – 2023",
+        "- Contract QA Automation Engineer, Fabletics / TechStyle, October 2026 – present",
+        "",
+        "## Education",
+        "",
+        "- M.Sc Computer Science, University of Central Punjab, 2017 – 2019",
+        "",
+        "## Skills",
+        "",
+        "- Test automation: Playwright, Cypress, Selenium, Robot Framework, Appium, TypeScript, JavaScript, Python",
+        "- API and performance: Postman, REST APIs, JMeter, K6",
+        "- CI/CD: GitHub Actions, Jenkins, CircleCI, Git",
+        "- AI-assisted testing: Claude Code, GitHub Copilot, MCP servers",
+        "",
+        "## Selected results",
+        "",
+        "- Built 185 automated tests from scratch for Fabletics / TechStyle",
+        "- Cut full regression to about 20 minutes with 3 parallel CI lanes",
+        "- Passed 39/39 UAT checks on production-backed data",
+        "- Automated a 240-case B2B order workflow in 4 days",
+        "- Jupiter: automated coverage up to 80%",
+        "- Callisto: up to 40% less manual testing effort",
+        "",
+        "## Public projects",
+        "",
+        "- TestForge: https://github.com/umair-sqa/testforge",
+        "- QA Automation Skills: https://github.com/umair-sqa/qa-automation-skills",
+        "- Playwright Selectors: https://github.com/umair-sqa/playwright-selectors",
+        "- Cypress API: https://github.com/umair-sqa/cypress-api",
+        "- Gears UP POS: https://github.com/umair-sqa/gears-up",
+        "- Premium Browser Collection: https://github.com/umair-sqa/premium-browser-collection",
+        "",
+        "## Writing",
+        "",
+        "Blog index: https://www.umair-haider.com/blog/",
+        "",
+    ]
+    for post in posts:
+        lines.append(f"- {post['date']}: {post['title']} — https://www.umair-haider.com/blog/{post['id']}/ (original: {post['url']})")
+    lines.append("")
+    (ROOT / "llms.txt").write_text("\n".join(lines))
+
+
+def main() -> None:
+    posts = build_posts()
+    snapshot = [{k: v for k, v in post.items() if k != "html"} for post in posts]
+    (ROOT / "content" / "medium").mkdir(parents=True, exist_ok=True)
+    (ROOT / "content" / "medium" / "posts.json").write_text(json.dumps(snapshot, indent=2, ensure_ascii=False) + "\n")
+    write_blog(posts)
+    update_homepage(posts)
+    write_sitemap(posts)
+    write_llms(posts)
+    truncated = [post["title"] for post in posts if post["truncated"]]
+    print(f"generated {len(posts)} posts; {len(truncated)} public previews")
+    for title in truncated:
+        print("preview:", title)
+
+
+if __name__ == "__main__":
+    main()
