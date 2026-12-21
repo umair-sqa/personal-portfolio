@@ -154,10 +154,30 @@ def rss_html_to_clean(raw_html: str) -> str:
     return raw_html
 
 
+def readable_slug(slug: str) -> str:
+    readable = re.sub(r"-[0-9a-f]{10,12}$", "", slug)
+    readable = re.sub(r"[^a-z0-9-]+", "-", readable.lower()).strip("-")
+    return readable or slug
+
+
 def excerpt(text: str, limit: int = 180) -> str:
     plain = re.sub(r"<[^>]+>", " ", text)
     plain = re.sub(r"[#>*`]", "", plain)
-    plain = re.sub(r"\s+", " ", plain).strip()
+    plain = re.sub(r"\bUmairQA\b", " ", plain, flags=re.I)
+    plain = re.sub(r"\b\d+\s+(?:hour|day|minute)s?\s+ago\b", " ", plain, flags=re.I)
+    plain = re.sub(
+        r"\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+\d{1,2},\s+\d{4}\b",
+        " ",
+        plain,
+        flags=re.I,
+    )
+    plain = re.sub(r"Cover image generated with\s+\w+", " ", plain, flags=re.I)
+    plain = re.sub(r"Press enter or click to view image in full size", " ", plain, flags=re.I)
+    plain = re.sub(r"Experienced SDET skilled in[^.]*\.", " ", plain, flags=re.I)
+    plain = re.sub(r"\s+", " ", plain).strip(" -·")
+    lead = re.match(r"^([A-Z][A-Za-z0-9+ /-]{2,42})\s+([A-Z].+)$", plain)
+    if lead and "." not in lead.group(1) and len(lead.group(1).split()) <= 4:
+        plain = lead.group(2)
     if len(plain) <= limit:
         return plain
     return plain[: limit - 1].rsplit(" ", 1)[0] + "…"
@@ -173,6 +193,23 @@ def is_truncated(body: str, raw: str) -> bool:
     if any(token in lowered for token in endings):
         return False
     return len(body) < 2800
+
+
+def localize_remote_images(body_html: str, post_key: str) -> str:
+    urls = re.findall(r'src="(https://(?:cdn-images-1|miro)\.medium\.com/[^"]+)"', body_html)
+    for index, url in enumerate(dict.fromkeys(urls), start=1):
+        ext = ".png" if ".png" in url.lower() else ".jpg"
+        dest = COVERS / f"{post_key}-inline-{index}{ext}"
+        COVERS.mkdir(parents=True, exist_ok=True)
+        if not dest.exists():
+            try:
+                req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+                with urllib.request.urlopen(req, timeout=30) as response:
+                    dest.write_bytes(response.read())
+            except Exception:
+                continue
+        body_html = body_html.replace(url, f"/assets/blog/{dest.name}")
+    return body_html
 
 
 def download_cover(post_key: str, url: str) -> str:
@@ -201,7 +238,7 @@ def page_chrome(title: str, description: str, canonical: str, body: str, extra_h
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5f3ee">
+  <meta name="theme-color" content="#F6F7F5">
   <meta name="description" content="{html.escape(description)}">
   <meta name="author" content="Umair Haider">
   <meta name="robots" content="index,follow">
@@ -209,32 +246,33 @@ def page_chrome(title: str, description: str, canonical: str, body: str, extra_h
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <meta property="og:type" content="article">
   <meta property="og:title" content="{html.escape(title)}">
   <meta property="og:description" content="{html.escape(description)}">
   <meta property="og:url" content="{html.escape(canonical)}">
-  <meta property="og:image" content="{SITE}/assets/og-image.svg">
+  <meta property="og:image" content="{SITE}/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{html.escape(title)}">
   <meta name="twitter:description" content="{html.escape(description)}">
+  <meta name="twitter:image" content="{SITE}/assets/og-image.png">
   <title>{html.escape(title)}</title>
   {extra_head}
   <link rel="stylesheet" href="/styles.css">
-  <script>try{{const t=localStorage.getItem('portfolio-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark'}}catch(e){{}}</script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="container header-inner">
-      <a class="wordmark" href="/" aria-label="Umair Haider, home"><span class="wordmark-mark">UH</span><span>Umair Haider<span class="wordmark-dot">.</span></span></a>
+      <a class="wordmark" href="/" aria-label="Umair Haider, home"><span class="wordmark-mark">UH</span><span>Umair Haider</span></a>
       <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
         <a href="/#about">About</a><a href="/#experience">Experience</a><a href="/#work">Work</a><a href="/blog/">Writing</a>
       </nav>
       <div class="header-actions">
-        <button class="theme-toggle" type="button" aria-label="Switch to dark theme" title="Toggle colour theme"><svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.6 8.6 0 1 0 20.5 14.2Z"/></svg></button>
-        <a class="button button-small button-dark header-cta" href="mailto:umaircheema0210@gmail.com">Let's talk <span aria-hidden="true">↗</span></a>
-        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation"><span></span><span></span></button>
+        <a class="button button-small button-dark header-cta" href="/assets/Umair_Haider_CV.pdf" download>Download CV</a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation">Menu</button>
       </div>
     </div>
   </header>
@@ -242,8 +280,8 @@ def page_chrome(title: str, description: str, canonical: str, body: str, extra_h
     {body}
   </main>
   <footer class="site-footer">
-    <div class="container footer-main"><a class="wordmark footer-wordmark" href="/"><span class="wordmark-mark">UH</span><span>Umair Haider<span class="wordmark-dot">.</span></span></a><p>Senior QA Automation Engineer.<br>Playwright, TypeScript, remote.</p><div class="footer-links"><a href="https://github.com/umair-sqa" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/umairqa/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="https://umairqa.medium.com/" target="_blank" rel="noopener noreferrer">Medium ↗</a><a href="/blog/">Writing ↗</a><a href="/assets/Umair_Haider_CV.pdf" download>CV ↓</a><a href="mailto:umaircheema0210@gmail.com">Email ↗</a></div></div>
-    <div class="container footer-bottom"><span>© <span id="current-year">2026</span> UMAIR HAIDER</span><span>DESIGNED WITH INTENTION. BUILT FOR CLARITY.</span><a href="#main">BACK TO TOP ↑</a></div>
+    <div class="container footer-main"><a class="wordmark" href="/"><span class="wordmark-mark">UH</span><span>Umair Haider</span></a><p>Senior QA Automation Engineer.<br>Playwright, TypeScript, remote.</p><div class="footer-links"><a href="https://github.com/umair-sqa" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/umairqa/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://umairqa.medium.com/" target="_blank" rel="noopener noreferrer">Medium</a><a href="https://upwork.com/freelancers/umairqa" target="_blank" rel="noopener noreferrer">Upwork</a><a href="https://www.toptal.com/developers/resume/umair-haider1" target="_blank" rel="noopener noreferrer">Toptal</a><a href="/blog/">Writing</a><a href="/assets/Umair_Haider_CV.pdf" download>CV</a><a href="mailto:umaircheema0210@gmail.com">Email</a></div></div>
+    <div class="container footer-bottom"><span>© <span id="current-year">2026</span> Umair Haider</span><a href="#main">Back to top</a></div>
   </footer>
   <script src="/script.js" defer></script>
 </body>
@@ -292,15 +330,17 @@ def build_posts() -> list[dict]:
             # Skip profile comments that are not articles.
             if "great roadmap" in (body_md or "").lower() and not title:
                 continue
+        body_html = localize_remote_images(body_html, key)
         local_cover = download_cover(key, cover)
         posts.append({
             "id": key,
+            "path": readable_slug(slug),
             "slug": slug,
             "title": title,
             "date": date,
             "url": item["url"].split("?")[0],
             "cover": local_cover,
-            "excerpt": excerpt(body_md or body_html),
+            "excerpt": excerpt(body_md or re.sub(r"<[^>]+>", " ", body_html)),
             "html": body_html,
             "truncated": truncated,
             "source": source,
@@ -318,7 +358,7 @@ def write_blog(posts: list[dict]) -> None:
             f"""<article class="blog-card">
               <time datetime="{html.escape(post['date'])}">{html.escape(post['date'])}</time>
               <div>
-                <a href="/blog/{post['id']}/"><h2>{html.escape(post['title'])}</h2></a>
+                <a href="/blog/{post['path']}/"><h2>{html.escape(post['title'])}</h2></a>
                 <p>{html.escape(post['excerpt'])}</p>
               </div>
             </article>"""
@@ -337,16 +377,27 @@ def write_blog(posts: list[dict]) -> None:
       </div>
     </section>
     """
+    blog_ld = {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        "name": "Writing — Umair Haider",
+        "url": f"{SITE}/blog/",
+        "isPartOf": {"@type": "Blog", "name": "Umair Haider", "url": f"{SITE}/blog/"},
+        "author": {"@type": "Person", "name": "Umair Haider", "url": f"{SITE}/"},
+    }
     (BLOG / "index.html").write_text(page_chrome(
         "Writing — Umair Haider",
         "Articles by Umair Haider on QA automation, Playwright, and software testing.",
         f"{SITE}/blog/",
         index_body,
+        f'<script type="application/ld+json">{json.dumps(blog_ld, ensure_ascii=False)}</script>',
     ))
 
+    redirects = []
     for post in posts:
-        folder = BLOG / post["id"]
+        folder = BLOG / post["path"]
         folder.mkdir(exist_ok=True)
+        redirects.append((post["id"], post["path"]))
         cover = ""
         if post["cover"]:
             cover = f'<img class="post-cover" src="{post["cover"]}" alt="Cover image for {html.escape(post["title"])}">'
@@ -370,7 +421,7 @@ def write_blog(posts: list[dict]) -> None:
             },
             "url": post["url"],
             "mainEntityOfPage": post["url"],
-            "image": f"{SITE}{post['cover']}" if post["cover"] else f"{SITE}/assets/og-image.svg",
+            "image": f"{SITE}{post['cover']}" if post["cover"] else f"{SITE}/assets/og-image.png",
         }
         extra = f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>'
         body = f"""
@@ -396,6 +447,17 @@ def write_blog(posts: list[dict]) -> None:
             body,
             extra,
         ))
+        legacy = BLOG / post["id"]
+        legacy.mkdir(exist_ok=True)
+        target = f"/blog/{post['path']}/"
+        (legacy / "index.html").write_text(
+            "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\">"
+            f"<link rel=\"canonical\" href=\"{html.escape(post['url'])}\">"
+            f"<meta http-equiv=\"refresh\" content=\"0; url={target}\">"
+            f"<title>Redirecting — {html.escape(post['title'])}</title></head>"
+            f"<body><p>This article moved to <a href=\"{target}\">{html.escape(post['title'])}</a>.</p></body></html>\n"
+        )
+    write_vercel_redirects(redirects)
 
 
 def update_homepage(posts: list[dict]) -> None:
@@ -405,11 +467,10 @@ def update_homepage(posts: list[dict]) -> None:
         items.append(
             f"""<article class="writing-item">
               <time datetime="{html.escape(post['date'])}">{html.escape(post['date'])}</time>
-              <a href="/blog/{post['id']}/"><h3>{html.escape(post['title'])}</h3><p>{html.escape(post['excerpt'])}</p></a>
-              <span aria-hidden="true">↗</span>
+              <a href="/blog/{post['path']}/"><h3>{html.escape(post['title'])}</h3><p>{html.escape(post['excerpt'])}</p></a>
             </article>"""
         )
-    block = "<!-- latest-writing:start -->\n          <div class=\"writing-list\" id=\"latest-writing\">\n            " + "\n            ".join(items) + "\n          </div>\n          <!-- latest-writing:end -->"
+    block = "<!-- latest-writing:start -->\n        <div class=\"writing-list\" id=\"latest-writing\">\n          " + "\n          ".join(items) + "\n        </div>\n        <!-- latest-writing:end -->"
     index = re.sub(
         r"<!-- latest-writing:start -->.*?<!-- latest-writing:end -->",
         block,
@@ -419,12 +480,23 @@ def update_homepage(posts: list[dict]) -> None:
     (ROOT / "index.html").write_text(index)
 
 
+def write_vercel_redirects(redirects: list[tuple[str, str]]) -> None:
+    rules = []
+    for post_id_value, path in redirects:
+        rules.append({"source": f"/blog/{post_id_value}", "destination": f"/blog/{path}/", "permanent": True})
+        rules.append({"source": f"/blog/{post_id_value}/", "destination": f"/blog/{path}/", "permanent": True})
+    (ROOT / "vercel.json").write_text(json.dumps({"redirects": rules}, indent=2) + "\n")
+
+
 def write_sitemap(posts: list[dict]) -> None:
-    urls = [f"{SITE}/", f"{SITE}/blog/"] + [f"{SITE}/blog/{post['id']}/" for post in posts]
+    today = datetime.utcnow().strftime("%Y-%m-%d")
+    entries = [(f"{SITE}/", today), (f"{SITE}/blog/", today)]
+    entries += [(f"{SITE}/blog/{post['path']}/", post["date"] or today) for post in posts]
     lines = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-    for url in urls:
+    for url, lastmod in entries:
         lines.append("  <url>")
         lines.append(f"    <loc>{url}</loc>")
+        lines.append(f"    <lastmod>{lastmod}</lastmod>")
         lines.append("  </url>")
     lines.append("</urlset>")
     (ROOT / "sitemap.xml").write_text("\n".join(lines) + "\n")
@@ -488,7 +560,7 @@ def write_llms(posts: list[dict]) -> None:
         "",
     ]
     for post in posts:
-        lines.append(f"- {post['date']}: {post['title']} — https://www.umair-haider.com/blog/{post['id']}/ (original: {post['url']})")
+        lines.append(f"- {post['date']}: {post['title']} — https://www.umair-haider.com/blog/{post['path']}/ (original: {post['url']})")
     lines.append("")
     (ROOT / "llms.txt").write_text("\n".join(lines))
 

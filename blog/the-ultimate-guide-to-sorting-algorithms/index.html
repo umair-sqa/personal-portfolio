@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F6F7F5">
+  <meta name="description" content="Sorting algorithms are fundamental in computer science and arrange data in a specific order. They come in many forms, each with its strengths and weaknesses. This guide covers…">
+  <meta name="author" content="Umair Haider">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://umairqa.medium.com/the-ultimate-guide-to-sorting-algorithms-21a2ab85cac7">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="The Ultimate Guide to Sorting Algorithms — Umair Haider">
+  <meta property="og:description" content="Sorting algorithms are fundamental in computer science and arrange data in a specific order. They come in many forms, each with its strengths and weaknesses. This guide covers…">
+  <meta property="og:url" content="https://umairqa.medium.com/the-ultimate-guide-to-sorting-algorithms-21a2ab85cac7">
+  <meta property="og:image" content="https://www.umair-haider.com/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="The Ultimate Guide to Sorting Algorithms — Umair Haider">
+  <meta name="twitter:description" content="Sorting algorithms are fundamental in computer science and arrange data in a specific order. They come in many forms, each with its strengths and weaknesses. This guide covers…">
+  <meta name="twitter:image" content="https://www.umair-haider.com/assets/og-image.png">
+  <title>The Ultimate Guide to Sorting Algorithms — Umair Haider</title>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "The Ultimate Guide to Sorting Algorithms", "datePublished": "2024-07-08", "author": {"@type": "Person", "name": "Umair Haider", "url": "https://www.umair-haider.com/"}, "url": "https://umairqa.medium.com/the-ultimate-guide-to-sorting-algorithms-21a2ab85cac7", "mainEntityOfPage": "https://umairqa.medium.com/the-ultimate-guide-to-sorting-algorithms-21a2ab85cac7", "image": "https://www.umair-haider.com/assets/og-image.png"}</script>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="wordmark" href="/" aria-label="Umair Haider, home"><span class="wordmark-mark">UH</span><span>Umair Haider</span></a>
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+        <a href="/#about">About</a><a href="/#experience">Experience</a><a href="/#work">Work</a><a href="/blog/">Writing</a>
+      </nav>
+      <div class="header-actions">
+        <a class="button button-small button-dark header-cta" href="/assets/Umair_Haider_CV.pdf" download>Download CV</a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation">Menu</button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    
+        <article class="post-shell">
+          <div class="container">
+            <p class="post-meta"><time datetime="2024-07-08">2024-07-08</time> · Umair Haider</p>
+            <h1>The Ultimate Guide to Sorting Algorithms</h1>
+            
+            <p class="medium-note">Originally published on <a href="https://umairqa.medium.com/the-ultimate-guide-to-sorting-algorithms-21a2ab85cac7" target="_blank" rel="noopener noreferrer">Medium</a>.</p>
+            
+            
+            <div class="post-body">
+              <p>Sorting algorithms are fundamental in computer science and arrange data in a specific order. They come in many forms, each with its strengths and weaknesses. This guide covers the most commonly used sorting algorithms, their mechanics, complexities, and use cases.</p>
+<h2>1. Bubble Sort</h2>
+<p>Description: Bubble Sort repeatedly steps through the list, compares adjacent elements, and swaps them if they are in the wrong order. This process repeats until the list is sorted.</p>
+<p>Mechanics:</p>
+<ul>
+<li>Compare each pair of adjacent elements.</li>
+<li>Swap them if they are in the wrong order.</li>
+<li>Repeat until the list is sorted.</li>
+</ul>
+<p>Time Complexity:</p>
+<ul>
+<li>Best: O(n)</li>
+<li>Average: O(n²)</li>
+<li>Worst: O(n²)</li>
+</ul>
+<p>Space Complexity: O(1)</p>
+<p>Use Case: Simple and small datasets where simplicity is preferred over efficiency.</p>
+<p>Example in JavaScript:</p>
+<pre><code>function bubbleSort(arr) {  let n = arr.length;  for (let i = 0; i &lt; n - 1; i++) {    for (let j = 0; j &lt; n - 1 - i; j++) {      if (arr[j] &gt; arr[j + 1]) {        [arr[j], arr[j + 1]] = [arr[j + 1], arr[j]]; // Swap      }    }  }  return arr;}</code></pre>
+<h2>2. Selection Sort</h2>
+<p>Description: Selection Sort divides the input list into two parts: a sorted sublist and an unsorted sublist. It repeatedly selects the smallest (or largest) element from the unsorted sublist, swaps it with the leftmost unsorted element, and moves the sublist boundary one element to the right.</p>
+<p>Mechanics:</p>
+<ul>
+<li>Find the minimum element in the unsorted part.</li>
+<li>Swap it with the first unsorted element.</li>
+<li>Move the boundary one element to the right.</li>
+</ul>
+<p>Time Complexity:</p>
+<ul>
+<li>Best: O(n²)</li>
+<li>Average: O(n²)</li>
+<li>Worst: O(n²)</li>
+</ul>
+<p>Space Complexity: O(1)</p>
+<p>Use Case: Simple implementation for small datasets.</p>
+<p>Example in JavaScript:</p>
+<pre><code>function selectionSort(arr) {  let n = arr.length;  for (let i = 0; i &lt; n - 1; i++) {    let minIndex = i;    for (let j = i + 1; j &lt; n; j++) {      if (arr[j] &lt; arr[minIndex]) {        minIndex = j;      }    }    [arr[i], arr[minIndex]] = [arr[minIndex], arr[i]]; // Swap  }  return arr;}</code></pre>
+<h2>3. Insertion Sort</h2>
+<p>Description: Insertion Sort builds the final sorted array one item at a time. It is much less efficient on large lists than more advanced algorithms such as quicksort, heapsort, or merge sort.</p>
+<p>Mechanics:</p>
+<ul>
+<li>Take the next element.</li>
+<li>Insert it into the correct position within the sorted part of the array.</li>
+</ul>
+<p>Time Complexity:</p>
+<ul>
+<li>Best: O(n)</li>
+<li>Average: O(n²)</li>
+<li>Worst: O(n²)</li>
+</ul>
+<p>Space Complexity: O(1)</p>
+<p>Use Case: Efficient for small datasets or nearly sorted data.</p>
+<p>Example in JavaScript:</p>
+<pre><code>function insertionSort(arr) {  let n = arr.length;  for (let i = 1; i &lt; n; i++) {    let key = arr[i];    let j = i - 1;    while (j &gt;= 0 &amp;&amp; arr[j] &gt; key) {      arr[j + 1] = arr[j];      j--;    }    arr[j + 1] = key;  }  return arr;}</code></pre>
+<h2>4. Merge Sort</h2>
+<p>Description: Merge Sort is a divide-and-conquer algorithm that splits the list into halves, recursively sorts each half, and then merges the sorted halves.</p>
+<p>Mechanics:</p>
+<ul>
+<li>Divide the array into two halves.</li>
+<li>Recursively sort each half.</li>
+<li>Merge the two halves back together.</li>
+</ul>
+<p>Time Complexity:</p>
+<ul>
+<li>Best: O(n log n)</li>
+<li>Average: O(n log n)</li>
+<li>Worst: O(n log n)</li>
+</ul>
+<p>Space Complexity: O(n)</p>
+<p>Use Case: Large datasets where stable sort is required.</p>
+<p>Example in JavaScript:</p>
+<pre><code>function mergeSort(arr) {  if (arr.length &lt;= 1) {    return arr;  }    const mid = Math.floor(arr.length / 2);  const left = mergeSort(arr.slice(0, mid));  const right = mergeSort(arr.slice(mid));    return merge(left, right);}function merge(left, right) {  let result = [];  let i = 0;  let j = 0;    while (i &lt; left.length &amp;&amp; j &lt; right.length) {    if (left[i] &lt; right[j]) {      result.push(left[i]);      i++;    } else {      result.push(right[j]);      j++;    }  }    return result.concat(left.slice(i)).concat(right.slice(j));}</code></pre>
+<h2>5. Quick Sort</h2>
+<p>Description: Quick Sort is a highly efficient sorting algorithm. It works by selecting a ‘pivot’ element from the array and partitioning the other elements into two sub-arrays, according to whether they are less than or greater than the pivot. The sub-arrays are then sorted recursively.</p>
+<p>Mechanics:</p>
+<ul>
+<li>Pick a pivot element.</li>
+<li>Partition the array into elements less than and greater than the pivot.</li>
+<li>Recursively sort the sub-arrays.</li>
+</ul>
+<p>Time Complexity:</p>
+<ul>
+<li>Best: O(n log n)</li>
+<li>Average: O(n log n)</li>
+<li>Worst: O(n²)</li>
+</ul>
+<p>Space Complexity: O(log n)</p>
+<p>Use Case: General-purpose, efficient on large datasets.</p>
+<p>Example in JavaScript:</p>
+<pre><code>function quickSort(arr) {  if (arr.length &lt;= 1) {    return arr;  }    const pivot = arr[arr.length - 1];  const left = [];  const right = [];    for (let i = 0; i &lt; arr.length - 1; i++) {    if (arr[i] &lt; pivot) {      left.push(arr[i]);    } else {      right.push(arr[i]);    }  }    return [...quickSort(left), pivot, ...quickSort(right)];}</code></pre>
+<h2>6. Heap Sort</h2>
+<p>Description: Heap Sort is a comparison-based sorting technique based on a binary heap data structure. It is similar to selection sort where we first find the maximum element and place it at the end. We repeat the same process for the remaining elements.</p>
+<p>Mechanics:</p>
+<ul>
+<li>Build a max heap from the input data.</li>
+<li>The largest element is extracted and the heap is adjusted.</li>
+<li>Repeat the process for the remaining elements.</li>
+</ul>
+<p>Time Complexity:</p>
+<ul>
+<li>Best: O(n log n)</li>
+<li>Average: O(n log n)</li>
+<li>Worst: O(n log n)</li>
+</ul>
+<p>Space Complexity: O(1)</p>
+<p>Use Case: Efficient for large datasets where constant space is required.</p>
+<p>Example in JavaScript:</p>
+<pre><code>function heapSort(arr) {  let n = arr.length;  // Build max heap  for (let i = Math.floor(n / 2) - 1; i &gt;= 0; i--) {    heapify(arr, n, i);  }  // One by one extract elements  for (let i = n - 1; i &gt; 0; i--) {    [arr[0], arr[i]] = [arr[i], arr[0]]; // Swap    heapify(arr, i, 0);  }    return arr;}function heapify(arr, n, i) {  let largest = i;  let left = 2 * i + 1;  let right = 2 * i + 2;  if (left &lt; n &amp;&amp; arr[left] &gt; arr[largest]) {    largest = left;  }  if (right &lt; n &amp;&amp; arr[right] &gt; arr[largest]) {    largest = right;  }  if (largest !== i) {    [arr[i], arr[largest]] = [arr[largest], arr[i]]; // Swap    heapify(arr, n, largest);  }}</code></pre>
+<h2>7. Counting Sort</h2>
+<p>Description: Counting Sort is an integer sorting algorithm that operates by counting the number of objects that have distinct key values. It is efficient for sorting integers within a specific range.</p>
+<p>Mechanics:</p>
+<ul>
+<li>Create a count array to store the frequency of each unique element.</li>
+<li>Modify the count array to store the cumulative sum.</li>
+<li>Build the output array by placing elements in their correct positions.</li>
+</ul>
+<p>Time Complexity:</p>
+<ul>
+<li>Best: O(n + k)</li>
+<li>Average: O(n + k)</li>
+<li>Worst: O(n + k)</li>
+</ul>
+<p>Space Complexity: O(n + k)</p>
+<p>Use Case: Useful for sorting integers with a known range.</p>
+<p>Example in JavaScript:</p>
+<pre><code>function countingSort(arr, max) {  let count = new Array(max + 1).fill(0);  let output = new Array(arr.length);  // Count the occurrences of each element  for (let i = 0; i &lt; arr.length; i++) {    count[arr[i]]++;  }  // Update the count array  for (let i = 1; i &lt;= max; i++) {    count[i] += count[i - 1];  }  // Build the output array  for (let i = arr.length - 1; i &gt;= 0; i--) {    output[count[arr[i]] - 1] = arr[i];    count[arr[i]]--;  }  return output;}</code></pre>
+<p>Understanding various sorting algorithms allows you to choose the right one for your specific use case. While Bubble Sort and Selection Sort are easy to understand and implement, they are not efficient for large datasets. In contrast, Merge Sort, Quick Sort, and Heap Sort offer more efficient solutions for larger datasets, each with its strengths and weaknesses. Counting Sort provides a specialized approach for sorting integers with a known range.</p>
+<p>By mastering these algorithms, you can optimize your programs and ensure efficient data processing in a wide range of applications.</p>
+<p>Photo by BoliviaInteligente on Unsplash</p>
+            </div>
+            <p class="medium-note">Originally published on <a href="https://umairqa.medium.com/the-ultimate-guide-to-sorting-algorithms-21a2ab85cac7" target="_blank" rel="noopener noreferrer">Medium</a>.</p>
+          </div>
+        </article>
+        
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-main"><a class="wordmark" href="/"><span class="wordmark-mark">UH</span><span>Umair Haider</span></a><p>Senior QA Automation Engineer.<br>Playwright, TypeScript, remote.</p><div class="footer-links"><a href="https://github.com/umair-sqa" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/umairqa/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://umairqa.medium.com/" target="_blank" rel="noopener noreferrer">Medium</a><a href="https://upwork.com/freelancers/umairqa" target="_blank" rel="noopener noreferrer">Upwork</a><a href="https://www.toptal.com/developers/resume/umair-haider1" target="_blank" rel="noopener noreferrer">Toptal</a><a href="/blog/">Writing</a><a href="/assets/Umair_Haider_CV.pdf" download>CV</a><a href="mailto:umaircheema0210@gmail.com">Email</a></div></div>
+    <div class="container footer-bottom"><span>© <span id="current-year">2026</span> Umair Haider</span><a href="#main">Back to top</a></div>
+  </footer>
+  <script src="/script.js" defer></script>
+</body>
+</html>

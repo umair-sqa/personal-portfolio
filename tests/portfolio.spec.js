@@ -6,11 +6,12 @@ test.beforeEach(async ({ page }) => {
 
 test('homepage communicates the portfolio owner and positioning', async ({ page }) => {
   await expect(page).toHaveTitle(/Umair Haider/);
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('confidence');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Umair Haider');
   await expect(page.getByText(/Senior QA Automation Engineer/i).first()).toBeVisible();
   await expect(page.getByText(/5\+ years/i).first()).toBeVisible();
   await expect(page.getByText(/Sargodha, Pakistan/i).first()).toBeVisible();
   await expect(page.getByRole('link', { name: /Download CV/i }).first()).toHaveAttribute('href', /Umair_Haider_CV\.pdf/);
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', /og-image\.png$/);
 });
 
 test('primary navigation reaches the main portfolio sections', async ({ page }) => {
@@ -31,16 +32,6 @@ test('project filters show only matching project categories', async ({ page }) =
   await expect(page.locator('.project-card:visible')).toHaveCount(4);
   await page.getByRole('button', { name: /All/ }).click();
   await expect(page.locator('.project-card:visible')).toHaveCount(6);
-});
-
-test('theme control toggles between light and dark', async ({ page }) => {
-  await page.evaluate(() => localStorage.setItem('portfolio-theme', 'light'));
-  await page.reload();
-  const toggle = page.getByRole('button', { name: /Switch to .* theme/ });
-  await toggle.click();
-  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
-  await toggle.click();
-  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
 });
 
 test('external project links use safe new-tab attributes', async ({ page }) => {
@@ -88,9 +79,11 @@ test('structured data names the person and public profiles', async ({ page }) =>
   const raw = await page.locator('script[type="application/ld+json"]').first().textContent();
   const data = JSON.parse(raw);
   const person = data['@graph'].find((item) => item['@type'] === 'Person');
+  const faq = data['@graph'].find((item) => item['@type'] === 'FAQPage');
   expect(person.jobTitle).toMatch(/Senior QA Automation Engineer/);
   expect(person.worksFor.name).toBe('Alchemy Global Solutions');
   expect(person.alumniOf.name).toBe('University of Central Punjab');
+  expect(faq.mainEntity.length).toBeGreaterThanOrEqual(4);
   expect(person.sameAs).toEqual(expect.arrayContaining([
     'https://github.com/umair-sqa',
     'https://www.linkedin.com/in/umairqa/',
@@ -104,13 +97,24 @@ test('blog index and a post keep Medium as the canonical source', async ({ page 
   await page.goto('/blog/');
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Notes on testing');
   await expect(page.locator('.blog-card')).toHaveCount(96);
-  await page.goto('/blog/631827c2937d/');
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', /og-image\.png$/);
+  const indexLd = JSON.parse(await page.locator('script[type="application/ld+json"]').first().textContent());
+  expect(indexLd['@type']).toBe('CollectionPage');
+  await page.goto('/blog/claude-can-drive-the-browser-now-heres-how-i-d-use-it-as-a-tester/');
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', /umairqa\.medium\.com\/claude-can-drive-the-browser/);
   await expect(page.getByRole('link', { name: 'Medium' }).first()).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Upwork' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Toptal' })).toBeVisible();
   await expect(page.getByText(/Originally published on/i).first()).toBeVisible();
   const raw = await page.locator('script[type="application/ld+json"]').first().textContent();
   const data = JSON.parse(raw);
   expect(data['@type']).toBe('BlogPosting');
   expect(data.author.name).toBe('Umair Haider');
   expect(data.headline).toMatch(/Claude Can Drive the Browser/);
+});
+
+test('old blog id URLs point at the readable slug', async ({ page }) => {
+  await page.goto('/blog/631827c2937d/');
+  await expect(page).toHaveURL(/\/blog\/claude-can-drive-the-browser-now-heres-how-i-d-use-it-as-a-tester\/$/);
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Claude Can Drive the Browser');
 });

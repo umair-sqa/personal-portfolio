@@ -1,0 +1,964 @@
+{
+  "redirects": [
+    {
+      "source": "/blog/5db980e4dfe3",
+      "destination": "/blog/ai-writes-65-of-our-code-now-who-decides-what-correct-means/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/5db980e4dfe3/",
+      "destination": "/blog/ai-writes-65-of-our-code-now-who-decides-what-correct-means/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/631827c2937d",
+      "destination": "/blog/claude-can-drive-the-browser-now-heres-how-i-d-use-it-as-a-tester/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/631827c2937d/",
+      "destination": "/blog/claude-can-drive-the-browser-now-heres-how-i-d-use-it-as-a-tester/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/df129b4ce6b0",
+      "destination": "/blog/github-suddenly-rejecting-your-password-heres-the-fix-that-actually-works/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/df129b4ce6b0/",
+      "destination": "/blog/github-suddenly-rejecting-your-password-heres-the-fix-that-actually-works/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/005d7f602412",
+      "destination": "/blog/the-boring-automation-revolution-why-the-best-automations-are-almost-invisible/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/005d7f602412/",
+      "destination": "/blog/the-boring-automation-revolution-why-the-best-automations-are-almost-invisible/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/720c1dcbb1e4",
+      "destination": "/blog/scalable-playwright-test-architecture-fixtures-page-objects-api-layers-and-enterprise/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/720c1dcbb1e4/",
+      "destination": "/blog/scalable-playwright-test-architecture-fixtures-page-objects-api-layers-and-enterprise/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/c44ba90a9059",
+      "destination": "/blog/api-contract-testing-for-automation-engineers-openapi-playwright-postman-and-rest-api/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/c44ba90a9059/",
+      "destination": "/blog/api-contract-testing-for-automation-engineers-openapi-playwright-postman-and-rest-api/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/590646272337",
+      "destination": "/blog/playwright-api-testing-with-apirequestcontext-build-a-scalable-rest-api-automation-framework/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/590646272337/",
+      "destination": "/blog/playwright-api-testing-with-apirequestcontext-build-a-scalable-rest-api-automation-framework/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/12b4e7fac8ac",
+      "destination": "/blog/playwright-fixtures-and-test-architecture-a-complete-guide-to-building-scalable-automation/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/12b4e7fac8ac/",
+      "destination": "/blog/playwright-fixtures-and-test-architecture-a-complete-guide-to-building-scalable-automation/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/de21101bbb6b",
+      "destination": "/blog/playwright-visual-testing-a-complete-guide-to-screenshot-comparison-and-ui-regression-testing/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/de21101bbb6b/",
+      "destination": "/blog/playwright-visual-testing-a-complete-guide-to-screenshot-comparison-and-ui-regression-testing/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/c31b73e1852f",
+      "destination": "/blog/playwright-network-interception-a-complete-guide-to-mocking-modifying-and-monitoring-api-traffic/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/c31b73e1852f/",
+      "destination": "/blog/playwright-network-interception-a-complete-guide-to-mocking-modifying-and-monitoring-api-traffic/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/898f7d278199",
+      "destination": "/blog/playwright-apirequestcontext-a-complete-guide-to-fast-scalable-api-testing-and-ui-integration/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/898f7d278199/",
+      "destination": "/blog/playwright-apirequestcontext-a-complete-guide-to-fast-scalable-api-testing-and-ui-integration/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/08fe3d1ec6be",
+      "destination": "/blog/playwright-mobile-testing-a-complete-guide-to-responsive-device-emulation-and-cross-platform/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/08fe3d1ec6be/",
+      "destination": "/blog/playwright-mobile-testing-a-complete-guide-to-responsive-device-emulation-and-cross-platform/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/471a00e77529",
+      "destination": "/blog/playwright-shadow-dom-the-complete-guide-to-testing-web-components-in-modern-applications/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/471a00e77529/",
+      "destination": "/blog/playwright-shadow-dom-the-complete-guide-to-testing-web-components-in-modern-applications/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/c8473ec1363f",
+      "destination": "/blog/playwright-multiple-tabs-and-popups-a-complete-guide-to-multi-window-automation/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/c8473ec1363f/",
+      "destination": "/blog/playwright-multiple-tabs-and-popups-a-complete-guide-to-multi-window-automation/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/a514ca9ae5c6",
+      "destination": "/blog/playwright-iframes-the-complete-guide-to-testing-embedded-content-in-modern-web-applications/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/a514ca9ae5c6/",
+      "destination": "/blog/playwright-iframes-the-complete-guide-to-testing-embedded-content-in-modern-web-applications/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/1401bd55f7a7",
+      "destination": "/blog/playwright-hooks-the-complete-guide-to-beforeeach-aftereach-beforeall-afterall-and-lifecycle/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/1401bd55f7a7/",
+      "destination": "/blog/playwright-hooks-the-complete-guide-to-beforeeach-aftereach-beforeall-afterall-and-lifecycle/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/da048df1837f",
+      "destination": "/blog/playwright-file-upload-and-download-testing-a-complete-guide-for-modern-test-automation/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/da048df1837f/",
+      "destination": "/blog/playwright-file-upload-and-download-testing-a-complete-guide-for-modern-test-automation/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/47a8f965fce9",
+      "destination": "/blog/playwright-browser-contexts-the-complete-guide-to-test-isolation-multi-user-testing-and-scalable/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/47a8f965fce9/",
+      "destination": "/blog/playwright-browser-contexts-the-complete-guide-to-test-isolation-multi-user-testing-and-scalable/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/80a0a7698816",
+      "destination": "/blog/playwright-network-interception-a-complete-guide-to-mocking-modifying-and-monitoring-api/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/80a0a7698816/",
+      "destination": "/blog/playwright-network-interception-a-complete-guide-to-mocking-modifying-and-monitoring-api/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/100ab862af1f",
+      "destination": "/blog/great-roadmap/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/100ab862af1f/",
+      "destination": "/blog/great-roadmap/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/a6d284d19208",
+      "destination": "/blog/api-authentication-in-postman-mastering-basic-auth-bearer-tokens-oauth-2-0-api-keys-and-jwt/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/a6d284d19208/",
+      "destination": "/blog/api-authentication-in-postman-mastering-basic-auth-bearer-tokens-oauth-2-0-api-keys-and-jwt/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/77bea87fe5c6",
+      "destination": "/blog/postman-for-api-testing-a-complete-guide-for-beginners-to-advanced-automation-engineers/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/77bea87fe5c6/",
+      "destination": "/blog/postman-for-api-testing-a-complete-guide-for-beginners-to-advanced-automation-engineers/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/ca480a123876",
+      "destination": "/blog/debugging-flaky-tests-in-playwright-root-causes-detection-strategies-and-permanent-fixes/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/ca480a123876/",
+      "destination": "/blog/debugging-flaky-tests-in-playwright-root-causes-detection-strategies-and-permanent-fixes/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/aec8169afeea",
+      "destination": "/blog/playwright-reporting-deep-dive-html-reports-allure-trace-viewer-screenshots-videos-custom/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/aec8169afeea/",
+      "destination": "/blog/playwright-reporting-deep-dive-html-reports-allure-trace-viewer-screenshots-videos-custom/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/4a424c50dfe2",
+      "destination": "/blog/playwright-page-object-model-pom-designing-scalable-maintainable-and-enterprise-ready-test/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/4a424c50dfe2/",
+      "destination": "/blog/playwright-page-object-model-pom-designing-scalable-maintainable-and-enterprise-ready-test/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/24d65c1a0893",
+      "destination": "/blog/playwright-test-projects-cross-browser-testing-device-emulation-environment-management-and/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/24d65c1a0893/",
+      "destination": "/blog/playwright-test-projects-cross-browser-testing-device-emulation-environment-management-and/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/656476c84546",
+      "destination": "/blog/advanced-playwright-configuration-building-a-production-ready-playwright-config-js/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/656476c84546/",
+      "destination": "/blog/advanced-playwright-configuration-building-a-production-ready-playwright-config-js/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/22e3e77db6bc",
+      "destination": "/blog/playwright-reporting-deep-dive-html-reports-allure-trace-viewer-screenshots-videos-and-custom/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/22e3e77db6bc/",
+      "destination": "/blog/playwright-reporting-deep-dive-html-reports-allure-trace-viewer-screenshots-videos-and-custom/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/789d940d27db",
+      "destination": "/blog/authentication-strategies-in-playwright-storage-state-api-login-oauth-mfa-and-session/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/789d940d27db/",
+      "destination": "/blog/authentication-strategies-in-playwright-storage-state-api-login-oauth-mfa-and-session/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/c3d56452f620",
+      "destination": "/blog/mocking-apis-in-playwright-a-complete-guide-to-route-interception-har-replay-and-api-mocking/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/c3d56452f620/",
+      "destination": "/blog/mocking-apis-in-playwright-a-complete-guide-to-route-interception-har-replay-and-api-mocking/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/6dfaf2f6bcd0",
+      "destination": "/blog/playwright-memory-leaks-causes-detection-prevention-and-performance-optimization/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/6dfaf2f6bcd0/",
+      "destination": "/blog/playwright-memory-leaks-causes-detection-prevention-and-performance-optimization/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/07b7e2097921",
+      "destination": "/blog/scaling-playwright-to-10-000-tests-enterprise-architecture-parallel-execution-and-ci-best/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/07b7e2097921/",
+      "destination": "/blog/scaling-playwright-to-10-000-tests-enterprise-architecture-parallel-execution-and-ci-best/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/e476a21ae6eb",
+      "destination": "/blog/understanding-playwright-fixtures-the-complete-guide-to-dependency-injection-lifecycle-and/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/e476a21ae6eb/",
+      "destination": "/blog/understanding-playwright-fixtures-the-complete-guide-to-dependency-injection-lifecycle-and/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/94defd992613",
+      "destination": "/blog/how-playwright-auto-waiting-actually-works-the-secret-behind-stable-end-to-end-tests/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/94defd992613/",
+      "destination": "/blog/how-playwright-auto-waiting-actually-works-the-secret-behind-stable-end-to-end-tests/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/69095e3c2eb7",
+      "destination": "/blog/how-playwright-finds-elements-internally-a-deep-dive-into-locators-auto-waiting-and-reliable/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/69095e3c2eb7/",
+      "destination": "/blog/how-playwright-finds-elements-internally-a-deep-dive-into-locators-auto-waiting-and-reliable/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/75a22b80db94",
+      "destination": "/blog/beyond-bug-counts-what-actually-measures-a-qa-engineers-productivity/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/75a22b80db94/",
+      "destination": "/blog/beyond-bug-counts-what-actually-measures-a-qa-engineers-productivity/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/5e1f7225a25f",
+      "destination": "/blog/tetris-manual-testing-beyond-blocks-fall-correctly-30-areas-every-qa-engineer-should-master/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/5e1f7225a25f/",
+      "destination": "/blog/tetris-manual-testing-beyond-blocks-fall-correctly-30-areas-every-qa-engineer-should-master/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/b6e5f4f0f68c",
+      "destination": "/blog/authentication-testing-beyond-successful-login-30-areas-every-qa-engineer-should-master/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/b6e5f4f0f68c/",
+      "destination": "/blog/authentication-testing-beyond-successful-login-30-areas-every-qa-engineer-should-master/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/d94480736cc3",
+      "destination": "/blog/session-testing-beyond-login-22-areas-every-qa-engineer-should-master/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/d94480736cc3/",
+      "destination": "/blog/session-testing-beyond-login-22-areas-every-qa-engineer-should-master/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/86a9b7b9d9d3",
+      "destination": "/blog/ai-agents-are-overhyped-heres-the-truth-from-a-qa-engineer-s-perspective/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/86a9b7b9d9d3/",
+      "destination": "/blog/ai-agents-are-overhyped-heres-the-truth-from-a-qa-engineer-s-perspective/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/262682c3da39",
+      "destination": "/blog/saas-cloud-based-service-models/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/262682c3da39/",
+      "destination": "/blog/saas-cloud-based-service-models/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/43dca99aab75",
+      "destination": "/blog/how-to-delete-all-git-branches-except-main-or-master-the-smart-cleanup-guide/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/43dca99aab75/",
+      "destination": "/blog/how-to-delete-all-git-branches-except-main-or-master-the-smart-cleanup-guide/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/fbc3eeb73585",
+      "destination": "/blog/understanding-websockets-and-wss-how-real-time-web-communication-works/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/fbc3eeb73585/",
+      "destination": "/blog/understanding-websockets-and-wss-how-real-time-web-communication-works/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/41b053076c56",
+      "destination": "/blog/how-playwright-actually-creates-a-connection-to-the-browser-code-level-internals/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/41b053076c56/",
+      "destination": "/blog/how-playwright-actually-creates-a-connection-to-the-browser-code-level-internals/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/1ab0d98e20de",
+      "destination": "/blog/an-inside-look-at-playwright-agents-the-architecture-of-autonomous-browsing/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/1ab0d98e20de/",
+      "destination": "/blog/an-inside-look-at-playwright-agents-the-architecture-of-autonomous-browsing/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/61c6f8371db8",
+      "destination": "/blog/10-best-websites-like-remotejobsfinder-to-find-remote-tech-jobs-qa-devops-js/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/61c6f8371db8/",
+      "destination": "/blog/10-best-websites-like-remotejobsfinder-to-find-remote-tech-jobs-qa-devops-js/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/742a6f37f2d2",
+      "destination": "/blog/interview-prep-summary-strategy/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/742a6f37f2d2/",
+      "destination": "/blog/interview-prep-summary-strategy/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/b2fbbef36212",
+      "destination": "/blog/enterprise-grade-playwright-framework-in-typescript-step-by-step-guide/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/b2fbbef36212/",
+      "destination": "/blog/enterprise-grade-playwright-framework-in-typescript-step-by-step-guide/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/241782d65765",
+      "destination": "/blog/getting-started-with-playwright-installation-setup-and-your-first-test/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/241782d65765/",
+      "destination": "/blog/getting-started-with-playwright-installation-setup-and-your-first-test/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/a5b7ce73608f",
+      "destination": "/blog/patrol-setup-guide-for-flutter/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/a5b7ce73608f/",
+      "destination": "/blog/patrol-setup-guide-for-flutter/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/5cd6ba99849a",
+      "destination": "/blog/i-literally-tell-chatgpt-to-use-middle-level-english-to-write-and-it-is-not-considered-ai-generated/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/5cd6ba99849a/",
+      "destination": "/blog/i-literally-tell-chatgpt-to-use-middle-level-english-to-write-and-it-is-not-considered-ai-generated/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/db3dda8415b4",
+      "destination": "/blog/configuring-web-server-in-playwright-for-end-to-end-testing/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/db3dda8415b4/",
+      "destination": "/blog/configuring-web-server-in-playwright-for-end-to-end-testing/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/e9e7d5f3809b",
+      "destination": "/blog/essential-tools-for-modern-software-development-a-curated-list/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/e9e7d5f3809b/",
+      "destination": "/blog/essential-tools-for-modern-software-development-a-curated-list/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/fbf248ceab79",
+      "destination": "/blog/how-to-monitor-and-fix-bluetooth-disconnection-issues-on-macos/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/fbf248ceab79/",
+      "destination": "/blog/how-to-monitor-and-fix-bluetooth-disconnection-issues-on-macos/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/acdd19b6c62b",
+      "destination": "/blog/everything-a-qa-needs-to-know-about-flutter/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/acdd19b6c62b/",
+      "destination": "/blog/everything-a-qa-needs-to-know-about-flutter/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/c956b7891a32",
+      "destination": "/blog/future-trends-in-automation-testing-tools/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/c956b7891a32/",
+      "destination": "/blog/future-trends-in-automation-testing-tools/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/15ba685ca90e",
+      "destination": "/blog/a-comprehensive-analysis-of-automation-tools-in-software-testing/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/15ba685ca90e/",
+      "destination": "/blog/a-comprehensive-analysis-of-automation-tools-in-software-testing/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/142a4ae5f43c",
+      "destination": "/blog/daily-dealings-of-dev-and-qa-the-balancing-act-of-bugs-and-features/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/142a4ae5f43c/",
+      "destination": "/blog/daily-dealings-of-dev-and-qa-the-balancing-act-of-bugs-and-features/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/e2e71360b18e",
+      "destination": "/blog/how-to-set-up-mysql-on-macos/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/e2e71360b18e/",
+      "destination": "/blog/how-to-set-up-mysql-on-macos/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/0be628d1730c",
+      "destination": "/blog/exploring-qa-roles-what-does-it-take-to-succeed-in-software-testing/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/0be628d1730c/",
+      "destination": "/blog/exploring-qa-roles-what-does-it-take-to-succeed-in-software-testing/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/94494646dcb4",
+      "destination": "/blog/boost-your-project-organization-using-the-tree-command-to-visualize-folder-structures/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/94494646dcb4/",
+      "destination": "/blog/boost-your-project-organization-using-the-tree-command-to-visualize-folder-structures/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/ceba54618c19",
+      "destination": "/blog/handling-iframes-in-testing-frameworks/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/ceba54618c19/",
+      "destination": "/blog/handling-iframes-in-testing-frameworks/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/1541fcd35e1e",
+      "destination": "/blog/launching-an-openvpn-instance-on-aws/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/1541fcd35e1e/",
+      "destination": "/blog/launching-an-openvpn-instance-on-aws/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/8841d1b0bb5e",
+      "destination": "/blog/exploring-typical-issues-found-in-api-testing/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/8841d1b0bb5e/",
+      "destination": "/blog/exploring-typical-issues-found-in-api-testing/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/e3c8b72c5bbb",
+      "destination": "/blog/handling-shadow-dom-in-testing-frameworks/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/e3c8b72c5bbb/",
+      "destination": "/blog/handling-shadow-dom-in-testing-frameworks/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/634dd409c515",
+      "destination": "/blog/larger-scale-software-development-from-qa-to-dev-with-a-scrum-twist/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/634dd409c515/",
+      "destination": "/blog/larger-scale-software-development-from-qa-to-dev-with-a-scrum-twist/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/0566d9d51e61",
+      "destination": "/blog/setting-up-your-e2e-testing-framework-with-pactum-and-jest/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/0566d9d51e61/",
+      "destination": "/blog/setting-up-your-e2e-testing-framework-with-pactum-and-jest/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/7e12021d5a37",
+      "destination": "/blog/mastering-api-testing-from-basics-to-advanced-with-devtools-postman/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/7e12021d5a37/",
+      "destination": "/blog/mastering-api-testing-from-basics-to-advanced-with-devtools-postman/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/8adf7b1d6002",
+      "destination": "/blog/writing-a-database-test-plan-for-a-version-change---a-qas-guide/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/8adf7b1d6002/",
+      "destination": "/blog/writing-a-database-test-plan-for-a-version-change---a-qas-guide/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/bf825de241c7",
+      "destination": "/blog/running-tests-across-different-browsers-with-selenium/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/bf825de241c7/",
+      "destination": "/blog/running-tests-across-different-browsers-with-selenium/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/3e04112f88a1",
+      "destination": "/blog/mastering-test-automation-with-robot-framework-a-complete-roadmap/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/3e04112f88a1/",
+      "destination": "/blog/mastering-test-automation-with-robot-framework-a-complete-roadmap/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/98607e95731e",
+      "destination": "/blog/using-keywords-and-variables-in-robot-framework-reusable-test-components/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/98607e95731e/",
+      "destination": "/blog/using-keywords-and-variables-in-robot-framework-reusable-test-components/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/c332b7760003",
+      "destination": "/blog/scaling-and-optimizing-your-automation-suite/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/c332b7760003/",
+      "destination": "/blog/scaling-and-optimizing-your-automation-suite/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/b7e6d980d3d1",
+      "destination": "/blog/creating-your-first-test-case-with-robot-framework/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/b7e6d980d3d1/",
+      "destination": "/blog/creating-your-first-test-case-with-robot-framework/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/a388cbb61098",
+      "destination": "/blog/integrating-robot-framework-with-ci-cd-pipelines/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/a388cbb61098/",
+      "destination": "/blog/integrating-robot-framework-with-ci-cd-pipelines/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/2208ee7314bc",
+      "destination": "/blog/setting-up-test-reports-and-logging-in-robot-framework/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/2208ee7314bc/",
+      "destination": "/blog/setting-up-test-reports-and-logging-in-robot-framework/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/6ff914015776",
+      "destination": "/blog/installing-robot-framework-and-setting-up-your-environment/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/6ff914015776/",
+      "destination": "/blog/installing-robot-framework-and-setting-up-your-environment/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/f06591093a11",
+      "destination": "/blog/how-to-add-a-personal-access-token-to-git-for-hassle-free-automation/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/f06591093a11/",
+      "destination": "/blog/how-to-add-a-personal-access-token-to-git-for-hassle-free-automation/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/0a33817989e4",
+      "destination": "/blog/how-a-qa-thinks-a-mindful-guide-to-software-quality/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/0a33817989e4/",
+      "destination": "/blog/how-a-qa-thinks-a-mindful-guide-to-software-quality/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/5195c51f8056",
+      "destination": "/blog/css-path-selectors-for-automation-engineers-mastering-element-targeting-from-basics-to-advanced/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/5195c51f8056/",
+      "destination": "/blog/css-path-selectors-for-automation-engineers-mastering-element-targeting-from-basics-to-advanced/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/9973268ff3ac",
+      "destination": "/blog/mastering-xpath-a-detailed-guide-from-basics-to-advanced/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/9973268ff3ac/",
+      "destination": "/blog/mastering-xpath-a-detailed-guide-from-basics-to-advanced/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/ddd48768d0de",
+      "destination": "/blog/a-deep-dive-into-playwright-how-it-works-and-why-its-a-game-changer-in-browser-automation/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/ddd48768d0de/",
+      "destination": "/blog/a-deep-dive-into-playwright-how-it-works-and-why-its-a-game-changer-in-browser-automation/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/74de7850dc92",
+      "destination": "/blog/automation-vs-automation-testing-whats-the-difference/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/74de7850dc92/",
+      "destination": "/blog/automation-vs-automation-testing-whats-the-difference/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/136b5ad1d66d",
+      "destination": "/blog/master-javascript-debugging-with-these-essential-tips/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/136b5ad1d66d/",
+      "destination": "/blog/master-javascript-debugging-with-these-essential-tips/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/276298f8b443",
+      "destination": "/blog/testing-graphql-with-postman-a-detailed-guide-for-qa-professionals/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/276298f8b443/",
+      "destination": "/blog/testing-graphql-with-postman-a-detailed-guide-for-qa-professionals/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/6d5e2e5ec201",
+      "destination": "/blog/git-hack-temporarily-ignore-file-tracking/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/6d5e2e5ec201/",
+      "destination": "/blog/git-hack-temporarily-ignore-file-tracking/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/c19c232c5c28",
+      "destination": "/blog/understanding-the-magic-behind-git-a-deep-dive-into-git-internals/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/c19c232c5c28/",
+      "destination": "/blog/understanding-the-magic-behind-git-a-deep-dive-into-git-internals/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/bd899cc8cd06",
+      "destination": "/blog/handling-test-case-failures-like-a-pro-a-step-by-step-guide/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/bd899cc8cd06/",
+      "destination": "/blog/handling-test-case-failures-like-a-pro-a-step-by-step-guide/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/c0b310c7cfad",
+      "destination": "/blog/tackling-jest-import-errors-how-to-fix-the-defaults-headache/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/c0b310c7cfad/",
+      "destination": "/blog/tackling-jest-import-errors-how-to-fix-the-defaults-headache/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/cbf23d831619",
+      "destination": "/blog/flattening-commits-with-git-rebase/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/cbf23d831619/",
+      "destination": "/blog/flattening-commits-with-git-rebase/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/03f31547d40a",
+      "destination": "/blog/defining-quality-and-assurance-a-comprehensive-overview/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/03f31547d40a/",
+      "destination": "/blog/defining-quality-and-assurance-a-comprehensive-overview/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/94f699210e84",
+      "destination": "/blog/the-importance-of-test-oracles-and-effective-test-prioritization-strategies/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/94f699210e84/",
+      "destination": "/blog/the-importance-of-test-oracles-and-effective-test-prioritization-strategies/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/b2bf131d4bb3",
+      "destination": "/blog/gray-box-testing-a-comprehensive-guide/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/b2bf131d4bb3/",
+      "destination": "/blog/gray-box-testing-a-comprehensive-guide/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/d658a074d639",
+      "destination": "/blog/black-box-testing-a-comprehensive-guide/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/d658a074d639/",
+      "destination": "/blog/black-box-testing-a-comprehensive-guide/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/a70bc4c5288e",
+      "destination": "/blog/white-box-testing-a-comprehensive-guide/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/a70bc4c5288e/",
+      "destination": "/blog/white-box-testing-a-comprehensive-guide/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/21a2ab85cac7",
+      "destination": "/blog/the-ultimate-guide-to-sorting-algorithms/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/21a2ab85cac7/",
+      "destination": "/blog/the-ultimate-guide-to-sorting-algorithms/",
+      "permanent": true
+    }
+  ]
+}

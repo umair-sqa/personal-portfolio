@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 800" role="img" aria-labelledby="title desc">
+  <title id="title">Umair Haider</title>
+  <desc id="desc">Initials placeholder for Umair Haider. Replace this file when a photo is available.</desc>
+  <rect width="640" height="800" fill="#E7F4EF"/>
+  <rect x="28" y="28" width="584" height="744" fill="none" stroke="#0E1A2B" stroke-width="2"/>
+  <circle cx="320" cy="330" r="148" fill="#0E1A2B"/>
+  <text x="320" y="358" text-anchor="middle" font-family="Plus Jakarta Sans, Manrope, Arial, sans-serif" font-size="92" font-weight="700" fill="#F6F7F5">UH</text>
+  <text x="320" y="560" text-anchor="middle" font-family="Plus Jakarta Sans, Manrope, Arial, sans-serif" font-size="28" font-weight="600" fill="#0E1A2B">Umair Haider</text>
+  <text x="320" y="604" text-anchor="middle" font-family="Plus Jakarta Sans, Manrope, Arial, sans-serif" font-size="18" fill="#0B6E57">Photo coming soon</text>
+</svg>

@@ -2,296 +2,394 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://www.umair-haider.com/</loc>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://www.umair-haider.com/blog/</loc>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
-    <loc>https://www.umair-haider.com/blog/5db980e4dfe3/</loc>
+    <loc>https://www.umair-haider.com/blog/ai-writes-65-of-our-code-now-who-decides-what-correct-means/</loc>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
-    <loc>https://www.umair-haider.com/blog/631827c2937d/</loc>
+    <loc>https://www.umair-haider.com/blog/claude-can-drive-the-browser-now-heres-how-i-d-use-it-as-a-tester/</loc>
+    <lastmod>2026-12-19</lastmod>
   </url>
   <url>
-    <loc>https://www.umair-haider.com/blog/df129b4ce6b0/</loc>
+    <loc>https://www.umair-haider.com/blog/github-suddenly-rejecting-your-password-heres-the-fix-that-actually-works/</loc>
+    <lastmod>2026-09-21</lastmod>
   </url>
   <url>
-    <loc>https://www.umair-haider.com/blog/005d7f602412/</loc>
+    <loc>https://www.umair-haider.com/blog/the-boring-automation-revolution-why-the-best-automations-are-almost-invisible/</loc>
+    <lastmod>2026-08-27</lastmod>
   </url>
   <url>
-    <loc>https://www.umair-haider.com/blog/720c1dcbb1e4/</loc>
+    <loc>https://www.umair-haider.com/blog/scalable-playwright-test-architecture-fixtures-page-objects-api-layers-and-enterprise/</loc>
+    <lastmod>2026-08-17</lastmod>
   </url>
   <url>
-    <loc>https://www.umair-haider.com/blog/c44ba90a9059/</loc>
+    <loc>https://www.umair-haider.com/blog/api-contract-testing-for-automation-engineers-openapi-playwright-postman-and-rest-api/</loc>
+    <lastmod>2026-08-12</lastmod>
   </url>
   <url>
-    <loc>https://www.umair-haider.com/blog/590646272337/</loc>
+    <loc>https://www.umair-haider.com/blog/playwright-api-testing-with-apirequestcontext-build-a-scalable-rest-api-automation-framework/</loc>
+    <lastmod>2026-08-09</lastmod>
   </url>
   <url>
-    <loc>https://www.umair-haider.com/blog/12b4e7fac8ac/</loc>
+    <loc>https://www.umair-haider.com/blog/playwright-fixtures-and-test-architecture-a-complete-guide-to-building-scalable-automation/</loc>
+    <lastmod>2026-08-07</lastmod>
   </url>
   <url>
-    <loc>https://www.umair-haider.com/blog/de21101bbb6b/</loc>
+    <loc>https://www.umair-haider.com/blog/playwright-visual-testing-a-complete-guide-to-screenshot-comparison-and-ui-regression-testing/</loc>
+    <lastmod>2026-08-06</lastmod>
   </url>
   <url>
-    <loc>https://www.umair-haider.com/blog/c31b73e1852f/</loc>
+    <loc>https://www.umair-haider.com/blog/playwright-network-interception-a-complete-guide-to-mocking-modifying-and-monitoring-api-traffic/</loc>
+    <lastmod>2026-08-05</lastmod>
   </url>
   <url>
-    <loc>https://www.umair-haider.com/blog/898f7d278199/</loc>
+    <loc>https://www.umair-haider.com/blog/playwright-apirequestcontext-a-complete-guide-to-fast-scalable-api-testing-and-ui-integration/</loc>
+    <lastmod>2026-08-04</lastmod>
   </url>
   <url>
-    <loc>https://www.umair-haider.com/blog/08fe3d1ec6be/</loc>
+    <loc>https://www.umair-haider.com/blog/playwright-mobile-testing-a-complete-guide-to-responsive-device-emulation-and-cross-platform/</loc>
+    <lastmod>2026-08-03</lastmod>
   </url>
   <url>
-    <loc>https://www.umair-haider.com/blog/471a00e77529/</loc>
+    <loc>https://www.umair-haider.com/blog/playwright-shadow-dom-the-complete-guide-to-testing-web-components-in-modern-applications/</loc>
+    <lastmod>2026-08-02</lastmod>
   </url>
   <url>
-    <loc>https://www.umair-haider.com/blog/c8473ec1363f/</loc>
+    <loc>https://www.umair-haider.com/blog/playwright-multiple-tabs-and-popups-a-complete-guide-to-multi-window-automation/</loc>
+    <lastmod>2026-08-01</lastmod>
   </url>
   <url>
-    <loc>https://www.umair-haider.com/blog/a514ca9ae5c6/</loc>
+    <loc>https://www.umair-haider.com/blog/playwright-iframes-the-complete-guide-to-testing-embedded-content-in-modern-web-applications/</loc>
+    <lastmod>2026-07-31</lastmod>
   </url>
   <url>
-    <loc>https://www.umair-haider.com/blog/1401bd55f7a7/</loc>
+    <loc>https://www.umair-haider.com/blog/playwright-hooks-the-complete-guide-to-beforeeach-aftereach-beforeall-afterall-and-lifecycle/</loc>
+    <lastmod>2026-07-31</lastmod>
   </url>
   <url>
-    <loc>https://www.umair-haider.com/blog/da048df1837f/</loc>
+    <loc>https://www.umair-haider.com/blog/playwright-file-upload-and-download-testing-a-complete-guide-for-modern-test-automation/</loc>
+    <lastmod>2026-07-29</lastmod>
   </url>
   <url>
-    <loc>https://www.umair-haider.com/blog/47a8f965fce9/</loc>
+    <loc>https://www.umair-haider.com/blog/playwright-browser-contexts-the-complete-guide-to-test-isolation-multi-user-testing-and-scalable/</loc>
+    <lastmod>2026-07-28</lastmod>
   </url>
   <url>
-    <loc>https://www.umair-haider.com/blog/80a0a7698816/</loc>
+    <loc>https://www.umair-haider.com/blog/playwright-network-interception-a-complete-guide-to-mocking-modifying-and-monitoring-api/</loc>
+    <lastmod>2026-07-27</lastmod>
   </url>
   <url>
-    <loc>https://www.umair-haider.com/blog/100ab862af1f/</loc>
+    <loc>https://www.umair-haider.com/blog/great-roadmap/</loc>
+    <lastmod>2026-07-27</lastmod>
   </url>
   <url>
-    <loc>https://www.umair-haider.com/blog/a6d284d19208/</loc>
+    <loc>https://www.umair-haider.com/blog/api-authentication-in-postman-mastering-basic-auth-bearer-tokens-oauth-2-0-api-keys-and-jwt/</loc>
+    <lastmod>2026-07-26</lastmod>
   </url>
   <url>
-    <loc>https://www.umair-haider.com/blog/77bea87fe5c6/</loc>
+    <loc>https://www.umair-haider.com/blog/postman-for-api-testing-a-complete-guide-for-beginners-to-advanced-automation-engineers/</loc>
+    <lastmod>2026-07-25</lastmod>
   </url>
   <url>
-    <loc>https://www.umair-haider.com/blog/ca480a123876/</loc>
+    <loc>https://www.umair-haider.com/blog/debugging-flaky-tests-in-playwright-root-causes-detection-strategies-and-permanent-fixes/</loc>
+    <lastmod>2026-07-24</lastmod>
   </url>
   <url>
-    <loc>https://www.umair-haider.com/blog/aec8169afeea/</loc>
+    <loc>https://www.umair-haider.com/blog/playwright-reporting-deep-dive-html-reports-allure-trace-viewer-screenshots-videos-custom/</loc>
+    <lastmod>2026-07-23</lastmod>
   </url>
   <url>
-    <loc>https://www.umair-haider.com/blog/4a424c50dfe2/</loc>
+    <loc>https://www.umair-haider.com/blog/playwright-page-object-model-pom-designing-scalable-maintainable-and-enterprise-ready-test/</loc>
+    <lastmod>2026-07-23</lastmod>
   </url>
   <url>
-    <loc>https://www.umair-haider.com/blog/24d65c1a0893/</loc>
+    <loc>https://www.umair-haider.com/blog/playwright-test-projects-cross-browser-testing-device-emulation-environment-management-and/</loc>
+    <lastmod>2026-07-22</lastmod>
   </url>
   <url>
-    <loc>https://www.umair-haider.com/blog/656476c84546/</loc>
+    <loc>https://www.umair-haider.com/blog/advanced-playwright-configuration-building-a-production-ready-playwright-config-js/</loc>
+    <lastmod>2026-07-21</lastmod>
   </url>
   <url>
-    <loc>https://www.umair-haider.com/blog/22e3e77db6bc/</loc>
+    <loc>https://www.umair-haider.com/blog/playwright-reporting-deep-dive-html-reports-allure-trace-viewer-screenshots-videos-and-custom/</loc>
+    <lastmod>2026-07-20</lastmod>
   </url>
   <url>
-    <loc>https://www.umair-haider.com/blog/789d940d27db/</loc>
+    <loc>https://www.umair-haider.com/blog/authentication-strategies-in-playwright-storage-state-api-login-oauth-mfa-and-session/</loc>
+    <lastmod>2026-07-19</lastmod>
   </url>
   <url>
-    <loc>https://www.umair-haider.com/blog/c3d56452f620/</loc>
+    <loc>https://www.umair-haider.com/blog/mocking-apis-in-playwright-a-complete-guide-to-route-interception-har-replay-and-api-mocking/</loc>
+    <lastmod>2026-07-18</lastmod>
   </url>
   <url>
-    <loc>https://www.umair-haider.com/blog/6dfaf2f6bcd0/</loc>
+    <loc>https://www.umair-haider.com/blog/playwright-memory-leaks-causes-detection-prevention-and-performance-optimization/</loc>
+    <lastmod>2026-07-17</lastmod>
   </url>
   <url>
-    <loc>https://www.umair-haider.com/blog/07b7e2097921/</loc>
+    <loc>https://www.umair-haider.com/blog/scaling-playwright-to-10-000-tests-enterprise-architecture-parallel-execution-and-ci-best/</loc>
+    <lastmod>2026-07-16</lastmod>
   </url>
   <url>
-    <loc>https://www.umair-haider.com/blog/e476a21ae6eb/</loc>
+    <loc>https://www.umair-haider.com/blog/understanding-playwright-fixtures-the-complete-guide-to-dependency-injection-lifecycle-and/</loc>
+    <lastmod>2026-07-15</lastmod>
   </url>
   <url>
-    <loc>https://www.umair-haider.com/blog/94defd992613/</loc>
+    <loc>https://www.umair-haider.com/blog/how-playwright-auto-waiting-actually-works-the-secret-behind-stable-end-to-end-tests/</loc>
+    <lastmod>2026-07-14</lastmod>
   </url>
   <url>
-    <loc>https://www.umair-haider.com/blog/69095e3c2eb7/</loc>
+    <loc>https://www.umair-haider.com/blog/how-playwright-finds-elements-internally-a-deep-dive-into-locators-auto-waiting-and-reliable/</loc>
+    <lastmod>2026-07-13</lastmod>
   </url>
   <url>
-    <loc>https://www.umair-haider.com/blog/75a22b80db94/</loc>
+    <loc>https://www.umair-haider.com/blog/beyond-bug-counts-what-actually-measures-a-qa-engineers-productivity/</loc>
+    <lastmod>2026-07-06</lastmod>
   </url>
   <url>
-    <loc>https://www.umair-haider.com/blog/5e1f7225a25f/</loc>
+    <loc>https://www.umair-haider.com/blog/tetris-manual-testing-beyond-blocks-fall-correctly-30-areas-every-qa-engineer-should-master/</loc>
+    <lastmod>2026-07-02</lastmod>
   </url>
   <url>
-    <loc>https://www.umair-haider.com/blog/b6e5f4f0f68c/</loc>
+    <loc>https://www.umair-haider.com/blog/authentication-testing-beyond-successful-login-30-areas-every-qa-engineer-should-master/</loc>
+    <lastmod>2026-06-30</lastmod>
   </url>
   <url>
-    <loc>https://www.umair-haider.com/blog/d94480736cc3/</loc>
+    <loc>https://www.umair-haider.com/blog/session-testing-beyond-login-22-areas-every-qa-engineer-should-master/</loc>
+    <lastmod>2026-06-27</lastmod>
   </url>
   <url>
-    <loc>https://www.umair-haider.com/blog/86a9b7b9d9d3/</loc>
+    <loc>https://www.umair-haider.com/blog/ai-agents-are-overhyped-heres-the-truth-from-a-qa-engineer-s-perspective/</loc>
+    <lastmod>2026-04-09</lastmod>
   </url>
   <url>
-    <loc>https://www.umair-haider.com/blog/262682c3da39/</loc>
+    <loc>https://www.umair-haider.com/blog/saas-cloud-based-service-models/</loc>
+    <lastmod>2026-03-05</lastmod>
   </url>
   <url>
-    <loc>https://www.umair-haider.com/blog/43dca99aab75/</loc>
+    <loc>https://www.umair-haider.com/blog/how-to-delete-all-git-branches-except-main-or-master-the-smart-cleanup-guide/</loc>
+    <lastmod>2026-03-04</lastmod>
   </url>
   <url>
-    <loc>https://www.umair-haider.com/blog/fbc3eeb73585/</loc>
+    <loc>https://www.umair-haider.com/blog/understanding-websockets-and-wss-how-real-time-web-communication-works/</loc>
+    <lastmod>2026-02-25</lastmod>
   </url>
   <url>
-    <loc>https://www.umair-haider.com/blog/41b053076c56/</loc>
+    <loc>https://www.umair-haider.com/blog/how-playwright-actually-creates-a-connection-to-the-browser-code-level-internals/</loc>
+    <lastmod>2025-12-10</lastmod>
   </url>
   <url>
-    <loc>https://www.umair-haider.com/blog/1ab0d98e20de/</loc>
+    <loc>https://www.umair-haider.com/blog/an-inside-look-at-playwright-agents-the-architecture-of-autonomous-browsing/</loc>
+    <lastmod>2025-11-10</lastmod>
   </url>
   <url>
-    <loc>https://www.umair-haider.com/blog/61c6f8371db8/</loc>
+    <loc>https://www.umair-haider.com/blog/10-best-websites-like-remotejobsfinder-to-find-remote-tech-jobs-qa-devops-js/</loc>
+    <lastmod>2025-10-21</lastmod>
   </url>
   <url>
-    <loc>https://www.umair-haider.com/blog/742a6f37f2d2/</loc>
+    <loc>https://www.umair-haider.com/blog/interview-prep-summary-strategy/</loc>
+    <lastmod>2025-07-23</lastmod>
   </url>
   <url>
-    <loc>https://www.umair-haider.com/blog/b2fbbef36212/</loc>
+    <loc>https://www.umair-haider.com/blog/enterprise-grade-playwright-framework-in-typescript-step-by-step-guide/</loc>
+    <lastmod>2025-07-01</lastmod>
   </url>
   <url>
-    <loc>https://www.umair-haider.com/blog/241782d65765/</loc>
+    <loc>https://www.umair-haider.com/blog/getting-started-with-playwright-installation-setup-and-your-first-test/</loc>
+    <lastmod>2025-06-24</lastmod>
   </url>
   <url>
-    <loc>https://www.umair-haider.com/blog/a5b7ce73608f/</loc>
+    <loc>https://www.umair-haider.com/blog/patrol-setup-guide-for-flutter/</loc>
+    <lastmod>2025-06-13</lastmod>
   </url>
   <url>
-    <loc>https://www.umair-haider.com/blog/5cd6ba99849a/</loc>
+    <loc>https://www.umair-haider.com/blog/i-literally-tell-chatgpt-to-use-middle-level-english-to-write-and-it-is-not-considered-ai-generated/</loc>
+    <lastmod>2025-06-13</lastmod>
   </url>
   <url>
-    <loc>https://www.umair-haider.com/blog/db3dda8415b4/</loc>
+    <loc>https://www.umair-haider.com/blog/configuring-web-server-in-playwright-for-end-to-end-testing/</loc>
+    <lastmod>2025-05-14</lastmod>
   </url>
   <url>
-    <loc>https://www.umair-haider.com/blog/e9e7d5f3809b/</loc>
+    <loc>https://www.umair-haider.com/blog/essential-tools-for-modern-software-development-a-curated-list/</loc>
+    <lastmod>2025-05-12</lastmod>
   </url>
   <url>
-    <loc>https://www.umair-haider.com/blog/fbf248ceab79/</loc>
+    <loc>https://www.umair-haider.com/blog/how-to-monitor-and-fix-bluetooth-disconnection-issues-on-macos/</loc>
+    <lastmod>2025-03-31</lastmod>
   </url>
   <url>
-    <loc>https://www.umair-haider.com/blog/acdd19b6c62b/</loc>
+    <loc>https://www.umair-haider.com/blog/everything-a-qa-needs-to-know-about-flutter/</loc>
+    <lastmod>2025-03-27</lastmod>
   </url>
   <url>
-    <loc>https://www.umair-haider.com/blog/c956b7891a32/</loc>
+    <loc>https://www.umair-haider.com/blog/future-trends-in-automation-testing-tools/</loc>
+    <lastmod>2025-03-14</lastmod>
   </url>
   <url>
-    <loc>https://www.umair-haider.com/blog/15ba685ca90e/</loc>
+    <loc>https://www.umair-haider.com/blog/a-comprehensive-analysis-of-automation-tools-in-software-testing/</loc>
+    <lastmod>2025-03-14</lastmod>
   </url>
   <url>
-    <loc>https://www.umair-haider.com/blog/142a4ae5f43c/</loc>
+    <loc>https://www.umair-haider.com/blog/daily-dealings-of-dev-and-qa-the-balancing-act-of-bugs-and-features/</loc>
+    <lastmod>2024-11-01</lastmod>
   </url>
   <url>
-    <loc>https://www.umair-haider.com/blog/e2e71360b18e/</loc>
+    <loc>https://www.umair-haider.com/blog/how-to-set-up-mysql-on-macos/</loc>
+    <lastmod>2024-10-31</lastmod>
   </url>
   <url>
-    <loc>https://www.umair-haider.com/blog/0be628d1730c/</loc>
+    <loc>https://www.umair-haider.com/blog/exploring-qa-roles-what-does-it-take-to-succeed-in-software-testing/</loc>
+    <lastmod>2024-10-16</lastmod>
   </url>
   <url>
-    <loc>https://www.umair-haider.com/blog/94494646dcb4/</loc>
+    <loc>https://www.umair-haider.com/blog/boost-your-project-organization-using-the-tree-command-to-visualize-folder-structures/</loc>
+    <lastmod>2024-10-14</lastmod>
   </url>
   <url>
-    <loc>https://www.umair-haider.com/blog/ceba54618c19/</loc>
+    <loc>https://www.umair-haider.com/blog/handling-iframes-in-testing-frameworks/</loc>
+    <lastmod>2024-10-07</lastmod>
   </url>
   <url>
-    <loc>https://www.umair-haider.com/blog/1541fcd35e1e/</loc>
+    <loc>https://www.umair-haider.com/blog/launching-an-openvpn-instance-on-aws/</loc>
+    <lastmod>2024-10-04</lastmod>
   </url>
   <url>
-    <loc>https://www.umair-haider.com/blog/8841d1b0bb5e/</loc>
+    <loc>https://www.umair-haider.com/blog/exploring-typical-issues-found-in-api-testing/</loc>
+    <lastmod>2024-10-03</lastmod>
   </url>
   <url>
-    <loc>https://www.umair-haider.com/blog/e3c8b72c5bbb/</loc>
+    <loc>https://www.umair-haider.com/blog/handling-shadow-dom-in-testing-frameworks/</loc>
+    <lastmod>2024-10-03</lastmod>
   </url>
   <url>
-    <loc>https://www.umair-haider.com/blog/634dd409c515/</loc>
+    <loc>https://www.umair-haider.com/blog/larger-scale-software-development-from-qa-to-dev-with-a-scrum-twist/</loc>
+    <lastmod>2024-10-01</lastmod>
   </url>
   <url>
-    <loc>https://www.umair-haider.com/blog/0566d9d51e61/</loc>
+    <loc>https://www.umair-haider.com/blog/setting-up-your-e2e-testing-framework-with-pactum-and-jest/</loc>
+    <lastmod>2024-10-01</lastmod>
   </url>
   <url>
-    <loc>https://www.umair-haider.com/blog/7e12021d5a37/</loc>
+    <loc>https://www.umair-haider.com/blog/mastering-api-testing-from-basics-to-advanced-with-devtools-postman/</loc>
+    <lastmod>2024-09-29</lastmod>
   </url>
   <url>
-    <loc>https://www.umair-haider.com/blog/8adf7b1d6002/</loc>
+    <loc>https://www.umair-haider.com/blog/writing-a-database-test-plan-for-a-version-change---a-qas-guide/</loc>
+    <lastmod>2024-09-28</lastmod>
   </url>
   <url>
-    <loc>https://www.umair-haider.com/blog/bf825de241c7/</loc>
+    <loc>https://www.umair-haider.com/blog/running-tests-across-different-browsers-with-selenium/</loc>
+    <lastmod>2024-09-27</lastmod>
   </url>
   <url>
-    <loc>https://www.umair-haider.com/blog/3e04112f88a1/</loc>
+    <loc>https://www.umair-haider.com/blog/mastering-test-automation-with-robot-framework-a-complete-roadmap/</loc>
+    <lastmod>2024-09-27</lastmod>
   </url>
   <url>
-    <loc>https://www.umair-haider.com/blog/98607e95731e/</loc>
+    <loc>https://www.umair-haider.com/blog/using-keywords-and-variables-in-robot-framework-reusable-test-components/</loc>
+    <lastmod>2024-09-27</lastmod>
   </url>
   <url>
-    <loc>https://www.umair-haider.com/blog/c332b7760003/</loc>
+    <loc>https://www.umair-haider.com/blog/scaling-and-optimizing-your-automation-suite/</loc>
+    <lastmod>2024-09-27</lastmod>
   </url>
   <url>
-    <loc>https://www.umair-haider.com/blog/b7e6d980d3d1/</loc>
+    <loc>https://www.umair-haider.com/blog/creating-your-first-test-case-with-robot-framework/</loc>
+    <lastmod>2024-09-27</lastmod>
   </url>
   <url>
-    <loc>https://www.umair-haider.com/blog/a388cbb61098/</loc>
+    <loc>https://www.umair-haider.com/blog/integrating-robot-framework-with-ci-cd-pipelines/</loc>
+    <lastmod>2024-09-27</lastmod>
   </url>
   <url>
-    <loc>https://www.umair-haider.com/blog/2208ee7314bc/</loc>
+    <loc>https://www.umair-haider.com/blog/setting-up-test-reports-and-logging-in-robot-framework/</loc>
+    <lastmod>2024-09-27</lastmod>
   </url>
   <url>
-    <loc>https://www.umair-haider.com/blog/6ff914015776/</loc>
+    <loc>https://www.umair-haider.com/blog/installing-robot-framework-and-setting-up-your-environment/</loc>
+    <lastmod>2024-09-27</lastmod>
   </url>
   <url>
-    <loc>https://www.umair-haider.com/blog/f06591093a11/</loc>
+    <loc>https://www.umair-haider.com/blog/how-to-add-a-personal-access-token-to-git-for-hassle-free-automation/</loc>
+    <lastmod>2024-09-25</lastmod>
   </url>
   <url>
-    <loc>https://www.umair-haider.com/blog/0a33817989e4/</loc>
+    <loc>https://www.umair-haider.com/blog/how-a-qa-thinks-a-mindful-guide-to-software-quality/</loc>
+    <lastmod>2024-09-24</lastmod>
   </url>
   <url>
-    <loc>https://www.umair-haider.com/blog/5195c51f8056/</loc>
+    <loc>https://www.umair-haider.com/blog/css-path-selectors-for-automation-engineers-mastering-element-targeting-from-basics-to-advanced/</loc>
+    <lastmod>2024-09-23</lastmod>
   </url>
   <url>
-    <loc>https://www.umair-haider.com/blog/9973268ff3ac/</loc>
+    <loc>https://www.umair-haider.com/blog/mastering-xpath-a-detailed-guide-from-basics-to-advanced/</loc>
+    <lastmod>2024-09-21</lastmod>
   </url>
   <url>
-    <loc>https://www.umair-haider.com/blog/ddd48768d0de/</loc>
+    <loc>https://www.umair-haider.com/blog/a-deep-dive-into-playwright-how-it-works-and-why-its-a-game-changer-in-browser-automation/</loc>
+    <lastmod>2024-09-20</lastmod>
   </url>
   <url>
-    <loc>https://www.umair-haider.com/blog/74de7850dc92/</loc>
+    <loc>https://www.umair-haider.com/blog/automation-vs-automation-testing-whats-the-difference/</loc>
+    <lastmod>2024-09-20</lastmod>
   </url>
   <url>
-    <loc>https://www.umair-haider.com/blog/136b5ad1d66d/</loc>
+    <loc>https://www.umair-haider.com/blog/master-javascript-debugging-with-these-essential-tips/</loc>
+    <lastmod>2024-09-18</lastmod>
   </url>
   <url>
-    <loc>https://www.umair-haider.com/blog/276298f8b443/</loc>
+    <loc>https://www.umair-haider.com/blog/testing-graphql-with-postman-a-detailed-guide-for-qa-professionals/</loc>
+    <lastmod>2024-09-16</lastmod>
   </url>
   <url>
-    <loc>https://www.umair-haider.com/blog/6d5e2e5ec201/</loc>
+    <loc>https://www.umair-haider.com/blog/git-hack-temporarily-ignore-file-tracking/</loc>
+    <lastmod>2024-09-12</lastmod>
   </url>
   <url>
-    <loc>https://www.umair-haider.com/blog/c19c232c5c28/</loc>
+    <loc>https://www.umair-haider.com/blog/understanding-the-magic-behind-git-a-deep-dive-into-git-internals/</loc>
+    <lastmod>2024-09-10</lastmod>
   </url>
   <url>
-    <loc>https://www.umair-haider.com/blog/bd899cc8cd06/</loc>
+    <loc>https://www.umair-haider.com/blog/handling-test-case-failures-like-a-pro-a-step-by-step-guide/</loc>
+    <lastmod>2024-09-05</lastmod>
   </url>
   <url>
-    <loc>https://www.umair-haider.com/blog/c0b310c7cfad/</loc>
+    <loc>https://www.umair-haider.com/blog/tackling-jest-import-errors-how-to-fix-the-defaults-headache/</loc>
+    <lastmod>2024-09-05</lastmod>
   </url>
   <url>
-    <loc>https://www.umair-haider.com/blog/cbf23d831619/</loc>
+    <loc>https://www.umair-haider.com/blog/flattening-commits-with-git-rebase/</loc>
+    <lastmod>2024-09-04</lastmod>
   </url>
   <url>
-    <loc>https://www.umair-haider.com/blog/03f31547d40a/</loc>
+    <loc>https://www.umair-haider.com/blog/defining-quality-and-assurance-a-comprehensive-overview/</loc>
+    <lastmod>2024-08-29</lastmod>
   </url>
   <url>
-    <loc>https://www.umair-haider.com/blog/94f699210e84/</loc>
+    <loc>https://www.umair-haider.com/blog/the-importance-of-test-oracles-and-effective-test-prioritization-strategies/</loc>
+    <lastmod>2024-08-29</lastmod>
   </url>
   <url>
-    <loc>https://www.umair-haider.com/blog/b2bf131d4bb3/</loc>
+    <loc>https://www.umair-haider.com/blog/gray-box-testing-a-comprehensive-guide/</loc>
+    <lastmod>2024-08-19</lastmod>
   </url>
   <url>
-    <loc>https://www.umair-haider.com/blog/d658a074d639/</loc>
+    <loc>https://www.umair-haider.com/blog/black-box-testing-a-comprehensive-guide/</loc>
+    <lastmod>2024-08-19</lastmod>
   </url>
   <url>
-    <loc>https://www.umair-haider.com/blog/a70bc4c5288e/</loc>
+    <loc>https://www.umair-haider.com/blog/white-box-testing-a-comprehensive-guide/</loc>
+    <lastmod>2024-08-19</lastmod>
   </url>
   <url>
-    <loc>https://www.umair-haider.com/blog/21a2ab85cac7/</loc>
+    <loc>https://www.umair-haider.com/blog/the-ultimate-guide-to-sorting-algorithms/</loc>
+    <lastmod>2024-07-08</lastmod>
   </url>
 </urlset>

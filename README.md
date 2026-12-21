@@ -47,6 +47,7 @@ The site itself has no runtime package dependency. Node/npm and Playwright are u
 - Update metadata and canonical URLs in `index.html`, `robots.txt` and `sitemap.xml` if the public site URL changes.
 - Replace the profile avatar only with an image intentionally approved for public use.
 - The downloadable CV is `assets/Umair_Haider_CV.pdf`.
+- The hero photo slot is `assets/umair-photo.svg`. Replace that one file when a real photo is ready. If the new file is a JPG or PNG, update the image `src` in `index.html` to match.
 
 ## Refreshing Medium articles
 
