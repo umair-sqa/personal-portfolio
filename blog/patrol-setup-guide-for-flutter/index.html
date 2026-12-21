@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F6F7F5">
+  <meta name="description" content="End-to-end testing made easy with Patrol! 🧰 1. Prerequisites Before you begin, make sure your environment is ready: flutter --version ✅ Also install: - Android Studio (with…">
+  <meta name="author" content="Umair Haider">
+  <meta name="robots" content="noindex,follow">
+  <link rel="canonical" href="https://umairqa.medium.com/patrol-setup-guide-for-flutter-a5b7ce73608f">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="🛡 Patrol Setup Guide for Flutter — Umair Haider">
+  <meta property="og:description" content="End-to-end testing made easy with Patrol! 🧰 1. Prerequisites Before you begin, make sure your environment is ready: flutter --version ✅ Also install: - Android Studio (with…">
+  <meta property="og:url" content="https://umairqa.medium.com/patrol-setup-guide-for-flutter-a5b7ce73608f">
+  <meta property="og:image" content="https://www.umair-haider.com/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="🛡 Patrol Setup Guide for Flutter — Umair Haider">
+  <meta name="twitter:description" content="End-to-end testing made easy with Patrol! 🧰 1. Prerequisites Before you begin, make sure your environment is ready: flutter --version ✅ Also install: - Android Studio (with…">
+  <meta name="twitter:image" content="https://www.umair-haider.com/assets/og-image.png">
+  <title>🛡 Patrol Setup Guide for Flutter — Umair Haider</title>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "🛡 Patrol Setup Guide for Flutter", "datePublished": "2025-06-13", "author": {"@type": "Person", "name": "Umair Haider", "url": "https://www.umair-haider.com/"}, "url": "https://umairqa.medium.com/patrol-setup-guide-for-flutter-a5b7ce73608f", "mainEntityOfPage": "https://umairqa.medium.com/patrol-setup-guide-for-flutter-a5b7ce73608f", "image": "https://www.umair-haider.com/assets/blog/a5b7ce73608f.png"}</script>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="wordmark" href="/" aria-label="Umair Haider, home"><span class="wordmark-mark">UH</span><span>Umair Haider</span></a>
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+        <a href="/#about">About</a><a href="/#experience">Experience</a><a href="/#work">Work</a><a href="/blog/">Writing</a>
+      </nav>
+      <div class="header-actions">
+        <a class="button button-small button-dark header-cta" href="/#contact">Book a 20-minute call</a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation">Menu</button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    
+        <article class="post-shell">
+          <div class="container">
+            <p class="post-meta"><time datetime="2025-06-13">2025-06-13</time> · Umair Haider</p>
+            <h1>🛡 Patrol Setup Guide for Flutter</h1>
+            
+            <p class="medium-note">Read the full story on <a href="https://umairqa.medium.com/patrol-setup-guide-for-flutter-a5b7ce73608f" target="_blank" rel="noopener noreferrer">Medium</a>.</p>
+            <img class="post-cover" src="/assets/blog/a5b7ce73608f.png" alt="Cover image for 🛡 Patrol Setup Guide for Flutter">
+            <p class="preview-note">Medium shows only a public preview of this member story. The full article is on <a href="https://umairqa.medium.com/patrol-setup-guide-for-flutter-a5b7ce73608f" target="_blank" rel="noopener noreferrer">Medium</a>.</p>
+            <div class="post-body">
+              <blockquote><p>End-to-end testing made easy with Patrol!</p></blockquote>
+<h2>🧰 1. Prerequisites</h2>
+<p>Before you begin, make sure your environment is ready:</p>
+<pre><code>flutter --version</code></pre>
+<p>✅ Also install:</p>
+<ul>
+<li>Android Studio (with emulator/device)</li>
+<li>Xcode (for iOS — only on macOS)</li>
+<li>ADB &amp; iOS CLI tools</li>
+</ul>
+<h2>📦 2. Add Patrol Dependencies</h2>
+<p>Update your <code>pubspec.yaml</code>:</p>
+<pre><code>dev_dependencies:  patrol: ^3.6.0patrol:  app_name: &quot;com.example.yourapp&quot;patrol:  app_name: &quot;com.example.yourapp&quot; # &lt;-- Replace with your actual app ID</code></pre>
+<p>Then fetch packages:</p>
+<pre><code>flutter pub get</code></pre>
+<h2>🧹 3. Clean &amp; Configure Platforms</h2>
+<p>Run the following to ensure all native folders are properly configured:</p>
+<pre><code>flutter cleanflutter pub getflutter create .</code></pre>
+<h2>⚙️ 4. Native Setup (Android &amp; iOS)</h2>
+<h3>🟢 Android:</h3>
+<p>Open <code>android/app/build.gradle</code> and ensure:</p>
+<pre><code>defaultConfig {    minSdkVersion 21}</code></pre>
+<h3>🍎 iOS (macOS only):</h3>
+            </div>
+            <p class="medium-note">Read the full story on <a href="https://umairqa.medium.com/patrol-setup-guide-for-flutter-a5b7ce73608f" target="_blank" rel="noopener noreferrer">Medium</a>.</p>
+            <aside class="post-cta">
+              <h2>Need reliable release checks?</h2>
+              <p>Book a short call or hire me for a test suite audit, a Playwright framework, or monthly QA support.</p>
+              <div class="hero-actions">
+                <a class="button button-dark" href="/#contact">Book a call</a>
+                <a class="button button-ghost" href="/#contact">Hire me</a>
+              </div>
+            </aside>
+          </div>
+        </article>
+        
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-main"><a class="wordmark" href="/"><span class="wordmark-mark">UH</span><span>Umair Haider</span></a><p>Senior QA Automation Engineer.<br>Playwright, TypeScript, remote.</p><div class="footer-links"><a href="https://github.com/umair-sqa" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/umairqa/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://umairqa.medium.com/" target="_blank" rel="noopener noreferrer">Medium</a><a href="https://upwork.com/freelancers/umairqa" target="_blank" rel="noopener noreferrer">Upwork</a><a href="https://www.toptal.com/developers/resume/umair-haider1" target="_blank" rel="noopener noreferrer">Toptal</a><a href="/blog/">Writing</a><a href="/assets/Umair_Haider_CV.pdf" download>CV</a><a href="mailto:umaircheema0210@gmail.com">Email</a></div></div>
+    <div class="container footer-bottom"><span>© <span id="current-year">2026</span> Umair Haider</span><a href="#main">Back to top</a></div>
+  </footer>
+  <script src="/script.js" defer></script>
+</body>
+</html>

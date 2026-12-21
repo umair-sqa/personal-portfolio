@@ -46,6 +46,30 @@ The site itself has no runtime package dependency. Node/npm and Playwright are u
 - Update interactions in `script.js`.
 - Update metadata and canonical URLs in `index.html`, `robots.txt` and `sitemap.xml` if the public site URL changes.
 - Replace the profile avatar only with an image intentionally approved for public use.
+- The downloadable CV is `assets/Umair_Haider_CV.pdf`.
+- The hero photo and the Person structured data use the GitHub profile avatar. To change it, update both image URLs in `index.html`.
+- Medium comments that appear as posts are kept off the site by `EXCLUDED_IDS` in `scripts/generate_blog.py`.
+
+## Refreshing Medium articles
+
+The blog is static HTML generated from a committed snapshot. Medium’s RSS feed returns about the 10 latest posts, and the publication sitemap lists the rest.
+
+```bash
+npm run import:blog
+```
+
+That command:
+
+1. Reads `https://umairqa.medium.com/sitemap/sitemap.xml` and `https://medium.com/feed/@umairqa`.
+2. Saves full article HTML when the RSS item includes it, under `content/medium/rss/`.
+3. Keeps previously saved public article text in `content/medium/raw/<post-id>.md`.
+4. Regenerates `/blog/`, each post page, the homepage “Latest writing” teaser, `sitemap.xml`, and `llms.txt`.
+
+Full-text posts use a self-referencing canonical on this site and keep a small “Also published on Medium” link. Preview-only posts are `noindex,follow`, stay off `sitemap.xml` and `llms.txt`, and are listed on `/blog/` under “More on Medium”. Off-topic posts and Medium comments redirect to `/blog/`.
+
+If Medium only returns a member preview for a story, the site publishes that public preview and says so, with a link to the full Medium article. To replace a preview later, save the fuller public text to `content/medium/raw/<post-id>.md` and run `npm run generate:blog`.
+
+Vercel serves the committed static files. Do not add a `build` script unless the deploy is intentionally changed to generate pages during the Vercel build.
 
 ## Privacy and security
 

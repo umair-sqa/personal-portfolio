@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F6F7F5">
+  <meta name="description" content="As automation projects grow, one of the first challenges engineers face is maintaining their test suite. Initially, having selectors directly inside test files may seem…">
+  <meta name="author" content="Umair Haider">
+  <meta name="robots" content="noindex,follow">
+  <link rel="canonical" href="https://umairqa.medium.com/playwright-page-object-model-pom-designing-scalable-maintainable-and-enterprise-ready-test-4a424c50dfe2">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Playwright Page Object Model (POM): Designing Scalable, Maintainable, and Enterprise-Ready Test Automation — Umair Haider">
+  <meta property="og:description" content="As automation projects grow, one of the first challenges engineers face is maintaining their test suite. Initially, having selectors directly inside test files may seem…">
+  <meta property="og:url" content="https://umairqa.medium.com/playwright-page-object-model-pom-designing-scalable-maintainable-and-enterprise-ready-test-4a424c50dfe2">
+  <meta property="og:image" content="https://www.umair-haider.com/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Playwright Page Object Model (POM): Designing Scalable, Maintainable, and Enterprise-Ready Test Automation — Umair Haider">
+  <meta name="twitter:description" content="As automation projects grow, one of the first challenges engineers face is maintaining their test suite. Initially, having selectors directly inside test files may seem…">
+  <meta name="twitter:image" content="https://www.umair-haider.com/assets/og-image.png">
+  <title>Playwright Page Object Model (POM): Designing Scalable, Maintainable, and Enterprise-Ready Test Automation — Umair Haider</title>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Playwright Page Object Model (POM): Designing Scalable, Maintainable, and Enterprise-Ready Test Automation", "datePublished": "2026-07-23", "author": {"@type": "Person", "name": "Umair Haider", "url": "https://www.umair-haider.com/"}, "url": "https://umairqa.medium.com/playwright-page-object-model-pom-designing-scalable-maintainable-and-enterprise-ready-test-4a424c50dfe2", "mainEntityOfPage": "https://umairqa.medium.com/playwright-page-object-model-pom-designing-scalable-maintainable-and-enterprise-ready-test-4a424c50dfe2", "image": "https://www.umair-haider.com/assets/blog/4a424c50dfe2.png"}</script>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="wordmark" href="/" aria-label="Umair Haider, home"><span class="wordmark-mark">UH</span><span>Umair Haider</span></a>
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+        <a href="/#about">About</a><a href="/#experience">Experience</a><a href="/#work">Work</a><a href="/blog/">Writing</a>
+      </nav>
+      <div class="header-actions">
+        <a class="button button-small button-dark header-cta" href="/#contact">Book a 20-minute call</a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation">Menu</button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    
+        <article class="post-shell">
+          <div class="container">
+            <p class="post-meta"><time datetime="2026-07-23">2026-07-23</time> · Umair Haider</p>
+            <h1>Playwright Page Object Model (POM): Designing Scalable, Maintainable, and Enterprise-Ready Test Automation</h1>
+            
+            <p class="medium-note">Read the full story on <a href="https://umairqa.medium.com/playwright-page-object-model-pom-designing-scalable-maintainable-and-enterprise-ready-test-4a424c50dfe2" target="_blank" rel="noopener noreferrer">Medium</a>.</p>
+            <img class="post-cover" src="/assets/blog/4a424c50dfe2.png" alt="Cover image for Playwright Page Object Model (POM): Designing Scalable, Maintainable, and Enterprise-Ready Test Automation">
+            <p class="preview-note">Medium shows only a public preview of this member story. The full article is on <a href="https://umairqa.medium.com/playwright-page-object-model-pom-designing-scalable-maintainable-and-enterprise-ready-test-4a424c50dfe2" target="_blank" rel="noopener noreferrer">Medium</a>.</p>
+            <div class="post-body">
+              <p>As automation projects grow, one of the first challenges engineers face is maintaining their test suite. Initially, having selectors directly inside test files may seem manageable. However, after hundreds of tests and frequent UI updates, maintenance becomes expensive. A simple button rename can require changes across dozens of files.</p>
+<p>The Page Object Model (POM) is one of the most widely adopted design patterns in test automation because it separates test logic from UI interaction logic. Instead of embedding selectors and actions throughout the test suite, each page is represented by a dedicated class that exposes reusable methods.</p>
+<p>This article explains how the Page Object Model works in Playwright, how to structure an enterprise-grade framework, and common mistakes to avoid.</p>
+<h2>What Is the Page Object Model?</h2>
+<p>The Page Object Model is a design pattern where each application page is represented as a JavaScript or TypeScript class.</p>
+<p>Instead of writing:</p>
+<pre><code>await page.locator(&#x27;#email&#x27;).fill(&#x27;user@example.com&#x27;);await page.locator(&#x27;#password&#x27;).fill(&#x27;Password123&#x27;);await page.locator(&#x27;button[type=&quot;submit&quot;]&#x27;).click();</code></pre>
+            </div>
+            <p class="medium-note">Read the full story on <a href="https://umairqa.medium.com/playwright-page-object-model-pom-designing-scalable-maintainable-and-enterprise-ready-test-4a424c50dfe2" target="_blank" rel="noopener noreferrer">Medium</a>.</p>
+            <aside class="post-cta">
+              <h2>Need reliable release checks?</h2>
+              <p>Book a short call or hire me for a test suite audit, a Playwright framework, or monthly QA support.</p>
+              <div class="hero-actions">
+                <a class="button button-dark" href="/#contact">Book a call</a>
+                <a class="button button-ghost" href="/#contact">Hire me</a>
+              </div>
+            </aside>
+          </div>
+        </article>
+        
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-main"><a class="wordmark" href="/"><span class="wordmark-mark">UH</span><span>Umair Haider</span></a><p>Senior QA Automation Engineer.<br>Playwright, TypeScript, remote.</p><div class="footer-links"><a href="https://github.com/umair-sqa" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/umairqa/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://umairqa.medium.com/" target="_blank" rel="noopener noreferrer">Medium</a><a href="https://upwork.com/freelancers/umairqa" target="_blank" rel="noopener noreferrer">Upwork</a><a href="https://www.toptal.com/developers/resume/umair-haider1" target="_blank" rel="noopener noreferrer">Toptal</a><a href="/blog/">Writing</a><a href="/assets/Umair_Haider_CV.pdf" download>CV</a><a href="mailto:umaircheema0210@gmail.com">Email</a></div></div>
+    <div class="container footer-bottom"><span>© <span id="current-year">2026</span> Umair Haider</span><a href="#main">Back to top</a></div>
+  </footer>
+  <script src="/script.js" defer></script>
+</body>
+</html>

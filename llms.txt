@@ -1,0 +1,68 @@
+# Umair Haider
+
+> Senior QA Automation Engineer with 5+ years of experience. Playwright, Cypress, and TypeScript. Web, mobile, and API testing for UK and US remote teams. Based in Sargodha, Pakistan.
+
+## Contact
+
+- Email: umaircheema0210@gmail.com
+- Site: https://www.umair-haider.com/
+- CV: https://www.umair-haider.com/assets/Umair_Haider_CV.pdf
+- LinkedIn: https://www.linkedin.com/in/umairqa/
+- GitHub: https://github.com/umair-sqa
+- Medium: https://umairqa.medium.com/
+- Upwork: https://upwork.com/freelancers/umairqa
+- Toptal: https://www.toptal.com/developers/resume/umair-haider1
+
+## Current role
+
+- QA Automation Engineer, Alchemy Global Solutions, UK remote, July 2023 – present
+- Freelance QA Automation Engineer, 2019 – 2023
+- Contract QA Automation Engineer, Fabletics / TechStyle, October 2026 – present
+
+## Education
+
+- M.Sc Computer Science, University of Central Punjab, 2017 – 2019
+
+## Skills
+
+- Test automation: Playwright, Cypress, Selenium, Robot Framework, Appium, TypeScript, JavaScript, Python
+- API and performance: Postman, REST APIs, JMeter, K6
+- CI/CD: GitHub Actions, Jenkins, CircleCI, Git
+- AI-assisted testing: Claude Code, GitHub Copilot, MCP servers
+
+## Selected results
+
+- 1,000+ automated tests built across his career
+- Built 185 automated tests from scratch on the Fabletics project
+- Cut full regression to about 20 minutes with 3 parallel CI lanes
+- Passed 39/39 UAT checks on production-backed data
+- Automated a 240-case B2B order workflow in 4 days
+- Jupiter: automated coverage up to 80%
+- Callisto: up to 40% less manual testing effort
+
+## Public projects
+
+- TestForge: https://github.com/umair-sqa/testforge
+- QA Automation Skills: https://github.com/umair-sqa/qa-automation-skills
+- Playwright Selectors: https://github.com/umair-sqa/playwright-selectors
+- Cypress API: https://github.com/umair-sqa/cypress-api
+- Gears UP POS: https://github.com/umair-sqa/gears-up
+- Premium Browser Collection: https://github.com/umair-sqa/premium-browser-collection
+
+## Writing
+
+Blog index: https://www.umair-haider.com/blog/
+
+- 2026-12-19: Claude Can Drive the Browser Now. Here’s How I’d Use It as a Tester. — https://www.umair-haider.com/blog/claude-can-drive-the-browser-now-heres-how-i-d-use-it-as-a-tester/ (also on Medium: https://umairqa.medium.com/claude-can-drive-the-browser-now-heres-how-i-d-use-it-as-a-tester-631827c2937d)
+- 2026-08-09: Playwright API Testing with APIRequestContext: Build a Scalable REST API Automation Framework — https://www.umair-haider.com/blog/playwright-api-testing-with-apirequestcontext-build-a-scalable-rest-api-automation-framework/ (also on Medium: https://umairqa.medium.com/playwright-api-testing-with-apirequestcontext-build-a-scalable-rest-api-automation-framework-590646272337)
+- 2026-07-06: Beyond Bug Counts: What Actually Measures a QA Engineer’s Productivity? — https://www.umair-haider.com/blog/beyond-bug-counts-what-actually-measures-a-qa-engineers-productivity/ (also on Medium: https://umairqa.medium.com/beyond-bug-counts-what-actually-measures-a-qa-engineers-productivity-75a22b80db94)
+- 2026-07-02: Tetris Manual Testing Beyond “Blocks Fall Correctly”: 30 Areas Every QA Engineer Should Master — https://www.umair-haider.com/blog/tetris-manual-testing-beyond-blocks-fall-correctly-30-areas-every-qa-engineer-should-master/ (also on Medium: https://umairqa.medium.com/tetris-manual-testing-beyond-blocks-fall-correctly-30-areas-every-qa-engineer-should-master-5e1f7225a25f)
+- 2026-06-30: Authentication Testing Beyond Successful Login: 30 Areas Every QA Engineer Should Master — https://www.umair-haider.com/blog/authentication-testing-beyond-successful-login-30-areas-every-qa-engineer-should-master/ (also on Medium: https://umairqa.medium.com/authentication-testing-beyond-successful-login-30-areas-every-qa-engineer-should-master-b6e5f4f0f68c)
+- 2026-06-27: Session Testing Beyond Login: 22 Areas Every QA Engineer Should Master — https://www.umair-haider.com/blog/session-testing-beyond-login-22-areas-every-qa-engineer-should-master/ (also on Medium: https://umairqa.medium.com/session-testing-beyond-login-22-areas-every-qa-engineer-should-master-d94480736cc3)
+- 2024-09-27: 🚀 Mastering Test Automation with Robot Framework: A Complete Roadmap 🌟 — https://www.umair-haider.com/blog/mastering-test-automation-with-robot-framework-a-complete-roadmap/ (also on Medium: https://umairqa.medium.com/mastering-test-automation-with-robot-framework-a-complete-roadmap-3e04112f88a1)
+- 2024-09-05: Handling Test Case Failures Like a Pro: A Step-by-Step Guide — https://www.umair-haider.com/blog/handling-test-case-failures-like-a-pro-a-step-by-step-guide/ (also on Medium: https://umairqa.medium.com/handling-test-case-failures-like-a-pro-a-step-by-step-guide-bd899cc8cd06)
+- 2024-08-29: Defining Quality and Assurance: A Comprehensive Overview — https://www.umair-haider.com/blog/defining-quality-and-assurance-a-comprehensive-overview/ (also on Medium: https://umairqa.medium.com/defining-quality-and-assurance-a-comprehensive-overview-03f31547d40a)
+- 2024-08-29: The Importance of Test Oracles and Effective Test Prioritization Strategies — https://www.umair-haider.com/blog/the-importance-of-test-oracles-and-effective-test-prioritization-strategies/ (also on Medium: https://umairqa.medium.com/the-importance-of-test-oracles-and-effective-test-prioritization-strategies-94f699210e84)
+- 2024-08-19: Gray Box Testing: A Comprehensive Guide — https://www.umair-haider.com/blog/gray-box-testing-a-comprehensive-guide/ (also on Medium: https://umairqa.medium.com/gray-box-testing-a-comprehensive-guide-b2bf131d4bb3)
+- 2024-08-19: Black Box Testing: A Comprehensive Guide — https://www.umair-haider.com/blog/black-box-testing-a-comprehensive-guide/ (also on Medium: https://umairqa.medium.com/black-box-testing-a-comprehensive-guide-d658a074d639)
+- 2024-08-19: White Box Testing: A Comprehensive Guide — https://www.umair-haider.com/blog/white-box-testing-a-comprehensive-guide/ (also on Medium: https://umairqa.medium.com/white-box-testing-a-comprehensive-guide-a70bc4c5288e)
